@@ -16,6 +16,7 @@
 | `docs/design.md` | 上下文、外部服务、信息归属 |
 | `docs/implementation.md` | 目录、技术选型、已实现行为 |
 | `docs/testing.md` | 测试范围与结果 |
+| `docs/tester-guide.md` | 给帮忙测试的同学看的试用操作指南 |
 | `docs/evolution.md` | 以果写因、需求变更、日后维护 |
 | `report/project-report.md` | 不超过 1000 词的英文报告；未要求前不写 |
 | `emvs/docs/system-charter.md` | 内层系统说明 |

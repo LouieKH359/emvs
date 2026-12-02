@@ -1521,3 +1521,16 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 **改了哪些檔案**：`compose.yaml`、`emvs/server/Dockerfile`、`emvs/client/Dockerfile`、`emvs/client/nginx.conf`、`emvs/client/package.json`（加 `build`）、`emvs/.dockerignore`、`README.md`、`docs/implementation.md`、`docs/testing.md`、`docs/sessions.md`。
 
 **仍開放**：Git 仍無提交；`docs/inbox.md` 未整理；報告未寫。
+## S-148 2026-12-02 操作台顯示完整身份證號
+
+**主人說**：操作台不需要給身份證號打碼，否則不知道號碼怎麼去測試。
+
+**做了什麼**：`emvs/client/src/console/panels/IdentityPanel.tsx` 的「身分」一行由 `account.hkidMasked` 改成 `account.hkid`。介面狀態 `GET /api/v1/console/state` 本來就同時回傳全號與遮蓋版，這次只改顯示，不動接口與資料。正式個人資料頁的遮蓋保持不變，只有浮在頁面上的操作台看得到全號；操作台屬工具層，正式上架會整層刪除（TL-08）。
+
+**驗證**：`npm.cmd run typecheck -w @emvs/client` 0 錯誤；用 CDP 開 `http://127.0.0.1:5173/`，在操作台切到「一般帳戶」，讀到 `陳一心｜R100001(1)`。
+
+**定義了什麼**：沒有新編號。操作台顯示全號，正式頁面仍遮蓋。
+
+**改了哪些檔案**：`emvs/client/src/console/panels/IdentityPanel.tsx`、`docs/sessions.md`。
+
+**其餘**：同一輪也做了本地 Git 首次提交 `8f4051a`（含需求、實作、測試與三容器），提交身份暫用本機占位 `Louie <louie@localhost>`，接 GitHub 時可改。

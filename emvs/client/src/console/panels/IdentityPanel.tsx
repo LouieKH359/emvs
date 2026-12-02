@@ -226,7 +226,7 @@ export function IdentityPanel({ state, loadError, onRefresh, onSwitchRole }: Pro
         <div>
           <dt>身分</dt>
           <dd>
-            {account.nameZh ?? account.nameEn}｜{account.hkidMasked}
+            {account.nameZh ?? account.nameEn}｜{account.hkid}
           </dd>
         </div>
         <div>

@@ -1,0 +1,95 @@
+/*
+ * 分區二「本頁」的樣式，見 TL-05。
+ * 版面沿用 console.css 的灰／綠兩色，只補這裡才用到的零件。
+ */
+
+.fill-group {
+  margin-top: 12px;
+}
+
+.fill-group h4 {
+  margin: 0 0 6px;
+  color: #78716c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.fill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fill-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.fill-item button {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #f7f7f5;
+  color: #1c1917;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fill-item button:hover:not(:disabled) {
+  border-color: #2d5a27;
+  background: #f0fdf4;
+  color: #2d5a27;
+}
+
+.fill-item button:disabled {
+  border-style: dashed;
+  background: #fafaf9;
+  color: #a8a29e;
+  cursor: default;
+}
+
+.fill-item-note {
+  flex: 0 0 auto;
+  color: #a8a29e;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.fill-more {
+  margin-top: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #2d5a27;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fill-more:hover {
+  text-decoration: underline;
+}
+
+.fill-said {
+  margin: 0 0 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.fill-item button:focus-visible,
+.fill-more:focus-visible {
+  outline: 2px solid #2d5a27;
+  outline-offset: 1px;
+}

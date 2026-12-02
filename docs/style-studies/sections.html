@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>風格三 · 淺灰分區</title>
+  <style>
+    :root {
+      --bg: #eef1f0;
+      --paper: #fff;
+      --ink: #1e2a28;
+      --muted: #5e6c6a;
+      --line: #d7e0de;
+      --action: #146e68;
+      --soft: #e5f3f1;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e4e9e7; color: var(--ink); font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; }
+    .study { background: #1e2a28; color: #eef1f0; padding: 10px 20px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
+    .study button { background: transparent; color: inherit; border: 1px solid #8aa29e; padding: 4px 10px; cursor: pointer; }
+    .study button.on { background: #eef1f0; color: #1e2a28; }
+    .page { display: none; max-width: 1040px; margin: 28px auto; background: var(--bg); min-height: 740px; }
+    .page.on { display: block; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .head { max-width: 960px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; gap: 20px; }
+    .mark { width: 28px; height: 28px; background: var(--action); }
+    .brand { font-size: 18px; }
+    nav { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    nav a, .chip { color: var(--ink); text-decoration: none; font-size: 14px; padding: 6px 10px; }
+    .chip { background: var(--soft); color: var(--action); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 220px 1fr; gap: 20px; }
+    aside { background: var(--paper); border: 1px solid var(--line); padding: 16px; }
+    aside h2 { margin: 0 0 12px; font-size: 15px; }
+    aside p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    article { background: var(--paper); border: 1px solid var(--line); padding: 16px; display: grid; grid-template-columns: 4px 1fr auto; gap: 14px; align-items: center; }
+    .bar { background: var(--action); align-self: stretch; }
+    .bar.wait { background: #b7c4c1; }
+    h1 { font-size: 26px; margin: 0 0 14px; }
+    article strong { display: block; margin-bottom: 4px; }
+    article p { margin: 0; color: var(--muted); font-size: 14px; }
+    button { background: var(--action); color: #fff; border: 0; padding: 8px 14px; cursor: pointer; }
+    button.quiet { background: var(--paper); color: var(--action); border: 1px solid var(--action); }
+    .only { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="study">
+    <strong>風格三 · 淺灰分區</strong>
+    <span>白卡放在淺灰上，登入後用側欄分出「你要辦的事」</span>
+    <button class="on" type="button" onclick="show('before', this)">登入前</button>
+    <button type="button" onclick="show('after', this)">登入後</button>
+  </div>
+
+  <div id="before" class="page on">
+    <header>
+      <div class="head">
+        <div class="mark"></div>
+        <div class="brand">電子選舉管理與投票系統</div>
+        <nav>
+          <span class="chip">繁體</span>
+          <a href="#">EN</a>
+          <a href="#">登入</a>
+          <a href="#">註冊</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h2>現正公布</h2>
+        <p>行政長官選舉現正接受參選。</p>
+        <p>區議會選舉 · 中區正在投票。</p>
+      </aside>
+      <div>
+        <h1>公告與選舉</h1>
+        <div class="list">
+          <article>
+            <div class="bar"></div>
+            <div><strong>行政長官選舉接受參選</strong><p>參選期為 2026年11月1日至11月15日。</p></div>
+            <span class="chip">全站</span>
+          </article>
+          <article>
+            <div class="bar wait"></div>
+            <div><strong>行政長官選舉</strong><p>參選 2026-11-01 至 2026-11-15。投票 2026-12-01。</p></div>
+            <span class="chip">未開始</span>
+          </article>
+          <article>
+            <div class="bar"></div>
+            <div><strong>區議會選舉 · 中區</strong><p>投票截止 2026-11-20 22:00。</p></div>
+            <span class="chip">投票中</span>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="after" class="page">
+    <header>
+      <div class="head">
+        <div class="mark"></div>
+        <div class="brand">電子選舉管理與投票系統</div>
+        <nav>
+          <a href="#">表決</a>
+          <a href="#">個人資料</a>
+          <a href="#">登出</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h2>陳大文</h2>
+        <p>所屬區審核通過後，才可在區議會選舉投票。</p>
+        <p>你有 1 項可以參與的表決。</p>
+      </aside>
+      <div>
+        <h1>表決</h1>
+        <div class="list">
+          <article>
+            <div class="bar"></div>
+            <div><strong>區議會選舉 · 中區</strong><p>你已符合資格。投票截止 2026-11-20 22:00。</p></div>
+            <button type="button">參與投票</button>
+          </article>
+          <article>
+            <div class="bar wait"></div>
+            <div><strong>行政長官選舉</strong><p>現正接受參選。投票尚未開始。</p></div>
+            <button class="quiet" type="button">查看</button>
+          </article>
+          <article>
+            <div class="bar wait"></div>
+            <div><strong>觀塘區街市開放時間</strong><p>你可以查閱，不能在此投票。</p></div>
+            <button class="quiet" type="button">查閱</button>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    function show(id, btn) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("on"));
+      document.querySelectorAll(".study button").forEach((b) => b.classList.remove("on"));
+      document.getElementById(id).classList.add("on");
+      btn.classList.add("on");
+    }
+  </script>
+</body>
+</html>

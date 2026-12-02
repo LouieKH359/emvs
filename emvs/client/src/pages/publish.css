@@ -1,0 +1,144 @@
+.publish-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.publish-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.publish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.publish-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.publish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #e7e5e4;
+  border-radius: 8px;
+  background: #fbfbfa;
+}
+
+.publish-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.publish-form input,
+.publish-form select,
+.publish-form textarea {
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #1c1917;
+  font: inherit;
+}
+
+.publish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.publish-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.publish-option {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  border: 1px dashed #e7e5e4;
+  border-radius: 8px;
+}
+
+.publish-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.publish-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0efee;
+}
+
+.publish-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.publish-reason {
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #b91c1c;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.badge-pending {
+  background: #fef3c7;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.badge-approved {
+  background: #e6efe2;
+  border-color: #cfe2c7;
+  color: #2d5a27;
+}
+
+.badge-returned {
+  background: #fdf3e3;
+  border-color: #f3dcb6;
+  color: #92400e;
+}
+
+.badge-rejected {
+  background: #fdeaea;
+  border-color: #f6cfcf;
+  color: #b91c1c;
+}
+
+@media (max-width: 960px) {
+  .publish-grid,
+  .publish-option {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

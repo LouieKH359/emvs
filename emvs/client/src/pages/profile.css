@@ -1,0 +1,286 @@
+/* 個人資料：把「現況 + 各區塊的改動入口」排成整齊的兩欄 */
+
+.contact-card .profile-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 24px;
+  margin: 0 0 4px;
+}
+
+.contact-card .profile-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0eeea;
+}
+
+.contact-card .profile-facts dt {
+  font-size: 13px;
+  color: #78716c;
+}
+
+.contact-card .profile-facts dd {
+  margin: 0;
+  font-size: 16px;
+  color: #1c1917;
+}
+
+/* 每個區塊之間留白一致 */
+.contact-card .section-title {
+  margin: 26px 0 12px;
+  padding-bottom: 10px;
+  font-size: 17px;
+}
+
+.contact-card .section-title:first-of-type {
+  margin-top: 8px;
+}
+
+/* 「更改姓名 / 更改住址」這類單行入口，做成小幅次按鈕，不要跟正文黏在一起 */
+.contact-card > p > a[href^="/profile/"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  margin: 6px 0 2px;
+  padding: 0 14px;
+  border: 1px solid #d7d3cc;
+  border-radius: 6px;
+  background: #fff;
+  color: #2d5a27;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-card > p > a[href^="/profile/"]:hover {
+  border-color: #2d5a27;
+  background: #f6fbf4;
+}
+
+/* 狀態句（待審核、已綁定）用淺底一條，避免跟資料混在一起 */
+.contact-card .status-line {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #f7f6f2;
+  font-size: 14px;
+  color: #57534e;
+}
+
+.contact-card .notice-wait {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid #b45309;
+  border-radius: 4px;
+  background: #fdf6ec;
+  font-size: 14px;
+  color: #92400e;
+}
+
+@media (max-width: 760px) {
+  .contact-card .profile-facts { grid-template-columns: 1fr; }
+}
+
+/* 更改姓名：兩欄並排 + 檔案欄做成虛線投放區 */
+.name-change .register-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  align-items: start;
+}
+
+.name-change .register-form > label:first-child,
+.name-change .register-form > label:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.name-change .register-form .check-line {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 0;
+  font-size: 14px;
+  color: #57534e;
+}
+
+.name-change .register-form .check-line input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.name-change .register-form > label:nth-of-type(3) {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.name-change .register-form input[type="file"] {
+  width: 100%;
+  padding: 22px 18px;
+  border: 1.5px dashed #cfd8c9;
+  border-radius: 8px;
+  background: #f9fbf7;
+  font-size: 14px;
+  color: #57534e;
+  cursor: pointer;
+}
+
+.name-change .register-form input[type="file"]:hover {
+  border-color: #2d5a27;
+  background: #f3f8f0;
+}
+
+.name-change .register-form input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 8px 14px;
+  border: 1px solid #d7d3cc;
+  border-radius: 6px;
+  background: #fff;
+  color: #2d5a27;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.name-change .helper-text {
+  grid-column: 1 / -1;
+  margin: -8px 0 0;
+  font-size: 13px;
+  color: #78716c;
+}
+
+.name-change .register-form > button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-width: 160px;
+  height: 44px;
+}
+
+@media (max-width: 760px) {
+  .name-change .register-form { grid-template-columns: 1fr; }
+}
+
+/* 改名頁：中文姓名與勾選框同一欄、檔案欄不外溢 */
+.name-change .register-form {
+  grid-template-columns: 1fr 1fr;
+}
+
+.name-change .name-zh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name-change .name-zh-field > label:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.name-change .check-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #57534e;
+  cursor: pointer;
+}
+
+.name-change .check-line input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.name-change .proof-field {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.name-change .proof-field input[type="file"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1.5px dashed #cfd8c9;
+  border-radius: 8px;
+  background: #f9fbf7;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #57534e;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.name-change .proof-field input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 6px 12px;
+  border: 1px solid #d7d3cc;
+  border-radius: 6px;
+  background: #fff;
+  color: #2d5a27;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 個人資料：已綁定智方便要看得出來是「完成狀態」 */
+.bind-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid #cfe3c8;
+  border-left: 4px solid #2d5a27;
+  border-radius: 8px;
+  background: #f5faf2;
+}
+
+.bind-state-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2d5a27;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bind-state strong {
+  display: block;
+  font-size: 16px;
+  color: #1e3e1a;
+}
+
+.bind-state .helper-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #57534e;
+}

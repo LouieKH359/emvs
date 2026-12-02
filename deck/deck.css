@@ -1,0 +1,388 @@
+/* EMVS presentation master — 16:9, paper feel, green action colour.
+   Tokens come from docs/style-studies/for-gemini/adopted-style.md. */
+
+:root {
+  --paper: #f7f7f5;
+  --card: #ffffff;
+  --line: #e7e5e4;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --action: #2d5a27;
+  --action-soft: #eef3ec;
+  --admin: #c2410c;
+  --radius: 10px;
+  --stage-w: 1280px;
+  --stage-h: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #d9d9d4;
+  color: var(--ink);
+  font-family: Inter, "Source Sans 3", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+  font-feature-settings: "ss01" on;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* ---------- stage ---------- */
+
+.stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  background: var(--paper);
+  transform-origin: center center;
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.18);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 46px 56px 42px;
+}
+
+.slide.is-active {
+  display: block;
+}
+
+/* ---------- chrome ---------- */
+
+.topbar {
+  position: absolute;
+  top: 40px;
+  left: 56px;
+  right: 56px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pageno {
+  position: absolute;
+  right: 56px;
+  bottom: 34px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.footline {
+  position: absolute;
+  left: 56px;
+  right: 104px;
+  bottom: 34px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- 01 title ---------- */
+
+.title-block {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 186px;
+}
+
+.kicker {
+  margin: 0 0 22px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--action);
+  font-weight: 600;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 62px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.lede {
+  margin: 30px 0 0;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #44403c;
+}
+
+/* ---------- claim column ---------- */
+
+.claim h2 {
+  margin: 0 0 24px;
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.claim ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.claim li {
+  position: relative;
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #292524;
+}
+
+.claim li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 2px;
+  background: var(--action);
+}
+
+.aside {
+  margin: 22px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- 02 feature + player ---------- */
+
+.feature {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 40px;
+  height: 100%;
+  padding-top: 54px;
+}
+
+.player {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.label {
+  padding: 6px 12px 6px 14px;
+  border-left: 2px solid transparent;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border-radius: 4px;
+}
+
+.label.is-active {
+  color: var(--ink);
+  font-weight: 600;
+  border-left-color: var(--action);
+  background: var(--action-soft);
+}
+
+.browser {
+  border: 1px solid #dcd9d6;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 18px 40px rgba(28, 25, 23, 0.14);
+}
+
+.chrome {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #f1efec;
+  border-bottom: 1px solid #e4e1de;
+}
+
+.chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d3cfca;
+}
+
+.shot {
+  aspect-ratio: 1120 / 630;
+  background:
+    linear-gradient(135deg, rgba(45, 90, 39, 0.06), rgba(45, 90, 39, 0.02)),
+    repeating-linear-gradient(45deg, #fbfbfa 0 12px, #f6f6f4 12px 24px);
+  display: grid;
+  place-items: center;
+}
+
+.placeholder {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.track {
+  margin-top: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: #e4e2df;
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--action);
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- 03 validation ---------- */
+
+.validation {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  gap: 48px;
+  height: 100%;
+  padding-top: 54px;
+}
+
+.case-text {
+  position: relative;
+  padding-bottom: 44px;
+}
+
+.case-text h2 {
+  margin: 0 0 26px;
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.case-tag {
+  margin: 0 0 18px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--action);
+  font-weight: 600;
+}
+
+.case-text dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px 18px;
+}
+
+.case-text dt {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+.case-text dd {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.card-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: #e4e2df;
+  overflow: hidden;
+}
+
+.card-track span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: var(--action);
+}
+
+.dots {
+  position: absolute;
+  right: 0;
+  bottom: 26px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.case-media .shot {
+  border: 1px solid #dcd9d6;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(28, 25, 23, 0.12);
+}
+
+/* ---------- hud ---------- */
+
+.hud {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #57534e;
+  opacity: 0.5;
+  transition: opacity 160ms ease;
+}
+
+.hud:hover {
+  opacity: 1;
+}
+
+.hud button {
+  width: 30px;
+  height: 28px;
+  border: 1px solid #bcb8b3;
+  border-radius: 6px;
+  background: #faf9f7;
+  color: #44403c;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.hud button:hover {
+  background: #fff;
+}

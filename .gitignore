@@ -1,0 +1,11 @@
+node_modules/
+emvs/server/data/
+dist/
+.env
+*.log
+.DS_Store
+# 本机安装的 cloudflared 可执行文件，不入库
+tools/bin/*.exe
+# 本机专用的值（隧道 token、公网来源），不入库
+tools/launcher/local.env
+.tmp/

@@ -1,0 +1,318 @@
+/* 审核队列与详情的版面，见 docs/design.md 的「待審核」与「审核详情」。 */
+
+.review-card .badge-address {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #dbe1ff;
+}
+
+/* 队列卡片按内容自然排，不要像别的列表那样把每件东西撑开。 */
+.review-card {
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.review-card .item-main {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.review-card .item-main .badge {
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
+
+.review-card h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.review-card p {
+  margin: 0;
+}
+
+.review-when {
+  margin: 0;
+  color: #78716c;
+  font-size: 13px;
+}
+
+.review-empty {
+  margin: 0;
+  color: #78716c;
+}
+
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.review-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.review-layout h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f0ee;
+}
+
+.review-row:last-child {
+  border-bottom: 0;
+}
+
+.review-label {
+  color: #78716c;
+  font-size: 14px;
+}
+
+.review-value {
+  color: #1c1917;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.review-proofs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-proofs li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.review-proofs a {
+  color: #2d5a27;
+}
+
+.review-bytes {
+  color: #a8a29e;
+  font-size: 12px;
+}
+
+.review-panel {
+  position: sticky;
+  top: 24px;
+}
+
+.review-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.review-outcome {
+  padding: 10px 0;
+  border: 1px solid #d6d3d1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #44403c;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.review-outcome.is-active {
+  border-color: #2d5a27;
+  background: #f0fdf4;
+  color: #2d5a27;
+  font-weight: 600;
+}
+
+.review-field {
+  margin-bottom: 18px;
+}
+
+.review-field label,
+.review-field h3 {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.review-field select,
+.review-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d6d3d1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1c1917;
+  font: inherit;
+}
+
+.review-hint {
+  margin: 6px 0 0;
+  color: #78716c;
+  font-size: 13px;
+}
+
+.review-reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.review-reasons li {
+  padding: 4px 0;
+}
+
+.review-reasons label {
+  display: grid;
+  grid-template-columns: 18px 54px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.review-code {
+  color: #78716c;
+  font-size: 12px;
+  padding-top: 2px;
+}
+
+.review-submit {
+  width: 100%;
+}
+
+.review-done {
+  text-align: center;
+  padding: 56px 0;
+}
+
+.review-done-mark {
+  margin: 0 auto 12px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 28px;
+  line-height: 56px;
+}
+
+.review-done h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+@media (max-width: 960px) {
+  .review-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-panel {
+    position: static;
+  }
+}
+
+.review-card .badge-candidacy {
+  background: #fdf3e3;
+  border: 1px solid #f3dcb6;
+  color: #92400e;
+}
+
+.review-manifesto {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e7e5e4;
+}
+
+.review-manifesto h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #78716c;
+}
+
+.review-manifesto p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.review-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.review-tab {
+  padding: 6px 14px;
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1c1917;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.review-tab:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.review-tab.is-current {
+  border-color: #0369a1;
+  background: #eaf6fd;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.review-hub-card .item-main {
+  gap: 10px;
+}
+
+.review-hub-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-hub-card .review-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #0369a1;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.link-blue {
+  color: #0369a1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-blue:hover {
+  color: #075985;
+  text-decoration: underline;
+}

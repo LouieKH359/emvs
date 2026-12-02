@@ -1,0 +1,22 @@
+import { openBrowser, newSession, closeDb } from "./harness.mjs";
+
+const browser = await openBrowser();
+const session = await newSession(browser);
+const page = session.page;
+await session.goto("/register");
+await page.fill("#phone", "51234567");
+const response = page.waitForResponse((r) => r.url().endsWith("/verification-codes"));
+await page.getByRole("button", { name: "發送驗證碼" }).first().click();
+const code = (await (await response).json()).code;
+console.log("code", code);
+await page.fill('[data-code="phone"]', code);
+await page.locator("#phone-code").locator("xpath=following-sibling::button").click();
+await page.waitForTimeout(1500);
+const buttons = await page.locator("button").evaluateAll((nodes) => nodes.map((n) => n.textContent.trim()));
+console.log(JSON.stringify(buttons));
+const section = await page.locator("#phone").locator("xpath=..").innerText();
+console.log(section);
+await session.shot("debug-phone");
+await session.close();
+await browser.close();
+await closeDb();

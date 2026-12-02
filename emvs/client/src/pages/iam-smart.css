@@ -1,0 +1,261 @@
+/* 智方便掃碼：提示文字蓋在二維碼上 */
+.qr-wrap {
+  position: relative;
+  width: min(320px, 62%);
+  margin: 8px auto 0;
+}
+
+.qr-wrap .iam-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  transition: filter 320ms ease, transform 320ms ease;
+}
+
+.qr-veil,
+.qr-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.qr-veil {
+  background: rgba(250, 245, 234, 0.9);
+  backdrop-filter: blur(3px);
+}
+
+.qr-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px;
+  text-align: center;
+}
+
+.qr-note-text {
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 600;
+  color: #4338ca;
+  max-width: 15em;
+}
+
+.qr-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(67, 56, 202, 0.25);
+  border-top-color: #4338ca;
+  animation: qr-spin 900ms linear infinite;
+  display: block;
+}
+
+.qr-wrap.is-scanned .qr-veil,
+.qr-wrap.is-scanned .qr-note,
+.qr-wrap.is-done .qr-veil,
+.qr-wrap.is-done .qr-note {
+  opacity: 1;
+}
+
+.qr-wrap.is-done .qr-note-text {
+  color: #2d5a27;
+}
+
+.qr-wrap.is-done .qr-ring {
+  border: 0;
+  border-radius: 50%;
+  background: #2d5a27;
+  animation: qr-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  position: relative;
+}
+
+.qr-wrap.is-done .qr-ring::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  width: 8px;
+  height: 15px;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  transform: rotate(42deg);
+}
+
+/* 離場：整頁淡出往上收，再跳下一頁 */
+body.page-leave .card,
+body.page-leave main {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+@keyframes qr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qr-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.iam-status.not-bound-box {
+  display: block;
+  border: 1px solid #d7e2d3;
+  border-left: 3px solid #2d5a27;
+  background: #f6fbf4;
+  padding: 20px 24px;
+}
+
+.not-bound-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #1e3e1a;
+}
+
+.not-bound-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.iam-bind-card .form-section { padding: 32px 40px; }
+
+.bind-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
+
+.bind-row { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.bind-row span { color: #78716c; font-size: 13px; }
+.bind-row strong { font-weight: 600; color: #1c1917; }
+
+.lock-mark { margin-left: 8px; font-size: 14px; opacity: .7; }
+
+.bind-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+.iam-status.not-bound-box { text-align: left; }
+/* 補資料頁：跟註冊頁一樣的欄位排法 */
+.contact-card .register-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.contact-card .register-form label > .input-with-btn {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.contact-card .register-form .input-with-btn input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.contact-card .register-form .input-with-btn button {
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.contact-card .register-form .stack-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+}
+
+.contact-card .register-form .grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  align-items: end;
+}
+
+.contact-card .register-form input,
+.contact-card .register-form select {
+  height: 44px;
+  width: 100%;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  padding: 0 14px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  color: #1c1917;
+}
+
+.contact-card .register-form input:focus,
+.contact-card .register-form select:focus {
+  outline: none;
+  border-color: #2d5a27;
+  box-shadow: 0 0 0 3px rgba(45, 90, 39, .12);
+}
+
+.contact-card .register-form section + section {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #e7e5e4;
+}
+
+.contact-card .helper-text { display: block; margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .contact-card .register-form .stack-fields,
+  .contact-card .register-form .grid-row { grid-template-columns: 1fr; }
+}
+
+/* 綁定頁：只問密碼 */
+.iam-bind-card .bind-password-only {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+.iam-bind-card .bind-hkid-line {
+  margin: 0 0 20px;
+  font-size: 14px;
+  letter-spacing: .02em;
+  color: #57534e;
+}
+
+.iam-bind-card .bind-password-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  max-width: 360px;
+}
+
+.iam-bind-card .bind-password-label input {
+  height: 48px;
+  font-size: 17px;
+  letter-spacing: .18em;
+}
+
+.iam-bind-card .bind-actions {
+  margin-top: 22px;
+}
+
+.iam-bind-card .bind-actions .btn-primary {
+  min-width: 160px;
+  height: 44px;
+}

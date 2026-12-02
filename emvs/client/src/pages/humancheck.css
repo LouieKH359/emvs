@@ -1,0 +1,117 @@
+.humancheck-card {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.humancheck-card h1 {
+  margin-bottom: 10px;
+}
+
+.captcha-widget {
+  margin: 30px 0 4px;
+  padding: 18px 20px 14px;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #fafaf9;
+}
+
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.captcha-box {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid #78716c;
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.captcha-box:focus-visible {
+  outline: 2px solid #2d5a27;
+  outline-offset: 2px;
+}
+
+.captcha-box:checked {
+  border-color: #2d5a27;
+  background: #2d5a27;
+}
+
+.captcha-box:checked::after {
+  content: "";
+  width: 7px;
+  height: 13px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.captcha-box:disabled {
+  cursor: default;
+}
+
+.captcha-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  color: #1c1917;
+}
+
+.captcha-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #d6d3d1;
+  border-top-color: #2d5a27;
+  border-radius: 50%;
+  animation: captcha-spin 700ms linear infinite;
+}
+
+@keyframes captcha-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.captcha-tick {
+  font-size: 15px;
+  line-height: 1;
+  color: #2d5a27;
+}
+
+.captcha-shield {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 30px;
+  height: 34px;
+  font-size: 13px;
+  line-height: 1;
+  color: #fff;
+  background: #2d5a27;
+  clip-path: polygon(50% 0%, 100% 16%, 100% 60%, 50% 100%, 0% 60%, 0% 16%);
+  opacity: 0.9;
+}
+
+.captcha-note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a8a29e;
+}
+
+.humancheck-actions {
+  margin-top: 26px;
+}

@@ -1,0 +1,104 @@
+name: emvs
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: emvs-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      # 收緊權限的 grant 服務由另一個容器連入，所以 root 要接受 compose 網段的來源。
+      # 資料庫埠只綁 127.0.0.1，外部仍連不到。
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - emvs-db:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "127.0.0.1",
+          "-p${MYSQL_ROOT_PASSWORD}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  api:
+    build:
+      context: ./emvs
+      dockerfile: server/Dockerfile
+    container_name: emvs-api
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET}
+      ADMIN_ACCOUNT: ${ADMIN_ACCOUNT:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin123!}
+      PUBLIC_ORIGINS: ${PUBLIC_ORIGINS:-http://localhost:8080}
+      API_PORT: "4000"
+    volumes:
+      # 證明文件存在這裡，容器重建後仍在。
+      - emvs-data:/app/server/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    restart: unless-stopped
+
+  # 介面啟動時已用應用帳戶建表；這一步再把「選票與記錄只可插入」的權限收緊。
+  # 由 root 執行，跑完即退出，不常駐。
+  grant:
+    build:
+      context: ./emvs
+      dockerfile: server/Dockerfile
+    container_name: emvs-grant
+    command: ["npx", "tsx", "scripts/apply-grants.ts"]
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    build:
+      context: ./emvs
+      dockerfile: client/Dockerfile
+    container_name: emvs-web
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+      grant:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  emvs-db:
+  emvs-data:

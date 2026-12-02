@@ -1,0 +1,376 @@
+.console-note {
+  position: fixed;
+  z-index: 40;
+  width: 296px;
+  max-height: min(78vh, 720px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid #e7e5e4;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
+  color: #1c1917;
+}
+
+.console-note-shut {
+  width: auto;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
+}
+
+.console-square {
+  width: 72px;
+  height: 72px;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border-radius: 26px;
+  cursor: grab;
+}
+
+.console-square:active {
+  cursor: grabbing;
+}
+
+.console-square-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #1c1917;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: inherit;
+}
+
+.console-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #78716c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.console-top button,
+.console-load {
+  border: 0;
+  background: transparent;
+  color: #78716c;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.console-load {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px 0;
+  color: #2d5a27;
+  font-weight: 600;
+  text-align: left;
+}
+
+.console-load:hover {
+  color: #1e3e1a;
+  text-decoration: underline;
+}
+
+.console-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.console-code {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.console-group {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e7e5e4;
+}
+
+.console-group h3 {
+  margin: 0;
+  color: #78716c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.console-who {
+  margin: 8px 0 10px;
+  color: #1c1917;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.console-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.console-roles button {
+  padding: 7px 6px;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #f7f7f5;
+  color: #1c1917;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.console-roles button:hover {
+  border-color: #2d5a27;
+  background: #f0fdf4;
+  color: #2d5a27;
+}
+
+.console-roles button.is-quiet {
+  background: #ffffff;
+  color: #78716c;
+  font-weight: 500;
+}
+
+.console-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  color: #1c1917;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #b91c1c;
+  flex: none;
+}
+
+.dot-ok {
+  background: #15803d;
+}
+
+.console-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 3px;
+  border: 1px solid #e7e5e4;
+  border-radius: 8px;
+  background: #f7f7f5;
+}
+
+.console-tab {
+  flex: 1;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #78716c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.console-tab:hover {
+  color: #2d5a27;
+}
+
+.console-tab.is-current {
+  background: #ffffff;
+  color: #1e3e1a;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+}
+
+.console-verdict {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.console-verdict.is-blocked {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.console-panel {
+  margin-top: 14px;
+}
+
+.console-panel h3 {
+  margin: 0 0 8px;
+  color: #78716c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.console-facts {
+  margin: 0;
+  border-top: 1px solid #e7e5e4;
+}
+
+.console-facts > div {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0efed;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.console-facts dt {
+  color: #78716c;
+}
+
+.console-facts dd {
+  margin: 0;
+  color: #1c1917;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.console-paused {
+  margin-left: 6px;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.console-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e7e5e4;
+}
+
+.console-actions h4 {
+  margin: 0 0 8px;
+  color: #78716c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.console-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.console-actions button {
+  padding: 6px 9px;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #f7f7f5;
+  color: #1c1917;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.console-actions button:hover:not(:disabled) {
+  border-color: #2d5a27;
+  background: #f0fdf4;
+  color: #2d5a27;
+}
+
+.console-actions button:disabled {
+  color: #a8a29e;
+  cursor: default;
+}
+
+.console-row select,
+.console-row input {
+  flex: 1 1 120px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1c1917;
+  font-size: 12px;
+}
+
+.console-field {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 8px;
+  color: #78716c;
+  font-size: 12px;
+}
+
+.console-field input {
+  flex: 1 1 auto;
+}
+
+.console-hint {
+  margin: 8px 0 0;
+  color: #78716c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.console-empty {
+  margin: 8px 0 0;
+  color: #78716c;
+  font-size: 12px;
+}
+
+.console-vote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.console-vote span {
+  overflow-wrap: anywhere;
+}
+
+/* 重置一類的後果，寫在按鈕旁，見 TL-02。 */
+.console-danger {
+  align-self: center;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 二選一裡目前生效的一項，例如合計顯示票數還是百分比，見 TL-07。 */
+.console-row button.is-on {
+  border-color: #2d5a27;
+  background: #eef7ec;
+  color: #2d5a27;
+  font-weight: 600;
+}

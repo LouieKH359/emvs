@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>風格二 · 留白閱讀</title>
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --ink: #2a2824;
+      --muted: #6d675f;
+      --line: #e3ddd4;
+      --action: #1d6b62;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #efeae3; color: var(--ink); font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; }
+    .study { background: #3d3934; color: #f7f5f1; padding: 10px 20px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
+    .study button { background: transparent; color: inherit; border: 1px solid #b3aa9e; padding: 4px 10px; cursor: pointer; }
+    .study button.on { background: #f7f5f1; color: #3d3934; }
+    .page { display: none; max-width: 880px; margin: 28px auto 48px; background: var(--bg); min-height: 760px; padding: 28px 48px 64px; }
+    .page.on { display: block; }
+    header { display: flex; align-items: baseline; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .brand { font-size: 18px; }
+    nav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+    nav a { color: var(--ink); text-decoration: none; }
+    .lang { color: var(--muted); }
+    h1 { font-size: 36px; font-weight: 600; margin: 36px 0 8px; letter-spacing: 0.02em; }
+    .lead { color: var(--muted); margin: 0 0 36px; font-size: 16px; }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 13px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+    article { padding: 18px 0; border-top: 1px solid var(--line); }
+    article strong { font-size: 18px; font-weight: 600; }
+    article p { margin: 6px 0 0; color: var(--muted); }
+    .meta { margin-top: 8px; font-size: 13px; color: var(--action); }
+    button, .btn { background: var(--action); color: #fff; border: 0; padding: 10px 16px; font-size: 14px; cursor: pointer; }
+    button.quiet { background: transparent; color: var(--action); padding-left: 0; }
+    .split { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+    .hello { color: var(--muted); font-size: 14px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="study">
+    <strong>風格二 · 留白閱讀</strong>
+    <span>淺頂、大標題、少框線，像閱讀一份公告</span>
+    <button class="on" type="button" onclick="show('before', this)">登入前</button>
+    <button type="button" onclick="show('after', this)">登入後</button>
+  </div>
+
+  <div id="before" class="page on">
+    <header>
+      <div class="brand">電子選舉管理與投票系統</div>
+      <nav>
+        <span class="lang">繁體</span>
+        <a href="#">EN</a>
+        <a href="#">登入</a>
+        <a href="#">註冊</a>
+      </nav>
+    </header>
+    <h1>公告與選舉</h1>
+    <p class="lead">查閱選舉事務處發布的公告，以及各項選舉和社區民意微投票的時間。</p>
+    <section>
+      <h2>公告</h2>
+      <article>
+        <strong>行政長官選舉接受參選</strong>
+        <p>參選期為 2026年11月1日至11月15日。投票時間將另行公布。</p>
+        <div class="meta">全站公告</div>
+      </article>
+      <article>
+        <strong>觀塘區社區民意微投票說明</strong>
+        <p>本項表決供參考，不產生法定當選。</p>
+        <div class="meta">觀塘區</div>
+      </article>
+    </section>
+    <section>
+      <h2>選舉與微投票</h2>
+      <article>
+        <strong>行政長官選舉</strong>
+        <p>參選 2026-11-01 至 2026-11-15。投票 2026-12-01。</p>
+        <div class="meta">未開始</div>
+      </article>
+      <article>
+        <strong>區議會選舉 · 中區</strong>
+        <p>投票截止 2026-11-20 22:00。</p>
+        <div class="meta">投票中</div>
+      </article>
+    </section>
+  </div>
+
+  <div id="after" class="page">
+    <header>
+      <div class="brand">電子選舉管理與投票系統</div>
+      <nav>
+        <a href="#">表決</a>
+        <a href="#">個人資料</a>
+        <a href="#">登出</a>
+      </nav>
+    </header>
+    <p class="hello">陳大文</p>
+    <h1>表決</h1>
+    <section>
+      <article class="split">
+        <div>
+          <strong>區議會選舉 · 中區</strong>
+          <p>你已符合資格。投票截止 2026-11-20 22:00。</p>
+          <div class="meta">投票中</div>
+        </div>
+        <button type="button">參與投票</button>
+      </article>
+      <article class="split">
+        <div>
+          <strong>行政長官選舉</strong>
+          <p>現正接受參選。投票尚未開始。</p>
+          <div class="meta">未開始</div>
+        </div>
+        <button class="quiet" type="button">查看</button>
+      </article>
+      <article class="split">
+        <div>
+          <strong>觀塘區街市開放時間</strong>
+          <p>你可以查閱。此區不是你的所屬區，不能投票。</p>
+          <div class="meta">微投票</div>
+        </div>
+        <button class="quiet" type="button">查閱</button>
+      </article>
+    </section>
+  </div>
+  <script>
+    function show(id, btn) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("on"));
+      document.querySelectorAll(".study button").forEach((b) => b.classList.remove("on"));
+      document.getElementById(id).classList.add("on");
+      btn.classList.add("on");
+    }
+  </script>
+</body>
+</html>

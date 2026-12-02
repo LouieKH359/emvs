@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EMVS · Presentation Master</title>
+    <link rel="stylesheet" href="deck.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <!-- 01 · title -->
+      <section class="slide" data-slide="1">
+        <header class="topbar">
+          <span class="section">EMVS</span>
+        </header>
+        <div class="title-block">
+          <p class="kicker">COMP 3500SEF · Project Presentation</p>
+          <h1>Election Management<br />and Voting System</h1>
+          <p class="lede">
+            Requirements first, delivered one screen at a time.<br />
+            以需求為先，一屏一屏交付。
+          </p>
+        </div>
+        <footer class="footline">
+          <span>Recorded from the running system</span>
+          <span>Group · Date</span>
+        </footer>
+        <span class="pageno">01</span>
+      </section>
+
+      <!-- 02 · feature page with player -->
+      <section class="slide" data-slide="2">
+        <header class="topbar">
+          <span class="section">08 · ACCOUNTS AND SIGN-IN</span>
+        </header>
+        <div class="feature">
+          <div class="claim">
+            <h2>One account, two ways in</h2>
+            <ul>
+              <li>HKID and password, or iAM Smart scan — same account.</li>
+              <li>iAM Smart fills the four identity fields and locks them.</li>
+              <li>Phone, email, address and district come back too; they stay editable.</li>
+            </ul>
+            <p class="aside">Everything else on this page is the same screen the office uses.</p>
+          </div>
+          <figure class="player">
+            <div class="labels">
+              <span class="label is-active">Register</span>
+              <span class="label">Password</span>
+              <span class="label">iAM Smart</span>
+              <span class="label">Bind</span>
+              <span class="label">Sign in</span>
+            </div>
+            <div class="browser">
+              <div class="chrome"><i></i><i></i><i></i></div>
+              <div class="shot">
+                <span class="placeholder">gif/08-register.gif · 1120 × 630 · 4.2 s</span>
+              </div>
+            </div>
+            <div class="track"><span></span></div>
+            <figcaption>Recorded from the running system</figcaption>
+          </figure>
+        </div>
+        <span class="pageno">08</span>
+      </section>
+
+      <!-- 03 · validation cards -->
+      <section class="slide" data-slide="3">
+        <header class="topbar">
+          <span class="section">12 · VALIDATION</span>
+        </header>
+        <div class="validation">
+          <div class="case-text">
+            <h2>What breaks is the test</h2>
+            <p class="case-tag">Case 1 · FR-17 / 32 / 58</p>
+            <dl>
+              <dt>Set-up</dt>
+              <dd>Registered, never confirmed at the counter.</dd>
+              <dt>Did</dt>
+              <dd>Opened the ballot for a voting poll.</dd>
+              <dt>Expected</dt>
+              <dd>Refused, and the reason names the check that is missing.</dd>
+              <dt>Actual</dt>
+              <dd>Refused with that reason.</dd>
+            </dl>
+            <div class="card-track"><span></span></div>
+            <p class="dots">1 / 4</p>
+          </div>
+          <figure class="player case-media">
+            <div class="shot">
+              <span class="placeholder">Case 1 · gif</span>
+            </div>
+            <div class="track"><span></span></div>
+            <figcaption>Recorded from the running system · FR-58 wording</figcaption>
+          </figure>
+        </div>
+        <span class="pageno">12</span>
+      </section>
+    </main>
+
+    <nav class="hud" aria-label="Slide navigation">
+      <button type="button" id="prev" aria-label="Previous slide">←</button>
+      <span id="count">1 / 3</span>
+      <button type="button" id="next" aria-label="Next slide">→</button>
+    </nav>
+
+    <script src="deck.js"></script>
+  </body>
+</html>

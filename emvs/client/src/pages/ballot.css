@@ -1,0 +1,316 @@
+/* Voting entry points and the ballot paper. Colours follow adopted-style.md. */
+
+.badge-voting {
+  background: #f0fdf4;
+  color: #2d5a27;
+  border-color: #2d5a27;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.item-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.item-actions .btn-primary,
+.item-actions .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Asking for the identity of the person: one short field, the button below it. */
+.choice-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 460px;
+  margin-top: 8px;
+}
+
+.choice-form p {
+  margin: 0;
+}
+
+.choice-form .last4-input {
+  width: 100%;
+  max-width: 200px;
+  height: 46px;
+  border: 1px solid #e7e5e4;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 0 16px;
+  color: #1c1917;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+.choice-form .last4-input:focus {
+  border-color: #2d5a27;
+}
+
+.choice-form-error {
+  margin: 0;
+}
+
+.choice-form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.choice-form-actions .btn-primary {
+  padding: 14px 32px;
+}
+
+.ballot-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ballot-timer {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  color: #78716c;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ballot-timer.is-over {
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+.ballot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ballot-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 20px;
+  border: 2px solid #e7e5e4;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ballot-row:hover:enabled {
+  border-color: #78716c;
+}
+
+.ballot-row:focus-visible {
+  outline: 2px solid #2d5a27;
+  outline-offset: 2px;
+}
+
+.ballot-row:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ballot-row.is-chosen {
+  border-color: #2d5a27;
+  background: #f0fdf4;
+}
+
+.ballot-box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #78716c;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ballot-row.is-chosen .ballot-box {
+  border-color: #2d5a27;
+  background: #2d5a27;
+}
+
+.ballot-no {
+  min-width: 28px;
+  color: #78716c;
+  font-variant-numeric: tabular-nums;
+}
+
+.ballot-person {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ballot-person strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ballot-summary {
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ballot-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 16px 0;
+  border-top: 1px solid #e7e5e4;
+  background: #ffffff;
+}
+
+.ballot-count {
+  font-weight: 600;
+}
+
+.ballot-hint {
+  flex: 1;
+  color: #78716c;
+  font-size: 14px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(28, 25, 23, 0.45);
+}
+
+.modal {
+  width: min(520px, 100%);
+  padding: 32px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.modal h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.modal-warn {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.chosen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chosen-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.receipt-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 16px;
+  border: 2px solid #2d5a27;
+  border-radius: 50%;
+  background: #f0fdf4;
+  color: #2d5a27;
+  font-size: 28px;
+}
+
+@media (max-width: 720px) {
+  .ballot-card {
+    padding: 24px 24px 0;
+  }
+
+  .ballot-bar {
+    padding: 12px 0;
+  }
+}
+
+.summary-box {
+  margin: 28px 0;
+  padding: 24px 28px;
+  border: 1px solid #dbe7d7;
+  border-left: 4px solid #2d5a27;
+  border-radius: 8px;
+  background: #f6faf4;
+}
+
+.summary-box h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.summary-text {
+  margin: 14px 0 10px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+.summary-box .meta {
+  margin: 4px 0;
+  font-size: 14px;
+}

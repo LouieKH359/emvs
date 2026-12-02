@@ -1,0 +1,131 @@
+/* 註冊頁：把表單收窄對齊，標籤與必填星號同一行。 */
+.register-page .register-form .form-group > label:not(.checkbox-label) {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.register-page .register-form .form-group > label:not(.checkbox-label) + input,
+.register-page .register-form .form-group > label:not(.checkbox-label) + select {
+  margin-top: 8px;
+}
+
+.register-page .register-form .radio-label,
+.register-page .register-form .checkbox-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.register-page .register-form .checkbox-label {
+  margin-top: 4px;
+}
+
+.register-page .register-form .radio-group {
+  gap: 20px;
+  min-height: 44px;
+}
+
+/* 身份證三個格子連成一組 */
+.register-page .hkid-parts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.register-page .hkid-parts input {
+  height: 44px;
+  padding: 0 10px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.register-page .hkid-parts input[name="hkidPrefix"] {
+  flex: 0 0 68px;
+  width: 68px;
+  letter-spacing: 0.04em;
+}
+
+.register-page .hkid-parts input[name="hkidDigits"] {
+  flex: 0 0 132px;
+  width: 132px;
+  letter-spacing: 0.14em;
+}
+
+.register-page .hkid-parts input[name="hkidCheck"] {
+  flex: 0 0 46px;
+  width: 46px;
+}
+
+.register-page .hkid-paren {
+  color: #78716c;
+  font-size: 16px;
+}
+
+.register-page .hkid-invalid {
+  margin-top: 2px;
+}
+
+/* 住址：三欄與兩欄等寬 */
+.register-page .grid-row,
+.register-page .grid-row-3 {
+  align-items: start;
+}
+
+/* 驗證通過：按鈕填滿綠色，一眼看得出 */
+.register-page .verified-btn {
+  background: #2d5a27;
+  border-color: #2d5a27;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.register-page .input-with-btn:has(.verified-btn) input {
+  border-color: #bbf7d0;
+  background: #f6fbf4;
+}
+
+.register-page .register-done {
+  max-width: 420px;
+  text-align: left;
+}
+
+.register-page .register-done h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.register-page .register-done p {
+  margin: 0 0 24px;
+  color: #57534e;
+  line-height: 1.7;
+}
+
+/* 發送驗證碼之後：按鈕轉淺綠並顯示「已發送」 */
+.register-page .sent-btn {
+  border-color: #bbf7d0;
+  background: #eaf7e6;
+  color: #1e3e1a;
+  font-weight: 600;
+}
+/* 註冊頁：「身份證上沒有中文姓名」不要浮在欄位中間 */
+.register-page .checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #57534e;
+}
+
+.register-page .checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: 0 0 auto;
+}

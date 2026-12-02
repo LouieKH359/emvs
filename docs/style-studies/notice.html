@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>風格一 · 政府公告</title>
+  <style>
+    :root {
+      --bg: #f3f6f5;
+      --paper: #fff;
+      --ink: #1a2e2c;
+      --muted: #5d6e6c;
+      --line: #d3dfdc;
+      --bar: #0d3c38;
+      --action: #0f6a64;
+      --action-ink: #fff;
+      --tag: #e7f2f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7eeec; color: var(--ink); font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; }
+    .study { background: #243330; color: #e7eeec; padding: 10px 20px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
+    .study button { background: transparent; color: inherit; border: 1px solid #8aa8a4; padding: 4px 10px; cursor: pointer; }
+    .study button.on { background: #e7eeec; color: #243330; }
+    .page { display: none; max-width: 1040px; margin: 28px auto; background: var(--bg); min-height: 720px; box-shadow: 0 0 0 1px #c9d6d3; }
+    .page.on { display: block; }
+    header { background: var(--bar); color: #fff; }
+    .head { max-width: 960px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 24px; }
+    .brand { font-size: 20px; letter-spacing: 0.04em; }
+    .brand small { display: block; font-size: 12px; opacity: 0.8; letter-spacing: 0; margin-top: 2px; }
+    nav { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+    nav a { color: #fff; text-decoration: none; padding: 6px 10px; }
+    .lang { border: 1px solid rgba(255,255,255,.45); padding: 4px 8px; font-size: 13px; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 24px 48px; }
+    h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 28px; }
+    .block { background: var(--paper); border: 1px solid var(--line); margin-bottom: 16px; }
+    .block h2 { margin: 0; padding: 12px 16px; font-size: 16px; border-bottom: 1px solid var(--line); background: #f8fbfa; }
+    .item { padding: 14px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+    .item:first-of-type { border-top: 0; }
+    .item p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .tag { justify-self: start; background: var(--tag); color: var(--bar); font-size: 12px; padding: 2px 8px; }
+    button.act, a.act { background: var(--action); color: var(--action-ink); border: 0; padding: 8px 14px; text-decoration: none; font-size: 14px; cursor: pointer; }
+    button.quiet { background: #fff; color: var(--action); border: 1px solid var(--action); padding: 7px 14px; }
+    .row-actions { display: flex; gap: 8px; align-items: center; }
+    .hello { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    .hello span { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="study">
+    <strong>風格一 · 政府公告</strong>
+    <span>深色頂欄，白底細線，接近政府網頁</span>
+    <button class="on" type="button" onclick="show('before', this)">登入前</button>
+    <button type="button" onclick="show('after', this)">登入後</button>
+  </div>
+
+  <div id="before" class="page on">
+    <header>
+      <div class="head">
+        <div class="brand">電子選舉管理與投票系統<small>Election Management and Voting System</small></div>
+        <nav>
+          <span class="lang">繁體</span>
+          <span class="lang">EN</span>
+          <a href="#">登入</a>
+          <a href="#">註冊</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <h1>公告與選舉</h1>
+      <p class="lead">查閱選舉事務處發布的公告，以及各項選舉和社區民意微投票的時間。</p>
+      <section class="block">
+        <h2>公告</h2>
+        <article class="item">
+          <div><strong>行政長官選舉接受參選</strong><p>參選期為 2026年11月1日至11月15日。投票時間將另行公布。</p></div>
+          <span class="tag">全站</span>
+        </article>
+        <article class="item">
+          <div><strong>觀塘區社區民意微投票說明</strong><p>本項表決供參考，不產生法定當選。</p></div>
+          <span class="tag">觀塘區</span>
+        </article>
+      </section>
+      <section class="block">
+        <h2>選舉與微投票</h2>
+        <article class="item">
+          <div><strong>行政長官選舉</strong><p>參選 2026-11-01 至 2026-11-15　投票 2026-12-01</p></div>
+          <span class="tag">未開始</span>
+        </article>
+        <article class="item">
+          <div><strong>區議會選舉 · 中區</strong><p>投票截止 2026-11-20 22:00</p></div>
+          <span class="tag">投票中</span>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="after" class="page">
+    <header>
+      <div class="head">
+        <div class="brand">電子選舉管理與投票系統<small>Election Management and Voting System</small></div>
+        <nav>
+          <span class="lang">繁體</span>
+          <a href="#">表決</a>
+          <a href="#">個人資料</a>
+          <a href="#">登出</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="hello"><h1>表決</h1><span>陳大文</span></div>
+      <section class="block">
+        <h2>進行中的表決</h2>
+        <article class="item">
+          <div><strong>區議會選舉 · 中區</strong><p>你已符合資格。投票截止 2026-11-20 22:00</p></div>
+          <div class="row-actions"><span class="tag">投票中</span><button class="act" type="button">參與投票</button></div>
+        </article>
+        <article class="item">
+          <div><strong>行政長官選舉</strong><p>現正接受參選。投票尚未開始。</p></div>
+          <div class="row-actions"><span class="tag">未開始</span><button class="quiet" type="button">查看</button></div>
+        </article>
+        <article class="item">
+          <div><strong>觀塘區街市開放時間</strong><p>你可以查閱。此區不是你的所屬區，不能投票。</p></div>
+          <div class="row-actions"><span class="tag">微投票</span><button class="quiet" type="button">查閱</button></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script>
+    function show(id, btn) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("on"));
+      document.querySelectorAll(".study button").forEach((b) => b.classList.remove("on"));
+      document.getElementById(id).classList.add("on");
+      btn.classList.add("on");
+    }
+  </script>
+</body>
+</html>

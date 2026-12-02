@@ -606,7 +606,7 @@ export const cases = [
       t.check("新住址看得到", profile.includes("新大廈") && profile.includes("新街 8 號"), profile.slice(0, 800));
       t.check(
         "個人資料看得到地方選區",
-        profile.includes("地方選區") && (profile.includes("A1") || profile.includes("中区")),
+        profile.includes("地方選區") && (profile.includes("A1") || profile.includes("中區")),
         profile.slice(0, 800),
       );
     },

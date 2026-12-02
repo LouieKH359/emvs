@@ -10,6 +10,7 @@ import type {
   PollStatus,
 } from "@emvs/shared";
 import { pool } from "../db/pool.js";
+import { syncElectionStatus } from "./electionStatus.js";
 import { districtByCode } from "@emvs/shared";
 
 type NoticeRow = RowDataPacket & {
@@ -190,10 +191,11 @@ export async function readUpdate(id: string): Promise<PublicUpdateDetail | null>
 }
 
 export async function readPoll(id: string): Promise<PublicPollDetail | null> {
+  await syncElectionStatus(id);
   const [polls] = await pool.query<PollRow[]>(
     `SELECT id, category, status, title_zh, title_en, description_zh, description_en,
             candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at,
-            candidates_confirmed_at
+            candidates_confirmed_at, results_published_at
      FROM elections WHERE id = ? AND status <> 'draft'`,
     [id],
   );
@@ -218,7 +220,8 @@ export async function readPoll(id: string): Promise<PublicPollDetail | null> {
     descriptionZh: poll.description_zh,
     descriptionEn: poll.description_en,
     manifestos: manifestos.map(manifestoOf),
-    assignments: assignments.map((row) => {
+    // FR-66：公布結果之後，才公開確認時賦予的類別、賬戶和時限。
+    assignments: poll.results_published_at === null ? [] : assignments.map((row) => {
       const district = row.district_code ? districtByCode(String(row.district_code)) : null;
       return {
         nameZh: String(row.name_zh ?? ""),

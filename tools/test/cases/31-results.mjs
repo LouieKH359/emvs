@@ -177,11 +177,20 @@ export const cases = [
       );
 
       const votedView = await totals(voterA.session, pollId);
-      gaps.expect(
-        "公布前已投票的人看得到合計（FR-25「向已投票的人顯示」）",
-        votedView.status === 200,
-        `GET /polls/:id/totals 回 ${votedView.status} ${votedView.body.code ?? ""}；找不到任何場次層「向已投票的人顯示」設定`,
+      t.check(
+        "公布前，場次預設不向已投票的人顯示合計",
+        votedView.status === 403 && votedView.body.code === "results_not_published",
+        `回 ${votedView.status} ${votedView.body.code ?? ""}`,
       );
+
+      await db.query("UPDATE elections SET show_totals_to_voters = 1 WHERE id = ?", [pollId]);
+      const optedIn = await totals(voterA.session, pollId);
+      t.check(
+        "開啟「向已投票的人顯示合計」後，已投票的人看得到",
+        optedIn.status === 200,
+        `回 ${optedIn.status} ${optedIn.body.code ?? ""}`,
+      );
+      await db.query("UPDATE elections SET show_totals_to_voters = 0 WHERE id = ?", [pollId]);
 
       const missedView = await totals(voterD.session, pollId);
       t.check(
@@ -211,8 +220,8 @@ export const cases = [
 
       const stillHidden = await totals(voterA.session, pollId);
       t.check(
-        "確認之後、公布之前，已投票的選民仍看得到合計",
-        stillHidden.status === 200,
+        "關閉顯示時，確認之後、公布之前，已投票的選民仍看不到合計",
+        stillHidden.status === 403 && stillHidden.body.code === "results_not_published",
         `回 ${stillHidden.status} ${stillHidden.body.code ?? ""}`,
       );
 

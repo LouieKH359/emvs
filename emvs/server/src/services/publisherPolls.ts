@@ -52,6 +52,8 @@ type Row = RowDataPacket & {
   text_reasons: string | null;
   text_note: string | null;
   created_at: Date;
+  candidacy_opens_at: Date | null;
+  candidacy_closes_at: Date | null;
   voting_opens_at: Date | null;
   voting_closes_at: Date | null;
 };
@@ -66,6 +68,8 @@ function viewOf(row: Row): PublisherPollView {
     reasons: row.text_reasons,
     note: row.text_note,
     submittedAt: new Date(row.created_at).toISOString(),
+    candidacyOpensAt: row.candidacy_opens_at ? new Date(row.candidacy_opens_at).toISOString() : null,
+    candidacyClosesAt: row.candidacy_closes_at ? new Date(row.candidacy_closes_at).toISOString() : null,
     votingOpensAt: row.voting_opens_at ? new Date(row.voting_opens_at).toISOString() : null,
     votingClosesAt: row.voting_closes_at ? new Date(row.voting_closes_at).toISOString() : null,
   };
@@ -100,7 +104,7 @@ export async function closeMyPoll(
     };
   }
   const from = String(row.status);
-  const allowed = action === "cancel" ? ["draft", "not_started"] : ["voting", "closed"];
+  const allowed = action === "cancel" ? ["draft", "not_started", "voting", "closed"] : ["voting", "closed"];
   if (!allowed.includes(from)) {
     return {
       ok: false,
@@ -130,10 +134,132 @@ export async function closeMyPoll(
   return { ok: true, value: { status: next } };
 }
 
+/**
+ * FR-69：發布者可以改自己微投票的時段。開始之前可以改參選與投票時段；
+ * 投票開始之後只可以延後截止時間；已截止而改到未來，回到投票中。
+ */
+export async function rescheduleMyPoll(
+  accountId: number,
+  pollId: string,
+  input: {
+    candidacyOpensAt: string | null;
+    candidacyClosesAt: string | null;
+    votingOpensAt: string;
+    votingClosesAt: string;
+  },
+): Promise<Success<{ status: string }> | Failure> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT id, status, candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at
+       FROM elections WHERE id = ? AND account_id = ? AND category = 'micro_poll'`,
+    [pollId, accountId],
+  );
+  const row = rows[0];
+  if (!row) {
+    return {
+      ok: false,
+      status: 404,
+      body: { code: "not_found", messageZh: "找不到這場微投票。", messageEn: "That micro-poll was not found." },
+    };
+  }
+  const status = String(row.status);
+  if (status === "cancelled" || status === "confirmed") {
+    return {
+      ok: false,
+      status: 409,
+      body: {
+        code: "poll_status_blocked",
+        messageZh: "這一場已經結束，不能再改。",
+        messageEn: "This poll has already finished.",
+      },
+    };
+  }
+  const opens = new Date(input.votingOpensAt).getTime();
+  const closes = new Date(input.votingClosesAt).getTime();
+  if (!Number.isFinite(opens) || !Number.isFinite(closes) || opens >= closes) {
+    return {
+      ok: false,
+      status: 400,
+      body: {
+        code: "poll_time_invalid",
+        messageZh: "投票開始時間必須早於截止時間。",
+        messageEn: "Voting must open before it closes.",
+      },
+    };
+  }
+  const oldOpens = new Date(row.voting_opens_at as Date).getTime();
+  const oldCloses = new Date(row.voting_closes_at as Date).getTime();
+  const started = status === "voting" || status === "closed";
+  if (started) {
+    if (Math.abs(opens - oldOpens) > 1000 || closes <= oldCloses) {
+      return {
+        ok: false,
+        status: 409,
+        body: {
+          code: "poll_schedule_locked",
+          messageZh: "投票已經開始，只可以延後截止時間。",
+          messageEn: "Voting has started; only the closing time can be extended.",
+        },
+      };
+    }
+    const nextStatus = closes > Date.now() ? "voting" : "closed";
+    await pool.query(
+      "UPDATE elections SET voting_closes_at = ?, status = ? WHERE id = ?",
+      [input.votingClosesAt, nextStatus, pollId],
+    );
+    await pool.query(
+      `INSERT INTO operation_logs (actor_kind, actor_id, action, target_kind, target_id, detail_zh, detail_en)
+       VALUES ('account', ?, 'poll.publisher_reschedule', 'election', ?, ?, ?)`,
+      [accountId, pollId, `發布者把微投票 #${pollId} 的截止時間延後`, `Publisher extended micro-poll #${pollId}`],
+    );
+    return { ok: true, value: { status: nextStatus } };
+  }
+  const candidacyOpens = input.candidacyOpensAt ? new Date(input.candidacyOpensAt).getTime() : null;
+  const candidacyCloses = input.candidacyClosesAt ? new Date(input.candidacyClosesAt).getTime() : null;
+  if ((candidacyOpens === null) !== (candidacyCloses === null)) {
+    return {
+      ok: false,
+      status: 400,
+      body: {
+        code: "poll_time_invalid",
+        messageZh: "參選時段要同時填開始與截止。",
+        messageEn: "Fill both the start and end of the candidacy period.",
+      },
+    };
+  }
+  if (candidacyOpens !== null && candidacyCloses !== null && candidacyOpens >= candidacyCloses) {
+    return {
+      ok: false,
+      status: 400,
+      body: {
+        code: "poll_time_invalid",
+        messageZh: "參選開始時間必須早於截止時間。",
+        messageEn: "Candidacy must open before it closes.",
+      },
+    };
+  }
+  await pool.query(
+    `UPDATE elections
+        SET candidacy_opens_at = ?, candidacy_closes_at = ?, voting_opens_at = ?, voting_closes_at = ?
+      WHERE id = ?`,
+    [input.candidacyOpensAt, input.candidacyClosesAt, input.votingOpensAt, input.votingClosesAt, pollId],
+  );
+  let nextStatus = status;
+  if (status === "not_started" && opens <= Date.now() && closes > Date.now()) {
+    await pool.query("UPDATE elections SET status = 'voting' WHERE id = ?", [pollId]);
+    nextStatus = "voting";
+  }
+  await pool.query(
+    `INSERT INTO operation_logs (actor_kind, actor_id, action, target_kind, target_id, detail_zh, detail_en)
+     VALUES ('account', ?, 'poll.publisher_reschedule', 'election', ?, ?, ?)`,
+    [accountId, pollId, `發布者改了微投票 #${pollId} 的時段`, `Publisher changed the schedule of micro-poll #${pollId}`],
+  );
+  return { ok: true, value: { status: nextStatus } };
+}
+
 export async function listMyPolls(accountId: string): Promise<PublisherPollView[]> {
   const [rows] = await pool.query<Row[]>(
     `SELECT id, title_zh, title_en, status, text_review, text_reasons, text_note,
-            created_at, voting_opens_at, voting_closes_at
+            created_at, candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at
        FROM elections
       WHERE account_id = ? AND category = 'micro_poll'
       ORDER BY id DESC`,
@@ -278,7 +404,7 @@ export async function createMicroPoll(
 
   const [rows] = await pool.query<Row[]>(
     `SELECT id, title_zh, title_en, status, text_review, text_reasons, text_note,
-            created_at, voting_opens_at, voting_closes_at
+            created_at, candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at
        FROM elections WHERE id = ?`,
     [String(result.insertId)],
   );

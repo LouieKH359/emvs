@@ -11,6 +11,7 @@ const MUTABLE = [
   "address_changes",
   "administrators",
   "announcements",
+  "ballot_page_opens",
   "browser_trusts",
   "candidacy_applications",
   "choice_attempts",

@@ -254,6 +254,7 @@ export async function createPoll(admin, spec) {
     allowBlank: spec.allowBlank ?? false,
     randomOrder: spec.randomOrder ?? false,
     pageLimitMinutes: spec.pageLimitMinutes ?? 15,
+    showTotalsToVoters: spec.showTotalsToVoters ?? false,
     requireIamBound: spec.requireIamBound ?? false,
     requireRegistrationCheck: spec.requireRegistrationCheck ?? false,
     allowList: spec.allowList ?? [],

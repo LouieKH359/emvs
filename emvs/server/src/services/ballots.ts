@@ -8,6 +8,7 @@ import type {
   MyChoice,
 } from "@emvs/shared";
 import { pool } from "../db/pool.js";
+import { syncElectionStatus } from "./electionStatus.js";
 
 /** Last-four check: three wrong tries suspend the page for five minutes (FR-57). */
 const LAST4_LIMIT = 3;
@@ -87,6 +88,8 @@ function hkClock(value: Date): string {
 }
 
 async function loadPoll(pollId: string): Promise<PollRow | null> {
+  // FR-22：先按時間把狀態推進到投票中或已截止，再看這場能不能投。
+  await syncElectionStatus(pollId);
   const [rows] = await pool.query<PollRow[]>(
     `SELECT id, category, district_code, title_zh, title_en, description_zh, description_en, status,
             voting_opens_at, voting_closes_at,
@@ -290,6 +293,44 @@ export async function notePageTimeout(accountId: number, pollId: string): Promis
   return Number(rows[0]?.timeouts ?? 0);
 }
 
+/** FR-19：選票頁第一次打開的時間，刷新不重新計時。 */
+export async function recordPageOpen(
+  accountId: number,
+  pollId: string,
+): Promise<{ remainingSeconds: number }> {
+  await pool.query(
+    `INSERT IGNORE INTO ballot_page_opens (election_id, account_id, opened_at)
+     SELECT id, ?, UTC_TIMESTAMP() FROM elections WHERE id = ? AND status = 'voting'`,
+    [accountId, pollId],
+  );
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT o.opened_at, e.page_limit_minutes
+       FROM ballot_page_opens o JOIN elections e ON e.id = o.election_id
+      WHERE o.election_id = ? AND o.account_id = ?`,
+    [pollId, accountId],
+  );
+  const opened = rows[0]?.opened_at as Date | undefined;
+  const minutes = Number(rows[0]?.page_limit_minutes ?? 15);
+  if (!opened) return { remainingSeconds: minutes * 60 };
+  const used = Math.floor((Date.now() - new Date(opened).getTime()) / 1000);
+  return { remainingSeconds: Math.max(0, minutes * 60 - used) };
+}
+
+async function pageExpired(
+  accountId: number,
+  pollId: string,
+  limitMinutes: number,
+): Promise<boolean> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT opened_at FROM ballot_page_opens WHERE election_id = ? AND account_id = ?",
+    [pollId, accountId],
+  );
+  const opened = rows[0]?.opened_at as Date | undefined;
+  if (!opened) return false;
+  const used = Date.now() - new Date(opened).getTime();
+  return used > limitMinutes * 60_000;
+}
+
 export async function readBallotPaper(
   accountId: number,
   pollId: string,
@@ -355,6 +396,15 @@ export async function castBallot(
 
   const locked = await timeoutLocked(accountId, pollId);
   if (locked) return locked;
+
+  if (await pageExpired(accountId, pollId, poll.page_limit_minutes)) {
+    return fail(
+      403,
+      "page_time_expired",
+      "這一頁已經超過時限，請返回表決列表重新開始。",
+      "This ballot page has timed out. Return to the list and start again.",
+    );
+  }
 
   const barred = await voterBarred(accountId, poll, true);
   if (barred) return barred;

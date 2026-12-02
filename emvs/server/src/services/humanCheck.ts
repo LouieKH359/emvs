@@ -56,6 +56,14 @@ export function passChallenge(challengeId: string): { ticket: string; expiresAt:
   return { ticket, expiresAt: new Date(expiresAt).toISOString() };
 }
 
+/** Checks a ticket without spending it, so a rejected ballot can be retried. */
+export function validTicket(ticket: string): boolean {
+  const now = Date.now();
+  prune(now);
+  const entry = tickets.get(ticket);
+  return Boolean(entry && entry.expiresAt > now);
+}
+
 /** Spends a ticket. Unknown, expired and already used tickets all return false. */
 export function consumeTicket(ticket: string): boolean {
   const now = Date.now();

@@ -575,5 +575,11 @@
   "addressDoneTitle": "Submitted",
   "addressDoneLead": "Your address change is waiting for review.",
   "addressDoneGo": "Back to profile",
-  "iamBoundLocked": "A binding cannot be removed. You can still sign in with your password."
+  "iamBoundLocked": "A binding cannot be removed. You can still sign in with your password.",
+  "adminElectionShowTotals": "Show totals to voters before publication",
+  "humanCheckBlockedTitle": "You cannot vote in this poll",
+  "ballotBlocked": "You cannot vote in this poll.",
+  "publishSchedule": "Change dates",
+  "publishExtend": "Extend closing",
+  "publishScheduleSave": "Save dates"
 }

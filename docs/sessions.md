@@ -1554,3 +1554,14 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 **定義了什麼**：沒有新編號。這是對外給測試同學看的文件，按主人要求用繁體；其他外層工程文件仍用簡體，不因此改變 `AGENTS.md` 的通則。
 
 **改了哪些檔案**：`docs/tester-guide.md`、`README.md`、`docs/sessions.md`。
+## S-151 2026-12-03 流程審查後的十項修正
+
+**主人說**：帮我检查一下整个系统的流程，看看有没有什么操作步骤是不合理的或者返回的值其实不太合理。之後定下「未公布时，已投票者不该看到合计」，並要求列出還要定義的事項後開工。
+
+**做了什麼**：先讀服務與路由、用探針重現，列出十項：通行證先消耗、狀態不自動推進、投票中可改規則、頁面時限只在瀏覽器、FR-25 缺開關、延長截止不回投票中、賦予名單提前公開、發布者不能改期、先驗證後資格、地方選區簡體。取得四項取捨後逐項修正：通行證改為選票校驗成功後才消耗；新增 `syncElectionStatus` 令狀態隨時間推進，未確認參選人的場次維持未開始；投票開始後只准改標題、說明與延長截止；新表 `ballot_page_opens` 記錄第一次打開時間；FR-25 加場次開關、預設關閉；延長已截止的場次回投票中；公開頁只在公布後列出賦予名單；發布者可改期與取消；驗證頁先查資格；地方選區名稱改繁體。全套 56 條重跑通過，並補了三條斷言（通行證重用、刷新不重新計時、FR-25 預設與開啟）。
+
+**定義了什麼**：FR-25 補「預設不顯示，場次可開啟」；FR-19、FR-22、FR-66、FR-69 的執行細節寫進實作說明。章程升到 0.30，演化表加兩行。
+
+**改了哪些檔案**：`emvs/server/sql/023_show_totals_setting.sql`、`024_ballot_page_opens.sql`、`emvs/server/src/services/{electionStatus,adminContent,ballots,publicContent,humanCheck,publisherPolls}.ts`、`emvs/server/src/console/results.ts`、`emvs/server/src/routes/{adminContent,ballots,publisher}.ts`、`emvs/server/scripts/apply-grants.ts`、`emvs/client/src/pages/{AdminElectionPages,HumanCheckPage,BallotPages,PublishPage}.tsx`、`emvs/client/src/locales/{zh-Hant,en}.json`、`emvs/shared/src/{index,districts}.ts`、`tools/test/cases/{21-profile,22-candidacy,30-voting,31-results,40-user}.mjs`、`tools/test/harness.mjs`、`docs/{requirements,implementation,testing,evolution,sessions}.md`、`emvs/docs/system-charter.md`。
+
+**仍開放**：這一輪已隨本次提交寫入 Git；資料庫仍有測試場次，交付前要全局重置再重建示範資料。

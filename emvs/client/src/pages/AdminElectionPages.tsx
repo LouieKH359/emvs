@@ -155,6 +155,7 @@ type Draft = {
   allowBlank: boolean;
   randomOrder: boolean;
   pageLimitMinutes: number;
+  showTotalsToVoters: boolean;
   requireIamBound: boolean;
   requireRegistrationCheck: boolean;
   requiresPhoto: boolean;
@@ -187,6 +188,7 @@ const BLANK: Draft = {
   allowBlank: false,
   randomOrder: false,
   pageLimitMinutes: 15,
+  showTotalsToVoters: false,
   requireIamBound: false,
   requireRegistrationCheck: false,
   requiresPhoto: false,
@@ -212,6 +214,7 @@ function draftOf(detail: AdminElectionDetail): Draft {
     allowBlank: detail.allowBlank,
     randomOrder: detail.randomOrder,
     pageLimitMinutes: detail.pageLimitMinutes,
+    showTotalsToVoters: detail.showTotalsToVoters,
     requireIamBound: detail.requireIamBound,
     requireRegistrationCheck: detail.requireRegistrationCheck,
     requiresPhoto: detail.requiresPhoto,
@@ -387,6 +390,7 @@ export function AdminElectionEditPage() {
       allowBlank: draft.allowBlank,
       randomOrder: draft.randomOrder,
       pageLimitMinutes: draft.pageLimitMinutes,
+      showTotalsToVoters: draft.showTotalsToVoters,
       requireIamBound: draft.requireIamBound,
       requireRegistrationCheck: draft.requireRegistrationCheck,
       requiresPhoto: draft.requiresPhoto,
@@ -752,6 +756,16 @@ export function AdminElectionEditPage() {
                 onChange={(event) => set("requireRegistrationCheck", event.target.checked)}
               />
               {t("adminElectionRequireCheck")}
+            </label>
+            <label className="checkbox-label" htmlFor="show-totals-to-voters">
+              <input
+                id="show-totals-to-voters"
+                type="checkbox"
+                checked={draft.showTotalsToVoters}
+                disabled={locked}
+                onChange={(event) => set("showTotalsToVoters", event.target.checked)}
+              />
+              {t("adminElectionShowTotals")}
             </label>
             <label className="checkbox-label" htmlFor="requires-photo">
               <input

@@ -211,6 +211,36 @@ export const cases = [
         `${duplicate.status} ${duplicate.body?.code}`,
       );
 
+      // ── FR-19：通行證在選票校驗失敗後仍可重用，不必重做人機驗證。 ──
+      const retryPoll = await createPoll(admin, {
+        category: "legislative_council",
+        titleZh: "R30 通行證重試",
+        titleEn: "R30 ticket retry",
+        votingOpensAt: iso(-5),
+        votingClosesAt: iso(60),
+        maxChoices: 2,
+        mustFill: true,
+        allowBlank: false,
+        options: OPTIONS.slice(0, 2),
+      });
+      const retryVoter = await newVoter(t, { nameZh: "R30 重試者", nameEn: "R30 Retry" });
+      await openPoll(admin, retryPoll);
+      const retryPaper = (await ballotPaper(retryVoter.session, retryPoll)).body;
+      const retryIds = retryPaper.options.map((option) => option.id);
+      const retryTicket = await humanTicket(retryVoter.session, retryPoll);
+      const tooFew = await castBallot(retryVoter.session, retryPoll, [retryIds[0]], retryTicket);
+      t.check(
+        "R30 未選滿被拒",
+        tooFew.status === 400 && tooFew.body?.code === "ballot_wrong_count",
+        `${tooFew.status} ${tooFew.body?.code}`,
+      );
+      const retried = await castBallot(retryVoter.session, retryPoll, retryIds, retryTicket);
+      t.check(
+        "R30 校驗失敗後同一通行證仍可投",
+        retried.status === 201,
+        `${retried.status} ${retried.body?.code}`,
+      );
+
       await openBallot(voter.session, multi);
       await page.getByRole("button", { name: /選項甲/ }).click();
       await page.getByRole("button", { name: /選項甲/ }).click();
@@ -380,6 +410,23 @@ export const cases = [
       t.check("R31 第一次逾時顯示已超時", (await voter.session.bodyText()).includes("投票頁已經超時"));
       t.check("R31 逾時後選項不能再按", await page.locator(".ballot-row").first().isDisabled());
       t.check("R31 逾時後未留下選票", (await ballotCount(poll)) === 0);
+      const [pageOpens] = await db.query(
+        "SELECT opened_at FROM ballot_page_opens WHERE election_id = ? AND account_id = ?",
+        [poll, voter.accountId],
+      );
+      t.check("R31 伺服器記錄了第一次打開時間", pageOpens.length === 1, JSON.stringify(pageOpens));
+      const openedAt = pageOpens[0]?.opened_at;
+      const reopen = await voter.session.api("POST", `/api/v1/polls/${poll}/page-open`, {}, 200);
+      const [pageOpensAgain] = await db.query(
+        "SELECT opened_at FROM ballot_page_opens WHERE election_id = ? AND account_id = ?",
+        [poll, voter.accountId],
+      );
+      t.check(
+        "R31 刷新不會重新計時",
+        new Date(pageOpensAgain[0]?.opened_at).getTime() === new Date(openedAt).getTime() &&
+          Number(reopen.body?.remainingSeconds) <= 60,
+        `${openedAt} -> ${pageOpensAgain[0]?.opened_at} / ${JSON.stringify(reopen.body)}`,
+      );
 
       // 再次進入，逾時前仍可投；這是「可以再投一次」。
       const secondTicket = await humanTicket(voter.session, poll);

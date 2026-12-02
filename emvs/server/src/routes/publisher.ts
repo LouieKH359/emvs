@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { ApiErrorBody } from "@emvs/shared";
 import { readPublisher } from "../services/publishers.js";
 import { listMyUpdates, submitUpdate } from "../services/updates.js";
-import { closeMyPoll, createMicroPoll, listMyPolls } from "../services/publisherPolls.js";
+import { closeMyPoll, createMicroPoll, listMyPolls, rescheduleMyPoll } from "../services/publisherPolls.js";
 
 const notSignedIn: ApiErrorBody = {
   code: "not_signed_in",
@@ -120,6 +120,24 @@ publisherRouter.put("/publisher/polls/:id", async (request, response) => {
     request.params.id,
     parsed.data.status === "cancelled" ? "cancel" : "end",
   );
+  if (!result.ok) return sendFailure(response, result.status, result.body);
+  response.json(result.value);
+});
+
+publisherRouter.put("/publisher/polls/:id/schedule", async (request, response) => {
+  const signedIn = request.session.accountId;
+  if (!signedIn) return sendFailure(response, 401, notSignedIn);
+  const parsed = z
+    .object({
+      confirm: z.literal(true),
+      candidacyOpensAt: z.string().datetime().nullable(),
+      candidacyClosesAt: z.string().datetime().nullable(),
+      votingOpensAt: z.string().datetime(),
+      votingClosesAt: z.string().datetime(),
+    })
+    .safeParse(request.body);
+  if (!parsed.success) return sendFailure(response, 400, invalidPoll);
+  const result = await rescheduleMyPoll(signedIn, request.params.id, parsed.data);
   if (!result.ok) return sendFailure(response, result.status, result.body);
   response.json(result.value);
 });

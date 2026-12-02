@@ -373,6 +373,8 @@ export type ElectionSettings = {
   allowBlank: boolean;
   randomOrder: boolean;
   pageLimitMinutes: number;
+  /** 公布前是否向已投票的账户显示合计；默认关闭，见 FR-25。 */
+  showTotalsToVoters: boolean;
   /** 只准已绑定智方便的账户投票，见 FR-23、SIM-01。 */
   requireIamBound: boolean;
   /** 只准已完成最近一次选民登记核对的账户投票，见 FR-23。 */
@@ -664,6 +666,8 @@ export type PublisherPollView = {
   reasons: string | null;
   note: string | null;
   submittedAt: string;
+  candidacyOpensAt: string | null;
+  candidacyClosesAt: string | null;
   votingOpensAt: string | null;
   votingClosesAt: string | null;
 };

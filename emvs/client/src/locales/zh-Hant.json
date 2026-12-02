@@ -575,5 +575,11 @@
   "addressDoneTitle": "已提交",
   "addressDoneLead": "住址已提交，審核人員通過後才會更新。",
   "addressDoneGo": "回到個人資料",
-  "iamBoundLocked": "綁定後不能解除。忘記智方便密碼時，仍可用密碼登入。"
+  "iamBoundLocked": "綁定後不能解除。忘記智方便密碼時，仍可用密碼登入。",
+  "adminElectionShowTotals": "向已投票的選民顯示合計（公布前）",
+  "humanCheckBlockedTitle": "現在不能投這一場",
+  "ballotBlocked": "你現在不能投這一場。",
+  "publishSchedule": "改期",
+  "publishExtend": "延長截止",
+  "publishScheduleSave": "儲存時段"
 }

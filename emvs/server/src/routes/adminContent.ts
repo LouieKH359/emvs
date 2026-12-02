@@ -73,6 +73,7 @@ const electionBody = z.object({
   requireIamBound: z.boolean().default(false),
   requireRegistrationCheck: z.boolean().default(false),
   requiresPhoto: z.boolean().default(false),
+  showTotalsToVoters: z.boolean().default(false),
   allowList: z.array(z.string().min(1).max(40)).max(500).default([]),
   excludeList: z.array(z.string().min(1).max(40)).max(500).default([]),
   options: z.array(optionBody).max(40).optional(),

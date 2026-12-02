@@ -526,6 +526,9 @@ export function PublishPage() {
                     {t("publishEndPoll")}
                   </button>
                 ) : null}
+                {item.status !== "cancelled" && item.status !== "confirmed" ? (
+                  <ScheduleEditor item={item} busy={busy} onSaved={reload} />
+                ) : null}
               </li>
             ))}
           </ul>
@@ -558,5 +561,74 @@ export function PublishPage() {
         </div>
       ) : null}
     </div>
+  );
+}
+
+function toLocalInput(value: string | null): string {
+  if (!value) return "";
+  const date = new Date(value);
+  const pad = (part: number) => String(part).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/** FR-69：發布者改自己微投票的時段；投票開始後只准延後截止。 */
+function ScheduleEditor({
+  item,
+  busy,
+  onSaved,
+}: {
+  item: PublisherPollView;
+  busy: boolean;
+  onSaved: () => Promise<void>;
+}) {
+  const { t, i18n } = useTranslation();
+  const language = i18n.language.startsWith("en") ? "en" : "zh";
+  const started = item.status === "voting" || item.status === "closed";
+  const [opens, setOpens] = useState(toLocalInput(item.votingOpensAt));
+  const [closes, setCloses] = useState(toLocalInput(item.votingClosesAt));
+  const [saving, setSaving] = useState(false);
+  const [problem, setProblem] = useState("");
+
+  const save = async () => {
+    setProblem("");
+    setSaving(true);
+    const response = await fetch(`/api/v1/publisher/polls/${item.id}/schedule`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        confirm: true,
+        candidacyOpensAt: item.candidacyOpensAt,
+        candidacyClosesAt: item.candidacyClosesAt,
+        votingOpensAt: new Date(opens).toISOString(),
+        votingClosesAt: new Date(closes).toISOString(),
+      }),
+    });
+    setSaving(false);
+    if (!response.ok) {
+      const body = (await response.json()) as ApiErrorBody;
+      setProblem(pick(language, body.messageZh, body.messageEn));
+      return;
+    }
+    await onSaved();
+  };
+
+  return (
+    <details className="schedule-editor">
+      <summary>{started ? t("publishExtend") : t("publishSchedule")}</summary>
+      {started ? null : (
+        <label>
+          {t("adminElectionVotingOpens")}
+          <input type="datetime-local" value={opens} onChange={(event) => setOpens(event.target.value)} />
+        </label>
+      )}
+      <label>
+        {t("adminElectionVotingCloses")}
+        <input type="datetime-local" value={closes} onChange={(event) => setCloses(event.target.value)} />
+      </label>
+      {problem ? <p className="error">{problem}</p> : null}
+      <button type="button" className="btn-secondary" disabled={busy || saving} onClick={() => void save()}>
+        {t("publishScheduleSave")}
+      </button>
+    </details>
   );
 }

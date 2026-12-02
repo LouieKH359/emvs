@@ -326,6 +326,7 @@ export async function readElection(id: string): Promise<AdminElectionDetail | nu
     allowBlank: Boolean(row.allow_blank),
     randomOrder: Boolean(row.random_order),
     pageLimitMinutes: Number(row.page_limit_minutes),
+    showTotalsToVoters: Boolean(row.show_totals_to_voters),
     requireIamBound: Boolean(row.require_iam_bound),
     requireRegistrationCheck: Boolean(row.require_registration_check),
     requiresPhoto: Boolean(row.requires_photo),
@@ -382,8 +383,8 @@ export async function createElection(
                               candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at,
                               max_choices, must_fill, allow_blank, random_order, page_limit_minutes,
                               require_iam_bound, require_registration_check, requires_photo,
-                              allow_list_json, exclude_list_json)
-       VALUES (?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                              allow_list_json, exclude_list_json, show_totals_to_voters)
+       VALUES (?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         draft.category,
         draft.districtCode,
@@ -405,6 +406,7 @@ export async function createElection(
         draft.requiresPhoto ? 1 : 0,
         JSON.stringify(draft.allowList),
         JSON.stringify(draft.excludeList),
+        draft.showTotalsToVoters ? 1 : 0,
       ],
     );
     const id = String(result.insertId);
@@ -435,7 +437,11 @@ export async function updateElection(
   try {
     await connection.beginTransaction();
     const [rows] = await connection.query<RowDataPacket[]>(
-      "SELECT status FROM elections WHERE id = ? FOR UPDATE",
+      `SELECT status, category, district_code, candidacy_opens_at, candidacy_closes_at,
+              voting_opens_at, voting_closes_at, max_choices, must_fill, allow_blank,
+              random_order, page_limit_minutes, require_iam_bound, require_registration_check,
+              requires_photo, allow_list_json, exclude_list_json
+         FROM elections WHERE id = ? FOR UPDATE`,
       [id],
     );
     const current = rows[0];
@@ -447,12 +453,68 @@ export async function updateElection(
       await connection.rollback();
       return fail(409, "election_locked", "這場選舉已經結束，不能再改。", "This election is closed for edits.");
     }
+    // 投票開始後只准延長截止時間與改標題、說明；規則、名單與時段都鎖住，見 FR-22。
+    if (current.status === "voting") {
+      const sameTime = (next: string | null, old: Date | string | null): boolean => {
+        if (!next && !old) return true;
+        if (!next || !old) return false;
+        // 表單的 datetime-local 只到分鐘，容許一分鐘內的捨入差異。
+        return Math.abs(new Date(next).getTime() - new Date(old).getTime()) < 60_000;
+      };
+      const [oldOptions] = await connection.query<RowDataPacket[]>(
+        `SELECT id, name_zh, name_en, summary_zh, summary_en
+           FROM poll_options WHERE election_id = ? ORDER BY seq, id`,
+        [id],
+      );
+      const sameOptions =
+        draft.options === undefined ||
+        (draft.options.length === oldOptions.length &&
+          draft.options.every((option, index) => {
+            const old = oldOptions[index];
+            return (
+              String((option as { id?: string }).id ?? "") === String(old.id) &&
+              option.nameZh === old.name_zh &&
+              option.nameEn === old.name_en &&
+              (option.summaryZh ?? "") === (old.summary_zh ?? "") &&
+              (option.summaryEn ?? "") === (old.summary_en ?? "")
+            );
+          }));
+      const changed =
+        draft.category !== current.category ||
+        draft.districtCode !== (current.district_code ?? null) ||
+        !sameTime(draft.votingOpensAt, current.voting_opens_at as Date) ||
+        !sameTime(draft.candidacyOpensAt, current.candidacy_opens_at as Date | null) ||
+        !sameTime(draft.candidacyClosesAt, current.candidacy_closes_at as Date | null) ||
+        draft.maxChoices !== Number(current.max_choices) ||
+        draft.mustFill !== Boolean(current.must_fill) ||
+        draft.allowBlank !== Boolean(current.allow_blank) ||
+        draft.randomOrder !== Boolean(current.random_order) ||
+        draft.pageLimitMinutes !== Number(current.page_limit_minutes) ||
+        draft.requireIamBound !== Boolean(current.require_iam_bound) ||
+        draft.requireRegistrationCheck !== Boolean(current.require_registration_check) ||
+        draft.requiresPhoto !== Boolean(current.requires_photo) ||
+        JSON.stringify(draft.allowList) !== JSON.stringify(parseList(current.allow_list_json)) ||
+        JSON.stringify(draft.excludeList) !== JSON.stringify(parseList(current.exclude_list_json)) ||
+        !sameOptions;
+      const shortens =
+        new Date(current.voting_closes_at as Date).getTime() - new Date(draft.votingClosesAt).getTime() >
+        60_000;
+      if (changed || shortens) {
+        await connection.rollback();
+        return fail(
+          409,
+          "election_locked_after_voting",
+          "投票已經開始，只可以延長截止時間或修改標題、說明。",
+          "Voting has started; only the closing time, title and description may change.",
+        );
+      }
+    }
     await connection.query(
       `UPDATE elections SET category = ?, district_code = ?, title_zh = ?, title_en = ?, description_zh = ?, description_en = ?,
               candidacy_opens_at = ?, candidacy_closes_at = ?, voting_opens_at = ?, voting_closes_at = ?,
               max_choices = ?, must_fill = ?, allow_blank = ?, random_order = ?, page_limit_minutes = ?,
               require_iam_bound = ?, require_registration_check = ?, requires_photo = ?,
-              allow_list_json = ?, exclude_list_json = ?
+              allow_list_json = ?, exclude_list_json = ?, show_totals_to_voters = ?
         WHERE id = ?`,
       [
         draft.category,
@@ -475,9 +537,14 @@ export async function updateElection(
         draft.requiresPhoto ? 1 : 0,
         JSON.stringify(draft.allowList),
         JSON.stringify(draft.excludeList),
+        draft.showTotalsToVoters ? 1 : 0,
         id,
       ],
     );
+    // FR-22／CFG-15：已截止的場次把截止時間改到未來，就回到投票中。
+    if (current.status === "closed" && new Date(draft.votingClosesAt).getTime() > Date.now()) {
+      await connection.query("UPDATE elections SET status = 'voting' WHERE id = ?", [id]);
+    }
     // 改早投票開始日之後，原本剛好夠歲的申請可能不再夠歲：
     // 直接改為拒絕並記 RSN-10，不再留在待審列。
     const minimumAge =

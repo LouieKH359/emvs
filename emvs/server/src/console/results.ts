@@ -1,6 +1,7 @@
 import type { RowDataPacket } from "mysql2/promise";
 import type { ApiErrorBody, ConsolePollDisplayResult, ConsolePublishResult, PollTotals } from "@emvs/shared";
 import { maintenancePool, pool } from "../db/pool.js";
+import { syncElectionStatus } from "../services/electionStatus.js";
 import type { WriteFailure } from "./state.js";
 
 /**
@@ -25,29 +26,29 @@ const notClosed: ApiErrorBody = {
   messageEn: "Only a closed, ended or confirmed election can publish its results.",
 };
 
-/** 管理員看得到未公布的合計；已投票的選民也看得到；其餘人要等公布，見 TL-07。 */
+/** 管理員看得到未公布的合計；場次設定允許時，已投票的選民也看得到；其餘人要等公布，見 TL-07、FR-25。 */
 export async function readTotals(
   pollId: string,
   admin: boolean,
   accountId?: number,
 ): Promise<WriteFailure | PollTotals> {
+  await syncElectionStatus(pollId);
   const [polls] = await pool.query<RowDataPacket[]>(
-    "SELECT id, results_published_at, results_display FROM elections WHERE id = ?",
+    "SELECT id, results_published_at, results_display, show_totals_to_voters FROM elections WHERE id = ?",
     [pollId],
   );
   const poll = polls[0];
   if (!poll) return { status: 404, body: pollNotFound };
 
   const published = poll.results_published_at !== null;
-  if (!published && !admin && accountId) {
-    // FR-25：已投票的人可以在公布前看到合計，未投票的人仍要等公布。
+  if (!published && !admin) {
+    // FR-25：預設不向已投票的人顯示；只有該場開啟設定時才顯示。
+    if (!accountId || !poll.show_totals_to_voters) return { status: 403, body: resultsNotPublished };
     const [mine] = await pool.query<RowDataPacket[]>(
       "SELECT id FROM ballots WHERE election_id = ? AND account_id = ? LIMIT 1",
       [pollId, accountId],
     );
     if (mine.length === 0) return { status: 403, body: resultsNotPublished };
-  } else if (!published && !admin) {
-    return { status: 403, body: resultsNotPublished };
   }
 
   const [options] = await pool.query<RowDataPacket[]>(

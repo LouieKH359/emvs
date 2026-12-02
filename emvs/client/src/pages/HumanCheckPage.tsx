@@ -15,12 +15,13 @@ export function HumanCheckPage() {
   const { id } = useParams();
   const pollId = id ?? "";
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [stage, setStage] = useState<Stage>("idle");
   const [challengeId, setChallengeId] = useState("");
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [alreadyVoted, setAlreadyVoted] = useState(false);
+  const [blocked, setBlocked] = useState<string | null>(null);
   const timer = useRef<number | null>(null);
 
   /** FR-19／FR-68：已經投過的人不必再做一次人機驗證，先看自己投過沒有。 */
@@ -32,8 +33,19 @@ export function HumanCheckPage() {
           headers: { Accept: "application/json" },
         });
         if (response.status === 403) {
-          const body = (await response.json().catch(() => ({}))) as { code?: string };
-          if (live && body.code === "profile_incomplete") navigate("/iam-smart/profile");
+          const body = (await response.json().catch(() => ({}))) as {
+            code?: string;
+            messageZh?: string;
+            messageEn?: string;
+          };
+          if (live && body.code === "profile_incomplete") {
+            navigate("/iam-smart/profile");
+            return;
+          }
+          // 資格不符的人不該先做一次人機驗證；直接把原因寫在這一頁。
+          if (live && body.code) {
+            setBlocked(i18n.language === "en" ? (body.messageEn ?? t("ballotBlocked")) : (body.messageZh ?? t("ballotBlocked")));
+          }
           return;
         }
         if (!response.ok) return;
@@ -64,8 +76,8 @@ export function HumanCheckPage() {
   }, []);
 
   useEffect(() => {
-    void requestChallenge();
-  }, [requestChallenge]);
+    if (!blocked) void requestChallenge();
+  }, [requestChallenge, blocked]);
 
   useEffect(
     () => () => {
@@ -113,6 +125,18 @@ export function HumanCheckPage() {
   }
 
   const checked = stage !== "idle";
+
+  if (blocked) {
+    return (
+      <article className="card humancheck-card">
+        <p className="page-back">
+          <Link to={`/polls/${pollId}`}>{t("ballotBackToPoll")}</Link>
+        </p>
+        <h1>{t("humanCheckBlockedTitle")}</h1>
+        <p className="form-error">{blocked}</p>
+      </article>
+    );
+  }
 
   if (alreadyVoted) {
     return (

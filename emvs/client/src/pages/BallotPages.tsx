@@ -64,7 +64,18 @@ export function BallotPage() {
       }
       const loaded = body as BallotPaper;
       setPaper(loaded);
-      setSecondsLeft(loaded.pageLimitMinutes * 60);
+      // FR-19：時限從第一次打開選票頁起算，刷新沿用伺服器記下的時間。
+      if (loaded.votedAt) {
+        setSecondsLeft(loaded.pageLimitMinutes * 60);
+        return;
+      }
+      void fetch(`/api/v1/polls/${id}/page-open`, {
+        method: "POST",
+        credentials: "include",
+      }).then(async (opened) => {
+        const timing = opened.ok ? ((await opened.json()) as { remainingSeconds?: number }) : null;
+        setSecondsLeft(timing?.remainingSeconds ?? loaded.pageLimitMinutes * 60);
+      });
     });
   }, [id, navigate, language, ticket]);
 

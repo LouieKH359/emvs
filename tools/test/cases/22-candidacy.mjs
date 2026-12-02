@@ -55,7 +55,7 @@ function localInput(isoString) {
 let hkidSerial = 0;
 function freshHkid(prefix = "T") {
   hkidSerial += 1;
-  const body = String(100000 + ((Date.now() + hkidSerial * 7919) % 899999)).padStart(6, "0");
+  const body = String(100000 + Math.floor(Math.random() * 899999)).padStart(6, "0");
   return makeHkid(prefix, body);
 }
 
@@ -622,7 +622,12 @@ export const cases = [
       if (statusRows[0]?.status === "draft") {
         await setPollStatus(admin, String(created.id), "not_started");
       }
-      const opened = await setPollStatus(admin, String(created.id), "voting");
+      // 公開頁讀取時可能已按時間自動推進到投票中；已是投票中就不必再推。
+      const [beforeOpen] = await db.query("SELECT status FROM elections WHERE id = ?", [created.id]);
+      const opened =
+        beforeOpen[0]?.status === "voting"
+          ? { status: 200, body: { status: "voting" } }
+          : await setPollStatus(admin, String(created.id), "voting");
       t.check(
         "微投票可以推進到投票中",
         opened.status === 200,

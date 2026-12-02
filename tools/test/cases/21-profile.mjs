@@ -447,8 +447,10 @@ export const cases = [
         `${blockedConstituency.status} ${JSON.stringify(blockedConstituency.body)}`,
       );
 
-      // 人也真的走一次：過人機驗證後，選票頁載入時被拒絕，畫面要說明不能投。
-      await passHumanCheck(s, byDistrict);
+      // 人也真的走一次：按「參與投票」後，驗證頁先查資格，選票頁未開就說明不能投。
+      await s.goto(`/polls/${byDistrict}`);
+      await s.clickText("參與投票");
+      await s.page.waitForURL(/\/polls\/[^/]+\/verify/, { timeout: 10000 });
       await s.page.waitForFunction(
         () => (document.body?.innerText ?? "").includes("你的住址尚未審核通過"),
         null,

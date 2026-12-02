@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { z } from "zod";
 import type { ApiErrorBody } from "@emvs/shared";
-import { castBallot, notePageTimeout, readBallotPaper, readMyChoice } from "../services/ballots.js";
-import { consumeTicket } from "../services/humanCheck.js";
+import { castBallot, notePageTimeout, readBallotPaper, readMyChoice, recordPageOpen } from "../services/ballots.js";
+import { consumeTicket, validTicket } from "../services/humanCheck.js";
 
 export const ballotRouter = Router();
 
@@ -45,6 +45,15 @@ ballotRouter.get("/polls/:id/ballot", async (request, response) => {
   response.json(result.value);
 });
 
+ballotRouter.post("/polls/:id/page-open", async (request, response) => {
+  const accountId = request.session.accountId;
+  if (!accountId) {
+    response.status(401).json(signedOut);
+    return;
+  }
+  response.json(await recordPageOpen(accountId, request.params.id));
+});
+
 ballotRouter.post("/polls/:id/page-timeout", async (request, response) => {
   const accountId = request.session.accountId;
   if (!accountId) {
@@ -71,7 +80,7 @@ ballotRouter.post("/polls/:id/ballots", async (request, response) => {
     response.status(400).json(ticketMissing ? humanCheckRequired : invalid);
     return;
   }
-  if (!consumeTicket(parsed.data.ticket)) {
+  if (!validTicket(parsed.data.ticket)) {
     response.status(400).json(humanCheckRequired);
     return;
   }
@@ -80,6 +89,8 @@ ballotRouter.post("/polls/:id/ballots", async (request, response) => {
     sendFailure(response, result);
     return;
   }
+  // 選票已寫入才花掉通行證；數量不符、重複選項等被拒時可以改完再交。
+  consumeTicket(parsed.data.ticket);
   response.status(201).json(result.value);
 });
 

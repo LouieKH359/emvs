@@ -1565,3 +1565,15 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 **改了哪些檔案**：`emvs/server/sql/023_show_totals_setting.sql`、`024_ballot_page_opens.sql`、`emvs/server/src/services/{electionStatus,adminContent,ballots,publicContent,humanCheck,publisherPolls}.ts`、`emvs/server/src/console/results.ts`、`emvs/server/src/routes/{adminContent,ballots,publisher}.ts`、`emvs/server/scripts/apply-grants.ts`、`emvs/client/src/pages/{AdminElectionPages,HumanCheckPage,BallotPages,PublishPage}.tsx`、`emvs/client/src/locales/{zh-Hant,en}.json`、`emvs/shared/src/{index,districts}.ts`、`tools/test/cases/{21-profile,22-candidacy,30-voting,31-results,40-user}.mjs`、`tools/test/harness.mjs`、`docs/{requirements,implementation,testing,evolution,sessions}.md`、`emvs/docs/system-charter.md`。
 
 **仍開放**：這一輪已隨本次提交寫入 Git；資料庫仍有測試場次，交付前要全局重置再重建示範資料。
+
+## S-152 2026-12-04 演示錄影路線
+
+**主人說**：明天拍視頻做 demo，要一份 20 分鐘以內的演講稿和操作路線；並問清庫是不是等於操作台按預設把舊場次清掉再建新的。
+
+**做了什麼**：查了預設與全局重置的實際範圍。預設只清同一類別的所有場次；全局重置清掉全部場次、選票、公告、近況、審核與記錄，保留系統管理員與其他真實帳戶。據此寫了 `docs/demo-runbook.md`：清庫說明、錄影前十分鐘的資料擺位、三個未使用的身份證號、九段時間軸（開場、登記、登入與資料、智方便、投票、審核、發布者、管理員、收尾）、每段英文旁白與繁體操作、超時與智方便掃碼的備用方案。另寫 `tools/demo/prepare.mjs`，一條命令完成全局重置、清掉智方便名冊舊帳戶、建四場預設、公布微投票結果與發公告，並印出賦予類別要用的帳戶編號。
+
+**定義了什麼**：沒有新需求編號。這是演示製作物，不改系統行為。
+
+**改了哪些檔案**：`docs/demo-runbook.md`（新增）、`tools/demo/prepare.mjs`（新增）、`docs/sessions.md`。
+
+**仍開放**：已跑過一次 `prepare.mjs`，資料庫現在是四場示範資料（行政長官 1441 投票中、立法會 1442 待確認參選、區議會 1443 投票中、微投票 1444 已結束並公布，公告已發）；錄影前若已過投票時段或排練過，再跑一次即可。

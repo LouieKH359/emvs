@@ -1533,7 +1533,7 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 
 **改了哪些檔案**：`emvs/client/src/console/panels/IdentityPanel.tsx`、`docs/sessions.md`。
 
-**其餘**：同一輪也做了本地 Git 首次提交 `8f4051a`（含需求、實作、測試與三容器），提交身份暫用本機占位 `Louie <louie@localhost>`，接 GitHub 時可改。
+**其餘**：同一輪也做了本地 Git 首次提交（含需求、實作、測試與三容器）。2026-12-04 上傳 GitHub 前改寫歷史、移除課程原文與演示素材，提交雜湊已改變，首次提交現為 `3bad7c6`；提交身份仍是本機占位 `Louie <louie@localhost>`，接 GitHub 時可改。
 ## S-149 2026-12-03 試用操作指南
 
 **主人說**：要一份最基礎的操作指南，給同學測試時順便看。

@@ -1631,3 +1631,15 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`AGENTS.md`、`README.md`、新增 `README.zh-Hant.md`、`docs/` 與 `tools/` 下多份文件與腳本、`emvs/` 內多個註解與繁體字串、四個 `docs/style-studies/for-gemini/` 檔名、`ppt/index.html`。
 
 **仍開放**：`ppt/` 與 PPTX 內嵌的應用截圖是較早錄製的，部分按鈕仍是簡體；要完全一致需重錄。GitHub 上的 README 也要等這次提交推送後才更新。
+
+## S-157 2026-12-04 補上投票後「我的選擇」的文案鍵
+
+**做了什麼**：驗收時發現，已投票的人再開投票頁，畫面顯示原始鍵 `ballotMyChoice`，因為 `emvs/client/src/pages/HumanCheckPage.tsx:151` 用了不存在的文案鍵。改用已有的 `myChoice`（繁中「我的選擇」、英文「My choice」），只改一行，不加新文案。
+
+**驗證**：`X02` 重跑，投票頁文字已見「我的選擇」；`npm.cmd run typecheck` 兩包 0 錯誤；全套 56 條再跑 **56 / 56 通過**。另記一次：先前一次全套得 55 / 56，原因是同一時間跑了 `tools/demo/prepare.mjs` 清庫，R44 的場次被刪而回 404，不是產品缺陷；之後改為測試完成才重建示範資料。
+
+**定義了什麼**：沒有新需求編號，也沒有改介面規則。
+
+**改了哪些檔案**：`emvs/client/src/pages/HumanCheckPage.tsx`、`docs/sessions.md`。
+
+**仍開放**：無。

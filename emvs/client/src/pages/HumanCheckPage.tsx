@@ -148,7 +148,7 @@ export function HumanCheckPage() {
         <p className="muted">{t("ballotAlreadyLead")}</p>
         <p>
           <Link className="btn-primary" to={`/polls/${pollId}/choice`}>
-            {t("ballotMyChoice")}
+            {t("myChoice")}
           </Link>
         </p>
       </article>

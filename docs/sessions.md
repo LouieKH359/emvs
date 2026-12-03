@@ -1577,3 +1577,15 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 **改了哪些檔案**：`docs/demo-runbook.md`（新增）、`tools/demo/prepare.mjs`（新增）、`docs/sessions.md`。
 
 **仍開放**：已跑過一次 `prepare.mjs`，資料庫現在是四場示範資料（行政長官 1441 投票中、立法會 1442 待確認參選、區議會 1443 投票中、微投票 1444 已結束並公布，公告已發）；錄影前若已過投票時段或排練過，再跑一次即可。
+
+## S-153 2026-12-04 上傳 GitHub
+
+**主人問**：GitHub 要上傳哪些部分，是否整個完整上傳；又問 `.env` 這類能拿到個人資料的東西，別人拿到了是否也用不了。
+
+**做了什麼**：決定用公開倉庫，讓老師可直接開連結。上傳前把 `course/`、`ppt/`、`docs/shots/`、`EMVS-presentation-GROUP48.pptx`、`ppt.zip` 從**全部提交歷史**移除（`git filter-branch`，提交說明與時間保留，雜湊改寫），本地完整備份在 `D:\Study\emvs-backup.git`。這五項仍在工作目錄，但已加進 `.gitignore`。`docs/testing.md` 與 `docs/sessions.md` 的個人域名改成 `emvs.example.com`、Access 主機名改成 `access.example.com`，並刪去預設管理員密碼字樣。首次提交的新雜湊是 `3bad7c6`。
+
+**驗證**：遠端 `origin/main` 244 個檔案、`.git` 由 88 MB 降到 1.65 MB；遠端沒有 `.env`、`local.env`、`server/data`、`course/`、`ppt/`、`docs/shots/`、`.pptx`、`ppt.zip`。推送成功，`https://github.com/LouieKH359/emvs`。
+
+**定義了什麼**：沒有新需求編號。倉庫地址記為 `https://github.com/LouieKH359/emvs`；報告與 README 尚未改。
+
+**改了哪些檔案**：`.gitignore`、`docs/testing.md`、`docs/sessions.md`。

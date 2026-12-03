@@ -1290,7 +1290,7 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 
 **做了什么**：生成 EMVS-presentation-GROUP48.pptx，第 1 页是线上版链接卡，第 2–15 页依次是网页版 14 页的 1920×1080 截图（整页铺满 16:9）。
 
-**为什么**：主人要用文件交功课，正式演示仍用网页版；所以 ppt 只做静态备份，第 1 页把 https://ppt.louiekh359.com 写成可点链接，并说明动效在网页版。
+**为什么**：主人要用文件交功课，正式演示仍用网页版；所以 ppt 只做静态备份，第 1 页把 https://ppt.example.com 写成可点链接，并说明动效在网页版。
 
 **怎么做的**：Playwright 以 1920×1080 渲染 14 页（隐藏 #hint、#nav），python-pptx 拼成 13.333×7.5 英寸，每页写成一张整页图，附一句话备注。
 
@@ -1412,13 +1412,13 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 
 **主人問**：第二天重開機之後，隧道又不管用了，為什麼。
 
-**症狀**：控制台四個服務都在跑，但隧道卡片顯示的是 `https://accessory-cayman-every-dynamic.trycloudflare.com` 這種臨時地址，固定域名 `emvs.louiekh359.com` 沒有路由。
+**症狀**：控制台四個服務都在跑，但隧道卡片顯示的是 `https://accessory-cayman-every-dynamic.trycloudflare.com` 這種臨時地址，固定域名 `emvs.example.com` 沒有路由。
 
 **原因**：2026-11-25 那次是啟動進程時把 `TUNNEL_TOKEN` 放在環境變數裡，只存在於那個進程的記憶體。重開機後控制台重新讀 `.env`，裡面沒有這個鍵，隧道的邏輯就退回合規的臨時隧道。這不是壞掉，是「命名隧道沒有被記住」。
 
 **修法**：新增 `tools/launcher/local.env`（不進 Git，`.gitignore` 已排除），放這台機器自己的值：`TUNNEL_TOKEN` 與 `PUBLIC_ORIGINS`。`tools/launcher/server.mjs` 與 `emvs/server/src/env.ts` 都改成兩份檔案一起讀，同名的鍵以根目錄 `.env` 為準，`local.env` 只補缺。
 
-**驗證**：重啟控制台後隧道卡片顯示「使用 TUNNEL_TOKEN 運行隧道」、網址回到 `https://emvs.louiekh359.com`；公網請求回 302 跳到 `mute-heart-9bf3.cloudflareaccess.com`（Access 生效）；`POST /api/v1/iam-smart/challenges` 帶 `pageOrigin=https://emvs.louiekh359.com` 回 200 並附二維碼，說明 `PUBLIC_ORIGINS` 也讀到了；`npm.cmd run typecheck` 兩包 0 錯誤。
+**驗證**：重啟控制台後隧道卡片顯示「使用 TUNNEL_TOKEN 運行隧道」、網址回到 `https://emvs.example.com`；公網請求回 302 跳到 `access.example.com`（Access 生效）；`POST /api/v1/iam-smart/challenges` 帶 `pageOrigin=https://emvs.example.com` 回 200 並附二維碼，說明 `PUBLIC_ORIGINS` 也讀到了；`npm.cmd run typecheck` 兩包 0 錯誤。
 
 **定義了什麼**：沒有新編號。`docs/implementation.md` 的變數表下面補一句：三個變數可寫在 `.env` 或 `tools/launcher/local.env`，後者只放本機值、不進 Git。
 

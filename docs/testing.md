@@ -399,10 +399,10 @@
 2026-11-25 晚再次补跑，这次四个服务一起起来：
 
 - 控制台的「全部启动」按 db → api → web → tunnel 走通，返回 `{"ok":true,"started":["db","api","web","tunnel"]}`；MySQL 健康状态 healthy，接口 `GET /api/v1/health` 回 `{"status":"ok","database":"ok"}`，网页 `http://127.0.0.1:5173/` 回 200。
-- 隧道用临时隧道模式起来，地址 `https://symphony-luck-describing-conflict.trycloudflare.com`；用 Node 的 `fetch` 请求该地址得到 403，正文是 Vite 的 `Blocked request. This host … is not allowed.`——这说明隧道确实转到了本机 Vite，只是临时域名不在 `PUBLIC_HOSTS` 里。固定域名 `emvs.louiekh359.com` 已写进 `PUBLIC_HOSTS`，换成命名隧道后应可直接打开。
-- 期间修掉一个启动阻塞：`.env` 的 `SESSION_SECRET` 短于 16 字符，接口启动即抛 `Missing database settings in the root .env file.`。已把该报错改成列出不合规的键名（不打印值），并把管理员密码从默认的 `Admin123!` 改成新的 scrypt 哈希，`POST /api/v1/admin-sessions` 实测回 `{"status":"signed_in"}`。
+- 隧道用临时隧道模式起来，地址 `https://symphony-luck-describing-conflict.trycloudflare.com`；用 Node 的 `fetch` 请求该地址得到 403，正文是 Vite 的 `Blocked request. This host … is not allowed.`——这说明隧道确实转到了本机 Vite，只是临时域名不在 `PUBLIC_HOSTS` 里。固定域名 `emvs.example.com` 已写进 `PUBLIC_HOSTS`，换成命名隧道后应可直接打开。
+- 期间修掉一个启动阻塞：`.env` 的 `SESSION_SECRET` 短于 16 字符，接口启动即抛 `Missing database settings in the root .env file.`。已把该报错改成列出不合规的键名（不打印值），并把管理员密码从默认值改成新的 scrypt 哈希，`POST /api/v1/admin-sessions` 实测回 `{"status":"signed_in"}`。
 
-2026-11-26 重开机后复验：控制台正常起来，但隧道退回临时隧道，因为 `TUNNEL_TOKEN` 前一晚只放在启动进程的环境变量里。把 token 与 `PUBLIC_ORIGINS` 写进 `tools/launcher/local.env` 并让控制台与接口都读这一份之后，重启控制台，隧道卡片显示「使用 TUNNEL_TOKEN 运行隧道」，网址回到 `https://emvs.louiekh359.com`。公网请求回 302 到 `mute-heart-9bf3.cloudflareaccess.com`（Access 生效）；`POST /api/v1/iam-smart/challenges` 带 `pageOrigin=https://emvs.louiekh359.com` 回 200 并附二维码图片，说明 `PUBLIC_ORIGINS` 已生效。`npm.cmd run typecheck` 两包 0 错误。
+2026-11-26 重开机后复验：控制台正常起来，但隧道退回临时隧道，因为 `TUNNEL_TOKEN` 前一晚只放在启动进程的环境变量里。把 token 与 `PUBLIC_ORIGINS` 写进 `tools/launcher/local.env` 并让控制台与接口都读这一份之后，重启控制台，隧道卡片显示「使用 TUNNEL_TOKEN 运行隧道」，网址回到 `https://emvs.example.com`。公网请求回 302 到 `access.example.com`（Access 生效）；`POST /api/v1/iam-smart/challenges` 带 `pageOrigin=https://emvs.example.com` 回 200 并附二维码图片，说明 `PUBLIC_ORIGINS` 已生效。`npm.cmd run typecheck` 两包 0 错误。
 
 ### 操作台三分区与合计（2026-11-25）
 

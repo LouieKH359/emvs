@@ -1589,3 +1589,17 @@ pm run typecheck 通过；无头浏览器看了场次列表、场次设定与公
 **定義了什麼**：沒有新需求編號。倉庫地址記為 `https://github.com/LouieKH359/emvs`；報告與 README 尚未改。
 
 **改了哪些檔案**：`.gitignore`、`docs/testing.md`、`docs/sessions.md`。
+
+## S-154 2026-12-04 演示稿入庫並改為繁體中文
+
+**主人說**：PPT 是不是也能放上去，放在外層；並把裡面的文字全部改成繁體中文。
+
+**做了什麼**：把 `ppt/` 與 `EMVS-presentation-GROUP48.pptx` 由 `.gitignore` 放回版本庫（S-153 的排除改由這一條取代）。`ppt/index.html` 的簡體中文用 OpenCC `s2hk` 轉成繁體，再手動把「賬户」統一成「賬戶」，`<html lang>` 改為 `zh-Hant`；英文切換層保留，課程演示仍可切回 English。靜態 PPT 的十四頁原本是英文截圖，這次用 Chrome CDP 以 1920×1080 在繁體中文模式重拍 `p01`–`p14`，替換第 2–15 頁的圖片；封面標題由英文改成「電子選舉管理／與投票系統」。原英文版備份在 `.tmp/EMVS-presentation-GROUP48-en-backup.pptx`（不進 Git）。
+
+**驗證**：LibreOffice 渲染封面與第 2、15 頁，版面正常、無缺字；`node --check` 不適用（HTML 單檔）。檔案大小：`ppt/` 40.9 MB（27 個檔案），PPTX 25.3 MB。
+
+**定義了什麼**：沒有新需求編號。演示稿是外層教材，不是系統本體；介面語言規則不變。
+
+**改了哪些檔案**：`.gitignore`、`README.md`、`ppt/index.html`、`EMVS-presentation-GROUP48.pptx`、`docs/sessions.md`。
+
+**仍開放**：PPT 內嵌的應用截圖（GIF 與第 10–12 頁的畫面）是較早錄製的，部分按鈕仍是簡體或英文；要完全一致需重錄那幾段。課程要求演示用英文，這份是繁體中文版，英文版只在備份。

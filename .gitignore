@@ -9,9 +9,7 @@ tools/bin/*.exe
 # 本机专用的值（隧道 token、公网来源），不入库
 tools/launcher/local.env
 .tmp/
-# 演示素材與課程原文不進版本庫；需要時由 GitHub Release 或本機保留
+# 課程原文與截圖不進版本庫；演示稿（ppt/ 與 pptx）自 2026-12-04 起入庫
 course/
-ppt/
 docs/shots/
-EMVS-presentation-GROUP48.pptx
 ppt.zip

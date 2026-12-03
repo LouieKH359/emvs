@@ -18,6 +18,8 @@
 | `docs/testing.md` | 测试范围与结果 |
 | `docs/tester-guide.md` | 给帮忙测试的同学看的试用操作指南（繁體中文） |
 | `docs/evolution.md` | 以果写因、需求变更、日后维护 |
+| `ppt/index.html` | 网页版演示稿（繁體中文，可切 English） |
+| `EMVS-presentation-GROUP48.pptx` | 静态版演示稿（15 页，繁體中文） |
 | `report/project-report.md` | 不超过 1000 词的英文报告；未要求前不写 |
 | `emvs/docs/system-charter.md` | 内层系统说明 |
 

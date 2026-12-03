@@ -125,7 +125,7 @@ a {
   padding: 14px 0 12px;
 }
 
-/* 左侧一列：系统名在上，导航在下；右侧账户与登出对着这两行居中 */
+/* 左側一列：系統名在上，導航在下；右側帳戶與登出對着這兩行居中 */
 .masthead-main {
   display: flex;
   flex-direction: column;
@@ -149,7 +149,7 @@ a {
   gap: 22px;
 }
 
-/* 导航用下划线标当前页，不用色块，免得和页头底色抢 */
+/* 導航用下劃線標當前頁，不用色塊，免得和頁頭底色搶 */
 .nav-link {
   border-bottom: 2px solid transparent;
   padding: 0 0 4px;
@@ -178,7 +178,7 @@ a {
   gap: 22px;
 }
 
-/* 审核是另一个系统角色的工作，用胶囊和一般功能分开 */
+/* 審核是另一個系統角色的工作，用膠囊和一般功能分開 */
 .nav-split {
   width: 1px;
   height: 18px;
@@ -236,7 +236,7 @@ a {
   color: #ffffff;
 }
 
-/* 右侧：功能组别的标签在名字左边，登出再往右 */
+/* 右側：功能組別的標籤在名字左邊，登出再往右 */
 .nav-account {
   display: flex;
   align-items: center;
@@ -274,7 +274,7 @@ a {
   color: #1e3e1a;
 }
 
-/* 登出是一个动作而不是去处，用描边按钮，和导航链接区分开 */
+/* 登出是一個動作而不是去處，用描邊按鈕，和導航鏈接區分開 */
 .logout {
   display: inline-flex;
   align-items: center;

@@ -3,7 +3,7 @@
  *
  * - 用 Playwright 連上已開好的無頭 Chrome（connectOverCDP），不自己 spawn 瀏覽器。
  * - 每個情境用獨立的 BrowserContext，cookie 互不影響。
- * - 設定資料優先用操作台接口（/api/v1/console/*），避免人手點面板；
+ * - 設定資料優先用操作枱接口（/api/v1/console/*），避免人手點面板；
  *   帳戶、場次等也可以用真實接口建立。
  * - 直接連 MySQL 只用來核對結果與 NFR-02 的權限測試。
  *
@@ -147,7 +147,7 @@ export async function signOut(session) {
   await session.api("POST", "/api/v1/session/end", {}, 200);
 }
 
-/** 操作台換身分：不需要密碼，管理員取資料庫第一個管理員。 */
+/** 操作枱換身分：不需要密碼，管理員取資料庫第一個管理員。 */
 export async function asRole(session, role) {
   const result = await session.api("POST", "/api/v1/console/sessions", { role, confirm: true }, 200);
   return result.body;
@@ -278,7 +278,7 @@ export async function setPollStatus(admin, pollId, status) {
   return admin.api("POST", `/api/v1/admin/elections/${pollId}/status`, { confirm: true, status });
 }
 
-/** 把一场剛建好的場次推到「投票中」：先未開始，再投票中。 */
+/** 把一場剛建好的場次推到「投票中」：先未開始，再投票中。 */
 export async function openPoll(admin, pollId) {
   const first = await setPollStatus(admin, pollId, "not_started");
   if (first.status !== 200) throw new Error(`not_started 失敗：${first.status} ${JSON.stringify(first.body)}`);
@@ -298,7 +298,7 @@ export async function castBallot(session, pollId, optionIds, ticket) {
   return session.api("POST", `/api/v1/polls/${pollId}/ballots`, { optionIds, ticket });
 }
 
-/** 直接把人機驗證換成一張通行證（SIM-04 的操作台替身接口）。 */
+/** 直接把人機驗證換成一張通行證（SIM-04 的操作枱替身接口）。 */
 export async function humanTicket(session, pollId) {
   const challenge = await session.api("POST", "/api/v1/human-check/challenges", { pollId });
   const id = challenge.body.challengeId ?? challenge.body.id;
@@ -332,7 +332,7 @@ export async function waitFor(fn, { timeout = 8000, interval = 200 } = {}) {
   throw new Error(`等待逾時：${last instanceof Error ? last.message : last}`);
 }
 
-/** 操作台「資料」分區：把某一類場次直接寫成某個階段。 */
+/** 操作枱「資料」分區：把某一類場次直接寫成某個階段。 */
 export async function preset(admin, category, stage, districtCode = null) {
   const result = await admin.api("POST", "/api/v1/console/presets", {
     confirm: true,

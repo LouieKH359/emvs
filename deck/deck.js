@@ -35,7 +35,7 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-// 标签只是示范当前段的样子，真正的播放由 GIF 播放器负责。
+// 標籤只是示範當前段的樣子，真正的播放由 GIF 播放器負責。
 document.querySelectorAll(".labels").forEach((bar) => {
   bar.addEventListener("click", (event) => {
     const label = event.target.closest(".label");

@@ -21,7 +21,7 @@ const emptyText: ApiErrorBody = {
 
 const pollNotEligible: ApiErrorBody = {
   code: "update_poll_ineligible",
-  messageZh: "只能關聯自己發布、而且已經公布結果的微投票。",
+  messageZh: "只能關聯自己發布、而且已經公佈結果的微投票。",
   messageEn: "You can only link a micro-poll that you published and whose result is already announced.",
 };
 
@@ -73,7 +73,7 @@ function viewOf(row: Row): UpdateView {
   };
 }
 
-/** 自己的社区近况申请，连同审核结果，见 FR-67。 */
+/** 自己的社區近況申請，連同審核結果，見 FR-67。 */
 export async function listMyUpdates(accountId: string): Promise<UpdateView[]> {
   const [rows] = await pool.query<Row[]>(
     `SELECT ${VIEW_COLUMNS}
@@ -86,7 +86,7 @@ export async function listMyUpdates(accountId: string): Promise<UpdateView[]> {
   return rows.map(viewOf);
 }
 
-/** 提交社区近况。文字中英齐全，三级审核通过后才对外。 */
+/** 提交社區近況。文字中英齊全，三級審核通過後才對外。 */
 export async function submitUpdate(
   accountId: string,
   input: UpdateDraft,

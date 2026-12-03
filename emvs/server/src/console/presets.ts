@@ -17,7 +17,7 @@ import { ROLE_SEEDS, standInAccount } from "./seeds.js";
 import type { WriteFailure } from "./state.js";
 
 /**
- * 操作台分區三的階段預設，見 TL-06：每一類各一張卡，一鍵把該類場次寫成某個階段，
+ * 操作枱分區三的階段預設，見 TL-06：每一類各一張卡，一鍵把該類場次寫成某個階段，
  * 時間一律相對現在。寫入前先清掉同類舊場次，所以每一類同時只會有一場。
  */
 
@@ -41,7 +41,7 @@ const CANDIDATE_OPTIONS: OptionSpec[] = [
   {
     nameZh: "陳大文",
     nameEn: "CHAN Tai Man",
-    summaryZh: "優先處理街市衛生，再談海濱長廊的照明。",
+    summaryZh: "優先處理街市衞生，再談海濱長廊的照明。",
     summaryEn: "Deal with market hygiene first, then the lighting along the waterfront.",
   },
   {
@@ -149,7 +149,7 @@ function specOf(category: PollCategory, district: { zh: string; en: string } | n
   };
 }
 
-/** 每個阶段的時間與狀態；SQL 片段都是常數，不含使用者輸入。 */
+/** 每個階段的時間與狀態；SQL 片段都是常數，不含使用者輸入。 */
 type StageTimes = {
   status: ElectionStatus;
   candidacyOpens: string;
@@ -249,8 +249,8 @@ function checkValueOf(
 }
 
 /**
- * 给预设插两张真实选票，用替身账户。只给 voting 与 closed 用，
- * 让合计表一打开就有票可看。校验值与 receipt 照 castBallot 的格式生成。
+ * 給預設插兩張真實選票，用替身帳戶。只給 voting 與 closed 用，
+ * 讓合計表一打開就有票可看。校驗值與 receipt 照 castBallot 的格式生成。
  */
 async function seedBallots(
   connection: PoolConnection,
@@ -296,7 +296,7 @@ async function dropCategoryPolls(connection: PoolConnection, category: PollCateg
   }
 }
 
-/** 每一类目前的那一场；同时只有一场，所以按编号倒序取最新一条。 */
+/** 每一類目前的那一場；同時只有一場，所以按編號倒序取最新一條。 */
 export async function listPresets(admin: boolean): Promise<ConsolePresetList> {
   const [rows] = await pool.query<RowDataPacket[]>(
     `SELECT e.id, e.category, e.title_zh, e.title_en, e.status,
@@ -338,7 +338,7 @@ const districtRequired: ApiErrorBody = {
   messageEn: "Choose a district for the District Council poll.",
 };
 
-/** 写信一类场次：先清掉旧场次，再插新场次、选项，需要时插两张票。 */
+/** 寫信一類場次：先清掉舊場次，再插新場次、選項，需要時插兩張票。 */
 export async function writePreset(
   adminId: number,
   input: ConsolePresetInput,
@@ -412,7 +412,7 @@ export async function writePreset(
         [
           pollId,
           accountId,
-          "先處理街市衛生，並在晚上加開社區健康站。",
+          "先處理街市衞生，並在晚上加開社區健康站。",
           "Deal with market hygiene first, and open a community health post in the evening.",
         ],
       );
@@ -429,7 +429,7 @@ export async function writePreset(
       [
         adminId,
         pollId,
-        `操作台：把${spec.titleZh}寫成「${stage}」階段`,
+        `操作枱：把${spec.titleZh}寫成「${stage}」階段`,
         `Console: set ${spec.titleEn} to the "${stage}" stage`,
       ],
     );

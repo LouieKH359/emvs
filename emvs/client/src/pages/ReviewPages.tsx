@@ -204,7 +204,7 @@ type AddressParts = {
   street: string | null;
 };
 
-/** 按 FR-63 的分栏顺序写成一行为，中英文各自用得通的说法。 */
+/** 按 FR-63 的分欄順序寫成一行為，中英文各自用得通的說法。 */
 function formatAddress(district: string | null, parts: AddressParts): string {
   const english = document.documentElement.lang === "en";
   const bits: string[] = [];

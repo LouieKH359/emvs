@@ -1,4 +1,4 @@
--- 社区近况与微投票文字由发布者提交，经三级审核后才对外显示，见 FR-40、FR-67。
+-- 社區近況與微投票文字由發佈者提交，經三級審核後才對外顯示，見 FR-40、FR-67。
 
 ALTER TABLE community_updates
   ADD COLUMN account_id BIGINT UNSIGNED NULL,

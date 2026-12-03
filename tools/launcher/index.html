@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMVS 本机控制台</title>
+<title>EMVS 本機控制枱</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -183,42 +183,42 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <span class="dot" id="conn-dot" title="控制台连接状态"></span>
+      <span class="dot" id="conn-dot" title="控制枱連接狀態"></span>
       <div>
-        <h1>EMVS 本机控制台</h1>
-        <p class="sub">只负责启动和监控；关闭本页不会停止已启动的服务。</p>
+        <h1>EMVS 本機控制枱</h1>
+        <p class="sub">只負責啓動和監控；關閉本頁不會停止已啓動的服務。</p>
       </div>
     </div>
     <div class="top-right">
       <div class="public">
-        <span class="muted">公网地址</span>
-        <strong id="public-hosts">未设定</strong>
+        <span class="muted">公網地址</span>
+        <strong id="public-hosts">未設定</strong>
       </div>
-      <a class="btn btn-ghost" href="http://localhost:5173" target="_blank" rel="noopener">打开网站</a>
+      <a class="btn btn-ghost" href="http://localhost:5173" target="_blank" rel="noopener">打開網站</a>
     </div>
   </header>
 
   <div id="error-bar" class="error-bar" hidden></div>
 
   <div class="toolbar">
-    <button id="start-all" class="btn btn-primary" type="button">全部启动</button>
+    <button id="start-all" class="btn btn-primary" type="button">全部啓動</button>
     <button id="stop-all" class="btn btn-danger" type="button">全部停止</button>
-    <span class="muted" id="hint">按需启动单个服务；全部启动会依次等待 MySQL 健康。</span>
+    <span class="muted" id="hint">按需啓動單個服務；全部啓動會依次等待 MySQL 健康。</span>
   </div>
 
   <main class="cards" id="cards"></main>
 
   <section class="logs">
     <div class="logs-head">
-      <strong>日志</strong>
-      <span class="muted" id="log-title">API 服务器（api）</span>
+      <strong>日誌</strong>
+      <span class="muted" id="log-title">API 服務器（api）</span>
       <span class="spacer"></span>
       <span class="muted" id="log-meta">每 2 秒刷新</span>
     </div>
-    <pre id="log-view" class="log-view">暂无日志。</pre>
+    <pre id="log-view" class="log-view">暫無日誌。</pre>
   </section>
 
-  <footer class="muted">EMVS 本机控制台 · 仅监听 127.0.0.1 · 无外部资源</footer>
+  <footer class="muted">EMVS 本機控制枱 · 僅監聽 127.0.0.1 · 無外部資源</footer>
 </div>
 
 <script>
@@ -228,16 +228,16 @@
   var SERVICE_ORDER = ['db', 'api', 'web', 'tunnel'];
   var META = {
     db: { title: 'MySQL 8.4', desc: 'MySQL 8.4（Docker）' },
-    api: { title: 'API 服务器', desc: 'API 服务器（4000）' },
-    web: { title: '网页', desc: '网页（5173）' },
+    api: { title: 'API 服務器', desc: 'API 服務器（4000）' },
+    web: { title: '網頁', desc: '網頁（5173）' },
     tunnel: { title: 'Cloudflare 隧道', desc: 'Cloudflare 通道（cloudflared）' },
   };
   var STATE = {
     stopped: { text: '已停止', cls: 'b-stopped' },
-    starting: { text: '启动中', cls: 'b-starting' },
-    running: { text: '运行中', cls: 'b-running' },
+    starting: { text: '啓動中', cls: 'b-starting' },
+    running: { text: '運行中', cls: 'b-running' },
     stopping: { text: '停止中', cls: 'b-stopping' },
-    error: { text: '错误', cls: 'b-error' },
+    error: { text: '錯誤', cls: 'b-error' },
   };
   var CLOUDFLARED_URL = 'https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/';
 
@@ -262,9 +262,9 @@
       var meta = META[id];
       var install = id === 'tunnel'
         ? '<div class="install" id="install-tunnel" hidden>' +
-            '<p>未检测到 cloudflared。安装后回到本页即可：</p>' +
+            '<p>未檢測到 cloudflared。安裝後回到本頁即可：</p>' +
             '<code>winget install --id Cloudflare.cloudflared</code>' +
-            '<a href="' + CLOUDFLARED_URL + '" target="_blank" rel="noopener noreferrer">官方下载页</a>' +
+            '<a href="' + CLOUDFLARED_URL + '" target="_blank" rel="noopener noreferrer">官方下載頁</a>' +
           '</div>'
         : '';
       return '<article class="card" id="card-' + id + '">' +
@@ -272,12 +272,12 @@
           '<div><h2>' + meta.title + '</h2><p class="desc">' + meta.desc + '</p></div>' +
           '<span class="badge b-stopped" id="badge-' + id + '">已停止</span>' +
         '</div>' +
-        '<div class="meta" id="meta-' + id + '">未启动</div>' +
+        '<div class="meta" id="meta-' + id + '">未啓動</div>' +
         '<div class="note" id="note-' + id + '"></div>' +
         '<div class="card-actions">' +
-          '<button class="btn btn-sm btn-primary" type="button" data-act="start" data-id="' + id + '">启动</button>' +
+          '<button class="btn btn-sm btn-primary" type="button" data-act="start" data-id="' + id + '">啓動</button>' +
           '<button class="btn btn-sm btn-danger" type="button" data-act="stop" data-id="' + id + '">停止</button>' +
-          '<button class="btn btn-sm btn-ghost" type="button" data-act="logs" data-id="' + id + '">日志</button>' +
+          '<button class="btn btn-sm btn-ghost" type="button" data-act="logs" data-id="' + id + '">日誌</button>' +
         '</div>' +
         install +
       '</article>';
@@ -289,10 +289,10 @@
   function setConnection(ok) {
     var dot = $('conn-dot');
     dot.className = 'dot ' + (ok ? 'ok' : 'bad');
-    dot.title = ok ? '控制台已连接' : '无法连接控制台';
+    dot.title = ok ? '控制枱已連接' : '無法連接控制枱';
     $('hint').textContent = ok
-      ? '按需启动单个服务；全部启动会依次等待 MySQL 健康。'
-      : '无法连接控制台，正在每 2 秒重试…';
+      ? '按需啓動單個服務；全部啓動會依次等待 MySQL 健康。'
+      : '無法連接控制枱，正在每 2 秒重試…';
   }
 
   function updateCards(data) {
@@ -306,7 +306,7 @@
       if (!service) return;
       var info = STATE[service.state] || STATE.stopped;
       if (id === 'tunnel' && !installed && service.state === 'stopped') {
-        info = { text: '未安装', cls: 'b-stopped' };
+        info = { text: '未安裝', cls: 'b-stopped' };
       }
       var badge = $('badge-' + id);
       badge.textContent = info.text;
@@ -314,8 +314,8 @@
 
       var meta = [];
       if (service.pid) meta.push('PID ' + service.pid);
-      if (service.since) meta.push('启动于 ' + fmtTime(service.since));
-      if (meta.length === 0) meta.push('未启动');
+      if (service.since) meta.push('啓動於 ' + fmtTime(service.since));
+      if (meta.length === 0) meta.push('未啓動');
       $('meta-' + id).textContent = meta.join(' · ');
 
       var note = $('note-' + id);
@@ -333,8 +333,8 @@
 
       startBtn.disabled = !!busyAction || service.state === 'starting' || service.state === 'running' || service.state === 'stopping';
       stopBtn.disabled = !!busyAction || service.state === 'stopped' || service.state === 'stopping';
-      startBtn.textContent = working && busyAction.kind === 'start' ? '处理中…' : '启动';
-      stopBtn.textContent = working && busyAction.kind === 'stop' ? '处理中…' : '停止';
+      startBtn.textContent = working && busyAction.kind === 'start' ? '處理中…' : '啓動';
+      stopBtn.textContent = working && busyAction.kind === 'stop' ? '處理中…' : '停止';
       logsBtn.classList.toggle('active', logId === id);
 
       var install = $('install-' + id);
@@ -343,8 +343,8 @@
 
     $('start-all').disabled = !!busyAction;
     $('stop-all').disabled = !!busyAction;
-    $('start-all').textContent = busyAction && busyAction.kind === 'start-all' ? '处理中…' : '全部启动';
-    $('stop-all').textContent = busyAction && busyAction.kind === 'stop-all' ? '处理中…' : '全部停止';
+    $('start-all').textContent = busyAction && busyAction.kind === 'start-all' ? '處理中…' : '全部啓動';
+    $('stop-all').textContent = busyAction && busyAction.kind === 'stop-all' ? '處理中…' : '全部停止';
 
     var hosts = (data.env && data.env.publicHosts) || [];
     var hostsEl = $('public-hosts');
@@ -355,7 +355,7 @@
       hostsEl.textContent = pretty.join('，');
       hostsEl.title = pretty.join('\n');
     } else {
-      hostsEl.textContent = '未设定';
+      hostsEl.textContent = '未設定';
       hostsEl.title = '';
     }
 
@@ -405,12 +405,12 @@
         if (!data || id !== logId) return;
         var lines = Array.isArray(data.lines) ? data.lines : [];
         var view = $('log-view');
-        view.textContent = lines.length > 0 ? lines.join('\n') : '暂无日志。';
+        view.textContent = lines.length > 0 ? lines.join('\n') : '暫無日誌。';
         view.scrollTop = view.scrollHeight;
         $('log-meta').textContent = lines.length + ' 行 · 每 2 秒刷新';
       })
       .catch(function () {
-        // 控制台暂时离线时保持现有日志
+        // 控制枱暫時離線時保持現有日誌
       });
   }
 
@@ -435,15 +435,15 @@
       })
       .then(function (result) {
         if (!result.response.ok) {
-          throw new Error(result.data.error || ('请求失败（HTTP ' + result.response.status + '）'));
+          throw new Error(result.data.error || ('請求失敗（HTTP ' + result.response.status + '）'));
         }
         if (Array.isArray(result.data.skipped) && result.data.skipped.length > 0) {
-          showMessage('已跳过：' + result.data.skipped.join('、') + '（未安装 cloudflared）', 'warn');
+          showMessage('已跳過：' + result.data.skipped.join('、') + '（未安裝 cloudflared）', 'warn');
         }
       })
       .catch(function (error) {
-        var message = error && error.message ? error.message : '请求失败';
-        if (error instanceof TypeError) message = '无法连接控制台，请确认 start.cmd 窗口仍在运行。';
+        var message = error && error.message ? error.message : '請求失敗';
+        if (error instanceof TypeError) message = '無法連接控制枱，請確認 start.cmd 窗口仍在運行。';
         showMessage(message, 'error');
       })
       .then(function () {
@@ -456,7 +456,7 @@
         } else {
           $('start-all').disabled = false;
           $('stop-all').disabled = false;
-          $('start-all').textContent = '全部启动';
+          $('start-all').textContent = '全部啓動';
           $('stop-all').textContent = '全部停止';
           ensureCards();
         }

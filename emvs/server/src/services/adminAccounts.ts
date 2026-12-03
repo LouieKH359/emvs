@@ -354,7 +354,7 @@ export async function resetAdminPassword(
   actorId: number,
 ): Promise<Success<AdminAccount[]> | Failure> {
   if (String(actorId) === id) {
-    return fail(400, "admin_self_reset", "不能在這裏重設自己的密碼。", "You cannot reset your own password here.");
+    return fail(400, "admin_self_reset", "不能在這裡重設自己的密碼。", "You cannot reset your own password here.");
   }
   const [rows] = await pool.query<RowDataPacket[]>(
     "SELECT id, account_name FROM administrators WHERE id = ?",

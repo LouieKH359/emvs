@@ -1,6 +1,6 @@
--- 合计与公布结果，见 TL-07、FR-66。
--- results_published_at 有值表示这一场的合计已经公布；results_display 决定对外显示票数还是百分比，
--- 留空时按票数显示。
+-- 合計與公佈結果，見 TL-07、FR-66。
+-- results_published_at 有值表示這一場的合計已經公佈；results_display 決定對外顯示票數還是百分比，
+-- 留空時按票數顯示。
 
 ALTER TABLE elections
   ADD COLUMN results_published_at TIMESTAMP NULL,

@@ -196,12 +196,12 @@ try {
       await sleep(900);
     }
   } else if (mode === "password") {
-    // 密碼登入：操作台填一組可用帳戶 → 提交 → 首次登入要驗證碼 → 提交 → 表決列表
+    // 密碼登入：操作枱填一組可用帳戶 → 提交 → 首次登入要驗證碼 → 提交 → 表決列表
     await clickConsole(page, "填入一般登入");
     await sleep(700);
     await page.locator('button[type="submit"]').click();
     await sleep(1100);
-    // 驗證碼頁要先按「發送驗證碼」，操作台才會拿到碼。
+    // 驗證碼頁要先按「發送驗證碼」，操作枱才會拿到碼。
     const send = page.getByRole("button", { name: /發送驗證碼|發送/ }).first();
     if ((await send.count()) > 0) {
       await send.click();
@@ -225,7 +225,7 @@ try {
   await sleep(900);
   const confirmUrl = await page.getAttribute("img[data-iam-url]", "data-iam-url");
 
-  // 操作台模擬「掃描」
+  // 操作枱模擬「掃描」
   await clickConsole(page, "掃描目前的二維碼");
   await sleep(900);
 
@@ -245,7 +245,7 @@ try {
   await sleep(500);
   const candidates = confirm.locator(".iam-choices .iam-choice");
   const count = await candidates.count();
-  const wanted = mode === "login" ? "張俊杰" : mode === "bind" ? "林可兒" : "陳大文";
+  const wanted = mode === "login" ? "張俊傑" : mode === "bind" ? "林可兒" : "陳大文";
   if (wanted) { await confirm.locator(".iam-choice", { hasText: wanted }).first().click(); } else { await candidates.nth(count - 3).click(); }
   await sleep(400);
   await confirm.locator('button[type="submit"]').click();
@@ -292,9 +292,9 @@ try {
     await openConsole(page);
     await clickConsole(page, "填入後補資料");
     await sleep(450);
-    // 操作台的「填入後補資料」已經把電話與電郵填好，不必再打一次。
+    // 操作枱的「填入後補資料」已經把電話與電郵填好，不必再打一次。
     await sleep(200);
-    // 一次處理一個通道：發碼 →（操作台）填碼 → 驗證。已發送的按鈕會變成「已發送」，所以每次取第一個還是「發送驗證碼」的。
+    // 一次處理一個通道：發碼 →（操作枱）填碼 → 驗證。已發送的按鈕會變成「已發送」，所以每次取第一個還是「發送驗證碼」的。
     for (let index = 0; index < 2; index += 1) {
       const send = page.getByRole("button", { name: "發送驗證碼" }).nth(index);
       if ((await send.count()) === 0) break;
@@ -303,7 +303,7 @@ try {
       if (index === 0) {
         await clickConsole(page, "填入驗證碼");
       } else if (lastCode) {
-        // 補資料頁不會把電郵驗證碼丟到操作台，這裡直接用剛收到的碼。
+        // 補資料頁不會把電郵驗證碼丟到操作枱，這裡直接用剛收到的碼。
         await page.locator('[name="emailCode"]').first().fill(lastCode);
       }
       await sleep(350);

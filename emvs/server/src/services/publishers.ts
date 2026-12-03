@@ -4,7 +4,7 @@ import { pool } from "../db/pool.js";
 export type Publisher = {
   accountId: string;
   group: "chief_executive" | "legislative_council" | "government_official" | "district_councilor";
-  /** 区议员的所属区固定不变，其余三类可以不限，见 FR-38。 */
+  /** 區議員的所屬區固定不變，其餘三類可以不限，見 FR-38。 */
   districtCode: string | null;
   paused: boolean;
 };
@@ -17,8 +17,8 @@ type Row = RowDataPacket & {
 };
 
 /**
- * 可以发布微投票、社区近况和特别公告的账户，见 FR-23、FR-67。
- * 审核级别、一般账户与系统管理员都不在内。
+ * 可以發佈微投票、社區近況和特別公告的帳戶，見 FR-23、FR-67。
+ * 審核級別、一般帳戶與系統管理員都不在內。
  */
 export async function readPublisher(accountId: string): Promise<Publisher | null> {
   const [rows] = await pool.query<Row[]>(

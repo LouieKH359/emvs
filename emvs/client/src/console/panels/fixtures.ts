@@ -99,7 +99,7 @@ export const ADDRESS_TEMPLATES: readonly AddressTemplate[] = [
     flat: "7",
     floor: "15",
     block: "",
-    building: "恒豐中心",
+    building: "恆豐中心",
     estate: "",
     street: "彌敦道 228 號",
   },
@@ -403,7 +403,7 @@ export const CANDIDACY_TEMPLATES: readonly ManifestoTemplate[] = [
     labelZh: "社區民生政綱",
     labelEn: "Community and livelihood manifesto",
     manifestoZh:
-      "各位街坊，我是陳大文。我在這個社區住了二十年，最關心的是每天的出行、街市物價和長者的醫療。若各位支持我參選，我會先做三件事：一，督促運輸署在繁忙時段加密巴士班次，並在主要路口增設行人過路燈；二，要求房屋署加快檢查本區舊樓的消防設備與升降機，把維修時間表公開；三，與地區康健中心合作，為長者提供每月一次的免費健康諮詢和陪診安排。我亦會每兩個月辦一次街頭諮詢，把居民意見整理成書面跟進，並在網上公布進度。我不會開空頭支票，只會做得到、看得見的事。請把您的一票給我，讓我代您在議會裡把這些事跟進到底。",
+      "各位街坊，我是陳大文。我在這個社區住了二十年，最關心的是每天的出行、街市物價和長者的醫療。若各位支持我參選，我會先做三件事：一，督促運輸署在繁忙時段加密巴士班次，並在主要路口增設行人過路燈；二，要求房屋署加快檢查本區舊樓的消防設備與升降機，把維修時間表公開；三，與地區康健中心合作，為長者提供每月一次的免費健康諮詢和陪診安排。我亦會每兩個月辦一次街頭諮詢，把居民意見整理成書面跟進，並在網上公佈進度。我不會開空頭支票，只會做得到、看得見的事。請把您的一票給我，讓我代您在議會裡把這些事跟進到底。",
     manifestoEn:
       "Neighbours, my name is CHAN Tai Man. I have lived in this district for twenty years, and what matters most to me is getting around, the price of food, and healthcare for older residents. If you support me, I will do three things first. I will press the Transport Department to add buses at peak hours and to install pedestrian lights at the busiest junctions. I will ask the Housing Department to inspect fire equipment and lifts in older buildings faster, and to publish the repair schedule. I will work with the district health centre to offer free monthly health consultations and escort services for older people. I will also hold a street consultation every two months, write down what residents tell me, and publish progress online. I will not make promises I cannot keep. I will do what can be done and what can be seen. Please give me your vote so that I can follow these matters through in the council.",
   },

@@ -16,7 +16,7 @@ pool.on("connection", (connection) => {
   connection.query("SET time_zone = '+00:00'");
 });
 
-// 操作台的「載入首頁材料」會清空選票與操作記錄，但應用帳戶已經沒有這些表的
+// 操作枱的「載入首頁材料」會清空選票與操作記錄，但應用帳戶已經沒有這些表的
 // 修改與刪除權限（NFR-02），所以維護動作另外用資料庫管理員連一次。
 export const maintenancePool = mysql.createPool({
   host: env.databaseHost,

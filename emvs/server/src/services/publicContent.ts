@@ -220,7 +220,7 @@ export async function readPoll(id: string): Promise<PublicPollDetail | null> {
     descriptionZh: poll.description_zh,
     descriptionEn: poll.description_en,
     manifestos: manifestos.map(manifestoOf),
-    // FR-66：公布結果之後，才公開確認時賦予的類別、賬戶和時限。
+    // FR-66：公佈結果之後，才公開確認時賦予的類別、帳戶和時限。
     assignments: poll.results_published_at === null ? [] : assignments.map((row) => {
       const district = row.district_code ? districtByCode(String(row.district_code)) : null;
       return {
@@ -256,7 +256,7 @@ export async function loadHomeMaterials(source: Pick<Pool, "getConnection"> = po
       [
         "選民登記核對將於十一月展開",
         "Voter registration checks open in November",
-        "合資格人士可在指定期間內核對姓名、住址和聯絡資料。未登入人士可以閱讀這則公告。",
+        "合資格人士可在指定期間內核對姓名、住址和聯絡資料。未登入人士可以閲讀這則公告。",
         "Eligible people can check their name, address and contact details during the stated period. Anyone can read this notice.",
         "2026-10-20 02:00:00",
       ],
@@ -283,7 +283,7 @@ export async function loadHomeMaterials(source: Pick<Pool, "getConnection"> = po
       [
         "中西區區議會地方選區選舉",
         "Central and Western District Council geographical constituency election",
-        "這場選舉已經公布。頁面列出類別、狀態、參選時段、投票時段和未下架的政綱。未登入不能投票或申請參選，也看不到合計。",
+        "這場選舉已經公佈。頁面列出類別、狀態、參選時段、投票時段和未下架的政綱。未登入不能投票或申請參選，也看不到合計。",
         "This election has been published. The page lists its category, status, candidacy period, voting period and manifestos still on display. People who are not signed in cannot vote, apply to stand, or see totals.",
         "2026-09-01 00:00:00",
         "2026-09-30 16:00:00",
@@ -319,7 +319,7 @@ export async function loadHomeMaterials(source: Pick<Pool, "getConnection"> = po
 
     const candidates: [number, string, string, string, string][] = [
       [1, "林可晴", "LAM Ho Ching", "改善街市通風，並增加黃昏時段的社區健康站。", "Improve market ventilation and add an evening community health post."],
-      [2, "陳大文", "CHAN Tai Man", "先處理街市衛生，再談海濱長廊的照明。", "Deal with market hygiene first, then lighting along the waterfront."],
+      [2, "陳大文", "CHAN Tai Man", "先處理街市衞生，再談海濱長廊的照明。", "Deal with market hygiene first, then lighting along the waterfront."],
       [3, "李小玲", "LEE Siu Ling", "增加巴士班次，並在繁忙時段加開短途路線。", "Add bus trips and run short-haul routes at peak hours."],
       [4, "張俊傑", "CHEUNG Chun Kit", "擴大長者醫療券的適用範圍到私家診所。", "Extend elderly health care vouchers to private clinics."],
     ];

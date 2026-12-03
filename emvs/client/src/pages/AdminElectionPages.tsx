@@ -19,7 +19,7 @@ const CATEGORIES: ElectionCategory[] = [
   "micro_poll",
 ];
 
-/** 确认时可以赋予的功能组别，见 CFG-06。 */
+/** 確認時可以賦予的功能組別，見 CFG-06。 */
 const ASSIGNMENT_ROLES: ElectionAssignmentRole[] = [
   "reviewer",
   "chief_executive",
@@ -36,19 +36,19 @@ const ROLE_LABEL: Record<ElectionAssignmentRole, string> = {
   district_councilor: "groupDistrictCouncilor",
 };
 
-/** 与 server/src/services/adminContent.ts 的 NEXT_STATUS 一致，见 FR-22。 */
+/** 與 server/src/services/adminContent.ts 的 NEXT_STATUS 一致，見 FR-22。 */
 const NEXT_STATUS: Record<string, ElectionStatus[]> = {
   draft: ["not_started"],
   not_started: ["voting"],
   voting: ["closed"],
   closed: ["ended"],
-  // ended → confirmed 要走确认接口，见 CFG-06。
+  // ended → confirmed 要走確認接口，見 CFG-06。
   ended: [],
   confirmed: [],
   cancelled: [],
 };
 
-/** 这一步在界面上叫什么，动词放前面更像操作。 */
+/** 這一步在界面上叫什麼，動詞放前面更像操作。 */
 const STATUS_ACTION: Record<string, string> = {
   not_started: "statusActionNotStarted",
   voting: "statusActionVoting",
@@ -65,7 +65,7 @@ type OptionRow = {
   summaryEn: string;
 };
 
-/** 面板里的一行；数字转成字符串方便绑定 select 与 input。 */
+/** 面板裡的一行；數字轉成字符串方便綁定 select 與 input。 */
 type AssignmentRow = {
   key: string;
   accountId: string;
@@ -90,7 +90,7 @@ function blankAssignmentRow(): AssignmentRow {
   };
 }
 
-/** 与服务端同一套必填规则，先在界面上拦一次，见 CFG-06、FR-71。 */
+/** 與服務端同一套必填規則，先在界面上攔一次，見 CFG-06、FR-71。 */
 function rowComplete(row: AssignmentRow): boolean {
   if (!row.accountId.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(row.expiresAt)) return false;
   if (row.role === "reviewer") return row.level === "1" || row.level === "2" || row.level === "3";
@@ -116,7 +116,7 @@ function when(iso: string | null): string {
   }).format(new Date(iso));
 }
 
-/** `<input type="datetime-local">` 要 `YYYY-MM-DDTHH:mm`，按香港时间显示。 */
+/** `<input type="datetime-local">` 要 `YYYY-MM-DDTHH:mm`，按香港時間顯示。 */
 function toLocalInput(iso: string | null): string {
   if (!iso) return "";
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -134,7 +134,7 @@ function toLocalInput(iso: string | null): string {
 
 function fromLocalInput(value: string): string | null {
   if (!value) return null;
-  // 输入的是香港时间，转成 UTC ISO 再送出去，见 T-11。
+  // 輸入的是香港時間，轉成 UTC ISO 再送出去，見 T-11。
   const parsed = new Date(`${value}:00+08:00`);
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
@@ -488,7 +488,7 @@ export function AdminElectionEditPage() {
     setPending({ kind: "confirm" });
   }
 
-  /** FR-62：确认后由单一事务写入类别、状态与操作记录。 */
+  /** FR-62：確認後由單一事務寫入類別、狀態與操作記錄。 */
   async function confirmAssignments(): Promise<void> {
     setBusy(true);
     setError("");

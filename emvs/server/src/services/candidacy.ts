@@ -10,7 +10,7 @@ type Failure = { ok: false; status: number; body: ApiErrorBody };
 type Success<T> = { ok: true; value: T };
 export type CandidacyResult<T> = Success<T> | Failure;
 
-/** FR-51：行政长官 40 岁，立法会与区议会 21 岁，按投票开始日计算。 */
+/** FR-51：行政長官 40 歲，立法會與區議會 21 歲，按投票開始日計算。 */
 const MIN_AGE: Partial<Record<PollCategory, number>> = {
   chief_executive: 40,
   legislative_council: 21,
@@ -271,7 +271,7 @@ async function roundsOf(pollId: string, accountId: number): Promise<RoundRow[]> 
   return rows;
 }
 
-/** 审核级别不能参选，见 FR-48。系统管理员在路由层已经被挡住。 */
+/** 審核級別不能參選，見 FR-48。系統管理員在路由層已經被擋住。 */
 async function hasReviewLevel(accountId: number): Promise<boolean> {
   const [rows] = await pool.query<RowDataPacket[]>(
     "SELECT role_key, level, expires_at FROM account_roles WHERE account_id = ?",

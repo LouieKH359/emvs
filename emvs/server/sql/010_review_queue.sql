@@ -1,5 +1,5 @@
--- 审核队列要记下每一次处理，也要记下风险操作，见 FR-62、FR-65。
--- 改名与住址的申请多了「退回」这个结果，退回后本人可以再交一次。
+-- 審核隊列要記下每一次處理，也要記下風險操作，見 FR-62、FR-65。
+-- 改名與住址的申請多了「退回」這個結果，退回後本人可以再交一次。
 
 ALTER TABLE name_changes
   MODIFY status ENUM('pending', 'approved', 'returned', 'rejected') NOT NULL DEFAULT 'pending';
@@ -7,7 +7,7 @@ ALTER TABLE name_changes
 ALTER TABLE address_changes
   MODIFY status ENUM('pending', 'approved', 'returned', 'rejected') NOT NULL DEFAULT 'pending';
 
--- FR-55：通过住址时才分配地方选区，未通过前是空的。
+-- FR-55：通過住址時才分配地方選區，未通過前是空的。
 ALTER TABLE accounts
   ADD COLUMN constituency_code VARCHAR(8) NULL;
 
@@ -28,7 +28,7 @@ CREATE TABLE review_actions (
   KEY idx_review_actions_account (account_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 操作记录只插入，不提供修改或删除，见 FR-62。
+-- 操作記錄只插入，不提供修改或刪除，見 FR-62。
 CREATE TABLE operation_logs (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   actor_kind ENUM('admin', 'account') NOT NULL,

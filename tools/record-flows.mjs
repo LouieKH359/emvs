@@ -90,7 +90,7 @@ async function scrollTo(page, selector, block = "center") {
   await sleep(520);
 }
 
-// 操作台浮在左下角，會蓋到按鈕，也會出現在錄影裡。
+// 操作枱浮在左下角，會蓋到按鈕，也會出現在錄影裡。
 async function hideDock(page) {
   await page.addInitScript(() => {
     try { sessionStorage.setItem("hideDock", "1"); } catch (e) {}
@@ -114,13 +114,13 @@ async function loginAdmin(page) {
   await setValue(page, "password", "Admin123!");
   await page.locator('button[type="submit"]').first().click();
   await page.waitForURL((url) => !url.pathname.includes("/admin/sign-in"), { timeout: 12000 }).catch(() => {});
-  // 管理端的頁首出現，代表 session 已經生效；太早進下一頁會被守衛擋成空白。
+  // 管理端的頁首出現，代表 session 已經生效；太早進下一頁會被守衞擋成空白。
   await page.getByRole("button", { name: "登出" }).first().waitFor({ timeout: 12000 }).catch(() => {});
   await sleep(1600);
   await hideDock(page);
 }
 
-// 點「開新場次」若被守衛擋住，補一次直接導航。
+// 點「開新場次」若被守衞擋住，補一次直接導航。
 async function openNewElection(page) {
   await page.getByRole("button", { name: "開新場次" }).waitFor({ timeout: 10000 });
   await settle(page, 700);
@@ -134,7 +134,7 @@ async function openNewElection(page) {
   await settle(page, 600);
 }
 
-// 選民登入：身份證加密碼，第一次用這個瀏覽器還要補一次驗證碼（碼在操作台）。
+// 選民登入：身份證加密碼，第一次用這個瀏覽器還要補一次驗證碼（碼在操作枱）。
 async function voterLogin(page, hkid = ["A", "123456", "7"], password = "Password1!") {
   await page.goto(`${BASE}/sign-in`, { waitUntil: "networkidle" });
   await page.evaluate(() => localStorage.setItem("emvs.language", "zh-Hant"));
@@ -159,7 +159,7 @@ async function voterLogin(page, hkid = ["A", "123456", "7"], password = "Passwor
       await sleep(1600);
     }
   }
-  // 操作台浮在左下角，會蓋到卡片上的按鈕；碼取完就收起來，並在每次導航後重新注入。
+  // 操作枱浮在左下角，會蓋到卡片上的按鈕；碼取完就收起來，並在每次導航後重新注入。
   await page.addInitScript(() => {
     try { sessionStorage.setItem("hideDock", "1"); } catch (e) {}
     const css = "[class*=console]{display:none !important}";
@@ -440,7 +440,7 @@ const flows = {
     await field.click();
     await field.pressSequentially("3456", { delay: 160 });
     await settle(page, 500);
-    await page.getByRole("button", { name: /查看|查閱/ }).first().click();
+    await page.getByRole("button", { name: /查看|查閲/ }).first().click();
     await settle(page, 1300);
     frames.push({ at: Date.now(), data: await page.screenshot({ type: "png" }) });
     log("landed:", new URL(page.url()).pathname);
@@ -485,7 +485,7 @@ const flows = {
     log("landed:", new URL(page.url()).pathname);
   },
 
-  // 12-02 換瀏覽器用密碼登入：第一次要驗證碼，碼由操作台發出，輸入後回到表決列表。
+  // 12-02 換瀏覽器用密碼登入：第一次要驗證碼，碼由操作枱發出，輸入後回到表決列表。
   async "12-02-code"(page) {
     await settle(page, 350);
     await setValue(page, "hkidPrefix", VOTER.chen[0]);
@@ -617,7 +617,7 @@ const stillShell = (title, body) => `<!doctype html><html lang="zh-Hant"><head><
 </style></head><body><div class="top"></div>${body}</body></html>`;
 
 const STILLS = {
-  // 12-02：真的登入一次，從操作台讀出這一次發出的六位驗證碼。
+  // 12-02：真的登入一次，從操作枱讀出這一次發出的六位驗證碼。
   async "still-12-02"(page, out) {
     await openSignIn(page);
     await fillSignIn(page, VOTER.chen, "Password1!");
@@ -648,9 +648,9 @@ const STILLS = {
     const html = stillShell("12-02", `
       <div class="kicker">驗證 · 測試案例 12-02</div>
       <h1>換一台瀏覽器，要再收一次驗證碼</h1>
-      <p class="lead">密碼正確之後，系統沒有直接放行；驗證碼送到已核實的手提電話，只顯示在操作台。</p>
+      <p class="lead">密碼正確之後，系統沒有直接放行；驗證碼送到已核實的手提電話，只顯示在操作枱。</p>
       <div style="background:#fff;border:1px solid #d9d0bd;border-radius:6px;padding:24px 30px;">
-        <div style="font-size:13px;letter-spacing:.14em;color:#6b7a6d;">操作台 · 手提電話驗證碼</div>
+        <div style="font-size:13px;letter-spacing:.14em;color:#6b7a6d;">操作枱 · 手提電話驗證碼</div>
         <div style="display:flex;align-items:baseline;gap:18px;margin-top:6px;">
           <span class="mono" style="font-size:54px;font-weight:700;letter-spacing:.22em;">${code}</span>
           <span style="font-size:13px;color:#6b7a6d;">5 分鐘內有效</span>

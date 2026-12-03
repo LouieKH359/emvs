@@ -84,7 +84,7 @@ function sqlTime(value: string): string {
   );
 }
 
-/** 自己发布过的微投票与文字审核结果，见 FR-69。 */
+/** 自己發佈過的微投票與文字審核結果，見 FR-69。 */
 export async function closeMyPoll(
   accountId: string,
   pollId: string,
@@ -269,8 +269,8 @@ export async function listMyPolls(accountId: string): Promise<PublisherPollView[
 }
 
 /**
- * 发布者开一场社区民意微投票。文字先送三级审核；
- * 通过后这一场才由草稿进入未开始，见 FR-40。
+ * 發佈者開一場社區民意微投票。文字先送三級審核；
+ * 通過後這一場才由草稿進入未開始，見 FR-40。
  */
 export async function createMicroPoll(
   accountId: string,
@@ -338,7 +338,7 @@ export async function createMicroPoll(
   const district = districtCode ? districtByCode(districtCode) : undefined;
   if (districtCode && !district) return { ok: false, status: 400, body: districtInvalid };
 
-  // FR-23：同一賬戶同時最多兩場未確認、未取消的微投票。
+  // FR-23：同一帳戶同時最多兩場未確認、未取消的微投票。
   const [active] = await pool.query<RowDataPacket[]>(
     `SELECT COUNT(*) AS total FROM elections
       WHERE account_id = ? AND category = 'micro_poll'

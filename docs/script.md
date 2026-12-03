@@ -21,7 +21,7 @@ I will go through the problem, the requirements, the design, the running system,
 **中**
 早安，這是「電子選舉管理與投票系統」。
 
-它是一套服務，由四個核心模組組成：帳戶與登入、個人資料與更改、配置與發布、投票與查閱。
+它是一套服務，由四個核心模組組成：帳戶與登入、個人資料與更改、配置與發布、投票與查閲。
 
 審核與操作記錄不是獨立模組，而是貫穿在這四塊裡。
 
@@ -101,7 +101,7 @@ In the design, one account holds one group at a time.
 
 帳戶分兩類，兩者不混用。
 
-市民帳戶可以投票、查閱自己的紀錄，也可以申請參選。
+市民帳戶可以投票、查閲自己的紀錄，也可以申請參選。
 
 審核帳戶分一至三級，高一級包含低一級。
 
@@ -211,7 +211,7 @@ Docker Compose, so the three parts start together on any machine.
 
 前後端都用 TypeScript，同一套規則只寫一次。
 
-MySQL 8.4 加手寫 SQL，查詢在審閱時看得見。
+MySQL 8.4 加手寫 SQL，查詢在審閲時看得見。
 
 Docker Compose，三部分在任何一台機器上一起啟動。
 
@@ -239,7 +239,7 @@ The note on the right says what is out of scope: this does not replace voting at
 
 六個參與者，全部在系統邊界之外。
 
-市民登記、登入、投票、查閱自己的選擇，並核對登記。
+市民登記、登入、投票、查閲自己的選擇，並核對登記。
 
 參選多一道申請；公職與區議員可以發布。
 
@@ -383,7 +383,7 @@ The design point is that the record answers one question later — who changed t
 
 ---
 
-## 11 · 投票與查閱（90 秒 · 10:55–12:25）
+## 11 · 投票與查閲（90 秒 · 10:55–12:25）
 
 （四段分鏡：01 進入選票、02 選人、03 確認提交、04 我的選擇。每段說「畫面上看到什麼」與「背後擋住什麼」。）
 
@@ -421,7 +421,7 @@ The design point is that the office sees totals, and there is no endpoint that r
 
 設計重點是選票只插入——應用帳戶能加一行，但改不了、也刪不了。
 
-第四段是查閱：用身分證後四位，只看得到自己那一張。
+第四段是查閲：用身分證後四位，只看得到自己那一張。
 
 設計重點是選舉事務處只看得到合計，沒有任何接口能取某一個人的選擇。
 
@@ -453,7 +453,7 @@ The other forty-two cases are written down but carry no dated run; in the test f
 
 這裡每一行，都是對著現在的系統真的一次執行。
 
-第一段測一個狀態：已註冊但未在櫃檯核對的帳戶去投票。
+第一段測一個狀態：已註冊但未在櫃枱核對的帳戶去投票。
 
 結果是開票被擋，頁面指出要先完成哪一步。
 

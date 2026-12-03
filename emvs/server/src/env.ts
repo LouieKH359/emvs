@@ -4,8 +4,8 @@ import dotenv from "dotenv";
 import { z } from "zod";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// 根目录的 .env 是正式的一份；tools/launcher/local.env 只放这台机器自己的值
-// （隧道 token、公网来源），不进 Git。同名的键以 .env 为准。
+// 根目錄的 .env 是正式的一份；tools/launcher/local.env 只放這台機器自己的值
+// （隧道 token、公網來源），不進 Git。同名的鍵以 .env 為準。
 dotenv.config({
   path: [
     path.resolve(here, "../../../.env"),
@@ -38,7 +38,7 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  // 只列出出错的项目名称，不打印任何值，避免把密码写进日志。
+  // 只列出出錯的項目名稱，不打印任何值，避免把密碼寫進日誌。
   const keys = parsed.error.issues.map((issue) => issue.path.join(".") || "(root)");
   throw new Error(`Missing database settings in the root .env file: ${[...new Set(keys)].join(", ")}`);
 }

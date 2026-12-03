@@ -52,7 +52,7 @@ export function HumanCheckPage() {
         const body = (await response.json()) as { votedAt?: string | null };
         if (live && body.votedAt) setAlreadyVoted(true);
       } catch {
-        // 未登入或这一场还没开放时照常显示验证，由后面的页面说明原因。
+        // 未登入或這一場還沒開放時照常顯示驗證，由後面的頁面說明原因。
       }
     }
     void look();

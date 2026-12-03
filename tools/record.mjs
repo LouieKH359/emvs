@@ -1,4 +1,4 @@
-// 把浏览器页面录成 GIF：Playwright 开系统 Chrome → CDP screencast 收帧 → gifenc 编码。
+// 把瀏覽器頁面錄成 GIF：Playwright 開系統 Chrome → CDP screencast 收幀 → gifenc 編碼。
 // node tools/record.mjs register        （HEADED=1 可以看着它跑）
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -42,7 +42,7 @@ async function clickConsole(page, text) {
 }
 
 async function clearAndType(page, selector, text, delay = 40, skipScroll = false) {
-  // 只有这一格不在可读范围时才滑动：同一区块的几个字段不会各滑一次。
+  // 只有這一格不在可讀範圍時才滑動：同一區塊的幾個字段不會各滑一次。
   if (!skipScroll) {
     const needsScroll = await page.evaluate((target) => {
       const field = document.querySelector(target);
@@ -170,7 +170,7 @@ try {
   await page.locator(".register-done .btn-primary").click();
   await page.waitForURL("**/ballots", { timeout: 12000 }).catch(() => {});
   await sleep(700);
-  // screencast 只在画面变化时送帧，落地页不动会缺尾帧，这里补拍两张。
+  // screencast 只在畫面變化時送幀，落地頁不動會缺尾幀，這裡補拍兩張。
   frames.push({ at: Date.now(), data: await page.screenshot({ type: "png" }) });
   await sleep(700);
   frames.push({ at: Date.now(), data: await page.screenshot({ type: "png" }) });

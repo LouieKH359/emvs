@@ -333,7 +333,7 @@ export async function setRegistration(
     await logConsole(
       accountId,
       "console_registration_set",
-      "操作台：把選民登記核對改為已確認",
+      "操作枱：把選民登記核對改為已確認",
       "Console: set the voter registration check to confirmed",
     );
     return null;
@@ -351,7 +351,7 @@ export async function setRegistration(
     await logConsole(
       accountId,
       "console_registration_set",
-      "操作台：把選民登記核對改為未完成",
+      "操作枱：把選民登記核對改為未完成",
       "Console: set the voter registration check to pending",
     );
     return null;
@@ -363,7 +363,7 @@ export async function setRegistration(
   await logConsole(
     accountId,
     "console_registration_set",
-    "操作台：開放一條三天後截止的選民登記核對",
+    "操作枱：開放一條三天後截止的選民登記核對",
     "Console: opened a voter registration check that closes in three days",
   );
   return null;
@@ -407,7 +407,7 @@ export async function setAddress(
   await logConsole(
     accountId,
     "console_address_set",
-    `操作台：把住址審核改為${labelZh}`,
+    `操作枱：把住址審核改為${labelZh}`,
     `Console: set the address review to ${labelEn}`,
   );
   return null;
@@ -477,7 +477,7 @@ export async function setRole(
   await logConsole(
     accountId,
     "console_role_set",
-    role === "none" ? "操作台：移除帳戶的功能組別" : `操作台：把帳戶組別改為 ${role}`,
+    role === "none" ? "操作枱：移除帳戶的功能組別" : `操作枱：把帳戶組別改為 ${role}`,
     role === "none" ? "Console: removed the account group" : `Console: set the account group to ${role}`,
   );
   return null;
@@ -493,7 +493,7 @@ export async function clearBinding(accountId: number): Promise<WriteFailure | nu
   await logConsole(
     accountId,
     "console_binding_cleared",
-    "操作台：解除智方便綁定，並清掉未完成的綁定二維碼",
+    "操作枱：解除智方便綁定，並清掉未完成的綁定二維碼",
     "Console: cleared the iAM Smart binding and any unfinished binding code",
   );
   return null;
@@ -539,7 +539,7 @@ export async function clearBallot(
   await logConsole(
     accountId,
     "console_ballot_cleared",
-    `操作台：清掉「${String(poll.title_zh)}」的投票紀錄`,
+    `操作枱：清掉「${String(poll.title_zh)}」的投票紀錄`,
     `Console: cleared the ballot for "${String(poll.title_zh)}"`,
   );
   return null;

@@ -193,7 +193,7 @@ export async function bindIdentity(
   if (normalizeHkid(person.hkid) !== normalizeHkid(String(account.hkid))) {
     return {
       code: "iam_mismatch",
-      messageZh: "智方便傳回的身份證號碼與本賬戶不同，沒有綁定。",
+      messageZh: "智方便傳回的身份證號碼與本帳戶不同，沒有綁定。",
       messageEn: "The identity card number from iAM Smart does not match this account. Nothing was linked.",
     };
   }
@@ -204,7 +204,7 @@ export async function bindIdentity(
   if (taken[0]) {
     return {
       code: "iam_taken",
-      messageZh: "此智方便身份已經綁定其他賬戶，沒有綁定。",
+      messageZh: "此智方便身份已經綁定其他帳戶，沒有綁定。",
       messageEn: "This iAM Smart identity is already linked to another account. Nothing was linked.",
     };
   }

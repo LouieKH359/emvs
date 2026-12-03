@@ -13,7 +13,7 @@ type Account = {
   group: AccountGroup;
 };
 
-// 每个功能组别一个色，页头标签用同一套色值，见 docs/design.md「按账户分色」。
+// 每個功能組別一個色，頁頭標籤用同一套色值，見 docs/design.md「按帳戶分色」。
 const GROUP_TONE: Record<string, { fg: string; bg: string }> = {
   general: { fg: "#2d5a27", bg: "#e6efe2" },
   reviewer: { fg: "#0369a1", bg: "#e0f2fe" },

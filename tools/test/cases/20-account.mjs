@@ -70,7 +70,7 @@ const LEE = {
 
 const CHEUNG = {
   hkid: "C345678(A)",
-  nameZh: "張俊杰",
+  nameZh: "張俊傑",
   nameEn: "CHEUNG Chun Kit",
   sex: "male",
   birthDate: "1988-11-02",
@@ -709,15 +709,15 @@ const R09 = {
     t.check("綁定成功後沒有解除", (await lam.page.getByText("解除綁定").count()) === 0);
     t.check("資料庫標記為已綁定", (await accountFields(lamId)).iam_bound === 1);
 
-    // 不同號碼：智方便傳回張俊杰，但本帳戶是林可兒。
+    // 不同號碼：智方便傳回張俊傑，但本帳戶是林可兒。
     await lam.goto("/iam-smart?purpose=bind");
     const { phone: mismatchPhone } = await qrOnPage(lam);
-    const mismatch = await confirmPerson(mismatchPhone, "張俊杰");
+    const mismatch = await confirmPerson(mismatchPhone, "張俊傑");
     const mismatchError = await waitError(mismatchPhone);
     t.check("不同身份證不能綁定", mismatch.status === 400, JSON.stringify(mismatch));
     t.check(
       "不同身份證會說明原因",
-      mismatchError.includes("智方便傳回的身份證號碼與本賬戶不同，沒有綁定。"),
+      mismatchError.includes("智方便傳回的身份證號碼與本帳戶不同，沒有綁定。"),
       mismatchError,
     );
 
@@ -741,7 +741,7 @@ const R09 = {
       t.check("已綁在別處不能綁定", takenResult.status === 400, JSON.stringify(takenResult));
       t.check(
         "已綁在別處會說明原因",
-        takenError.includes("此智方便身份已經綁定其他賬戶，沒有綁定。"),
+        takenError.includes("此智方便身份已經綁定其他帳戶，沒有綁定。"),
         takenError,
       );
       t.check(

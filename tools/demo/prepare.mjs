@@ -4,11 +4,11 @@
  *   node tools/demo/prepare.mjs
  *
  * 做的事：
- * 1. 用操作台管理員身分登入（不需要密碼）。
+ * 1. 用操作枱管理員身分登入（不需要密碼）。
  * 2. 全局重置。
  * 3. 刪掉智方便名冊六個身份的舊帳戶，讓錄影時的智方便登記是乾淨的第一次。
  * 4. 建四場預設：行政長官投票中、立法會待確認參選、區議會投票中、微投票已結束。
- * 5. 公布微投票結果。
+ * 5. 公佈微投票結果。
  * 6. 發一條公告，讓首頁有內容。
  * 7. 印出錄影要用的帳戶編號與場次編號。
  */
@@ -93,7 +93,7 @@ async function main() {
     console.log(`    ${category} / ${stage} -> ${result.body.pollId}`);
   }
 
-  console.log("5/6 公布微投票結果…");
+  console.log("5/6 公佈微投票結果…");
   const micro = created.find((item) => item.category === "micro_poll");
   await call(
     "/api/v1/console/publish-results",
@@ -109,7 +109,7 @@ async function main() {
       titleZh: "2026 年選舉安排",
       titleEn: "2026 Election Arrangements",
       bodyZh:
-        "行政長官選舉、立法會換屆選舉與區議會選舉的投票安排已公布，請參閱各場次說明。",
+        "行政長官選舉、立法會換屆選舉與區議會選舉的投票安排已公佈，請參閲各場次說明。",
       bodyEn:
         "Voting arrangements for the Chief Executive Election, the Legislative Council General Election and the District Council Election are now available.",
     },
@@ -137,7 +137,7 @@ async function main() {
   console.log("註冊用號碼：Z440797(1) / 54881234 / demo.one@example.test");
   console.log("一般帳戶：R100001(1) / Console1!pass（陳一心，後四位 0001）");
   console.log("");
-  console.log("準備完成。錄影前不要再用操作台建其他場次。");
+  console.log("準備完成。錄影前不要再用操作枱建其他場次。");
   process.exit(0);
 }
 

@@ -1,8 +1,8 @@
 /**
- * 發布：合計與公布（R32）、社區近況（R37）、身份到期（R38）、
+ * 發布：合計與公佈（R32）、社區近況（R37）、身份到期（R38）、
  * 名單／綁定／核對與平票（R44）、選項隨機（R45）。
  *
- * 每條自己造資料；人按的步驟（操作台按鈕、發布表單）一律在瀏覽器按。
+ * 每條自己造資料；人按的步驟（操作枱按鈕、發布表單）一律在瀏覽器按。
  * docs/testing.md 要求而系統未做到的地方，用 gaps 收集，最後一次列出，
  * 保留紅燈，不修改產品、不放寬斷言。
  */
@@ -86,7 +86,7 @@ async function vote(session, pollId, optionIds) {
   return castBallot(session, pollId, optionIds, ticket);
 }
 
-/** 打開操作台、切到「資料」分頁、按該類別裡的按鈕；對話框由 admin.page 的 dialog 監聽器接受。 */
+/** 打開操作枱、切到「資料」分頁、按該類別裡的按鈕；對話框由 admin.page 的 dialog 監聽器接受。 */
 async function consoleAction(admin, categoryLabel, buttonName) {
   const page = admin.page;
   if ((await page.locator("button.console-square-button").count()) > 0) {
@@ -104,18 +104,18 @@ export const cases = [
   {
     id: "R32",
     group: "results",
-    title: "合計只算已提交的票；未公布選民看不到；公布與撤回同一次寫入操作記錄",
+    title: "合計只算已提交的票；未公佈選民看不到；公佈與撤回同一次寫入操作記錄",
     async run(t) {
       const admin = t.s;
       await asAdmin(admin);
       // Chromium 經 CDP 連線時，原生 confirm 會在 Playwright 接受前就被關掉；
-      // 讓 confirm 一律回 true，人按的那一下仍然是操作台上的真按鈕。
+      // 讓 confirm 一律回 true，人按的那一下仍然是操作枱上的真按鈕。
       await admin.page.addInitScript(() => {
         window.confirm = () => true;
       });
       const gaps = gapList();
 
-      const pollTitle = `R32 合計與公布 ${Date.now()}`;
+      const pollTitle = `R32 合計與公佈 ${Date.now()}`;
       const pollId = await createPoll(admin, {
         category: "chief_executive",
         titleZh: pollTitle,
@@ -151,7 +151,7 @@ export const cases = [
         publish: true,
       });
       t.check(
-        "投票中不能公布結果",
+        "投票中不能公佈結果",
         early.status === 409 && early.body.code === "poll_not_closed",
         `回 ${early.status} ${early.body.code ?? ""}`,
       );
@@ -178,7 +178,7 @@ export const cases = [
 
       const votedView = await totals(voterA.session, pollId);
       t.check(
-        "公布前，場次預設不向已投票的人顯示合計",
+        "公佈前，場次預設不向已投票的人顯示合計",
         votedView.status === 403 && votedView.body.code === "results_not_published",
         `回 ${votedView.status} ${votedView.body.code ?? ""}`,
       );
@@ -194,7 +194,7 @@ export const cases = [
 
       const missedView = await totals(voterD.session, pollId);
       t.check(
-        "公布前未投票的人看不到合計",
+        "公佈前未投票的人看不到合計",
         missedView.status === 403 && missedView.body.code === "results_not_published",
         `回 ${missedView.status} ${missedView.body.code ?? ""}`,
       );
@@ -220,23 +220,23 @@ export const cases = [
 
       const stillHidden = await totals(voterA.session, pollId);
       t.check(
-        "關閉顯示時，確認之後、公布之前，已投票的選民仍看不到合計",
+        "關閉顯示時，確認之後、公佈之前，已投票的選民仍看不到合計",
         stillHidden.status === 403 && stillHidden.body.code === "results_not_published",
         `回 ${stillHidden.status} ${stillHidden.body.code ?? ""}`,
       );
 
-      // 人按：操作台 → 資料 → 行政長官 → 公布結果，對話框按確定。
+      // 人按：操作枱 → 資料 → 行政長官 → 公佈結果，對話框按確定。
       await admin.goto("/");
-      await consoleAction(admin, pollTitle, "公布結果");
+      await consoleAction(admin, pollTitle, "公佈結果");
       await waitFor(async () => (await totals(admin, pollId)).body.published === true);
-      t.check("在操作台按公布結果後場次已公布", (await totals(admin, pollId)).body.published === true);
+      t.check("在操作枱按公佈結果後場次已公佈", (await totals(admin, pollId)).body.published === true);
 
       const [publishLogs] = await db.query(
         "SELECT action, target_id, detail_zh FROM operation_logs WHERE action = 'console_publish_results' AND target_id = ? ORDER BY id",
         [String(pollId)],
       );
       t.check(
-        "公布與操作記錄同一次寫入",
+        "公佈與操作記錄同一次寫入",
         publishLogs.length === 1 && publishLogs[0].detail_zh.includes(String(pollId)),
         `操作記錄 ${publishLogs.length} 筆：${JSON.stringify(publishLogs).slice(0, 200)}`,
       );
@@ -245,7 +245,7 @@ export const cases = [
       await anon.goto(`/polls/${pollId}`);
       await waitFor(async () => (await anon.bodyText()).includes("點票合計"));
       const publishedText = await anon.bodyText();
-      t.check("公布後未登入看到合計表", publishedText.includes("點票合計"), publishedText.slice(0, 160));
+      t.check("公佈後未登入看到合計表", publishedText.includes("點票合計"), publishedText.slice(0, 160));
       t.check(
         "合計形式沿用場次設定的百分比",
         publishedText.includes("百分比") && publishedText.includes("66.7%") && publishedText.includes("33.3%"),
@@ -259,9 +259,9 @@ export const cases = [
       // 確認那一步若已失敗，這裡就無從驗證賦予清單，避免重複記同一件事。
       if (confirmed.status === 200) {
         gaps.expect(
-          "公布後場次詳情顯示這次確認賦予的類別、賬戶和時限（FR-66）",
+          "公佈後場次詳情顯示這次確認賦予的類別、帳戶和時限（FR-66）",
           publishedText.includes("區議員") && publishedText.includes("2027-12-31"),
-          "詳情頁只有合計表，沒有賦予的類別／賬戶／時限",
+          "詳情頁只有合計表，沒有賦予的類別／帳戶／時限",
         );
       }
 
@@ -276,26 +276,26 @@ export const cases = [
         countText.replace(/\s+/g, " ").slice(0, 240),
       );
 
-      // 人按：操作台 → 撤回公布。
-      await consoleAction(admin, pollTitle, "撤回公布");
+      // 人按：操作枱 → 撤回公佈。
+      await consoleAction(admin, pollTitle, "撤回公佈");
       await waitFor(async () => (await totals(admin, pollId)).body.published === false);
       const [withdrawLogs] = await db.query(
         "SELECT action, detail_zh FROM operation_logs WHERE action = 'console_publish_results' AND target_id = ? ORDER BY id",
         [String(pollId)],
       );
       t.check(
-        "撤回公布也寫進同一種操作記錄",
+        "撤回公佈也寫進同一種操作記錄",
         withdrawLogs.length === 2 && withdrawLogs[1].detail_zh.includes("撤回"),
         JSON.stringify(withdrawLogs).slice(0, 240),
       );
       await anon.goto(`/polls/${pollId}`);
       t.check(
-        "撤回公布後選民看不到合計",
-        (await anon.bodyText()).includes("結果尚未公布。"),
+        "撤回公佈後選民看不到合計",
+        (await anon.bodyText()).includes("結果尚未公佈。"),
         (await anon.bodyText()).replace(/\s+/g, " ").slice(0, 200),
       );
 
-      // 另一場取消：不能公布，選民看不到，管理員的列表裡還在。
+      // 另一場取消：不能公佈，選民看不到，管理員的列表裡還在。
       const cancelledId = await createPoll(admin, {
         category: "legislative_council",
         titleZh: `R32 取消場次 ${Date.now()}`,
@@ -314,7 +314,7 @@ export const cases = [
         publish: true,
       });
       t.check(
-        "已取消的場次不能公布",
+        "已取消的場次不能公佈",
         publishCancelled.status === 409 && publishCancelled.body.code === "poll_not_closed",
         `回 ${publishCancelled.status} ${publishCancelled.body.code ?? ""}`,
       );
@@ -339,7 +339,7 @@ export const cases = [
   {
     id: "R37",
     group: "results",
-    title: "社區近況限區、中英齊全、審核後才公開；關聯的微投票要自己已公布",
+    title: "社區近況限區、中英齊全、審核後才公開；關聯的微投票要自己已公佈",
     async run(t) {
       const admin = t.s;
       await asAdmin(admin);
@@ -433,7 +433,7 @@ export const cases = [
       });
       t.check("行政長官可以提交全港近況", wholeTerritory.status === 201, `回 ${wholeTerritory.status} ${JSON.stringify(wholeTerritory.body).slice(0, 160)}`);
 
-      // 用發布接口造一場微投票，審核文字後推到已結束並公布。
+      // 用發布接口造一場微投票，審核文字後推到已結束並公佈。
       const createMicroPoll = async (session, label) => {
         const created = await session.api(
           "POST",
@@ -485,7 +485,7 @@ export const cases = [
         districtCode: null,
         electionId: String(chiefPoll),
       });
-      t.check("可以關聯自己已公布的微投票", linked.status === 201, `回 ${linked.status} ${JSON.stringify(linked.body).slice(0, 160)}`);
+      t.check("可以關聯自己已公佈的微投票", linked.status === 201, `回 ${linked.status} ${JSON.stringify(linked.body).slice(0, 160)}`);
 
       const councilorPoll = await createMicroPoll(councilor.session, "區議員");
       await finishPoll(councilorPoll);
@@ -505,12 +505,12 @@ export const cases = [
         `回 ${someoneElse.status} ${someoneElse.body.code ?? ""}`,
       );
 
-      // 自己的微投票已結束但未公布：文件要求退回。
-      const unpublishedPoll = await createMicroPoll(chief.session, "未公布");
+      // 自己的微投票已結束但未公佈：文件要求退回。
+      const unpublishedPoll = await createMicroPoll(chief.session, "未公佈");
       await finishPoll(unpublishedPoll);
       const notPublished = await chief.session.api("POST", "/api/v1/publisher/updates", {
         confirm: true,
-        titleZh: `關聯未公布的微投票 ${stamp}`,
+        titleZh: `關聯未公佈的微投票 ${stamp}`,
         titleEn: `Linked to unpublished poll ${stamp}`,
         bodyZh: "測試。",
         bodyEn: "Test.",
@@ -518,9 +518,9 @@ export const cases = [
         electionId: String(unpublishedPoll),
       });
       gaps.expect(
-        "關聯自己尚未公布結果的微投票要被退回",
+        "關聯自己尚未公佈結果的微投票要被退回",
         notPublished.status === 400,
-        `回 ${notPublished.status} ${notPublished.body.code ?? "（已接受）"}；接口只檢查場次狀態，沒檢查是否已公布`,
+        `回 ${notPublished.status} ${notPublished.body.code ?? "（已接受）"}；接口只檢查場次狀態，沒檢查是否已公佈`,
       );
 
       // 系統管理員沒有發布近況的入口：一開發布頁就被帶回管理台。
@@ -657,7 +657,7 @@ export const cases = [
         return id;
       };
 
-      // 先把人造好，名單才寫得進賬戶編號。
+      // 先把人造好，名單才寫得進帳戶編號。
       const iamOutside = await voter(t, "M", "未綁定選民");
       const iamInside = await voter(t, "L", "已綁定選民");
       const allowInside = await voter(t, "A", "名單內選民");
@@ -749,7 +749,7 @@ export const cases = [
       );
       const allowDetail = (await admin.api("GET", `/api/v1/admin/elections/${allowPoll}`)).body;
       t.check(
-        "指定名單存入的是賬戶編號",
+        "指定名單存入的是帳戶編號",
         allowDetail.allowList.includes(String(allowInside.accountId)),
         JSON.stringify(allowDetail.allowList),
       );
@@ -825,7 +825,7 @@ export const cases = [
         options: undefined,
       });
       t.check(
-        "同一賬戶同時在指定與排除名單時不能保存，並指出賬戶",
+        "同一帳戶同時在指定與排除名單時不能保存，並指出帳戶",
         conflict.status === 400 &&
           conflict.body.code === "list_conflict" &&
           String(conflict.body.messageZh).includes(String(allowInside.accountId)),
@@ -859,7 +859,7 @@ export const cases = [
       const groupOne = (await admin.api("GET", `/api/v1/admin/users/${voterOne.accountId}`)).body.group;
       const groupTwo = (await admin.api("GET", `/api/v1/admin/users/${voterTwo.accountId}`)).body.group;
       t.check(
-        "平票後兩邊賬戶的組別都沒有改變",
+        "平票後兩邊帳戶的組別都沒有改變",
         groupOne.key === "general" && groupTwo.key === "general",
         `${groupOne.key} / ${groupTwo.key}`,
       );

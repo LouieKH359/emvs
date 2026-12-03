@@ -27,13 +27,13 @@ const CATEGORIES: ElectionCategory[] = [
   "micro_poll",
 ];
 
-/** 七个状态之间的去向，见 FR-22。只会往前走，任何一步都可以取消。 */
+/** 七個狀態之間的去向，見 FR-22。只會往前走，任何一步都可以取消。 */
 const NEXT_STATUS: Record<ElectionStatus, ElectionStatus[]> = {
   draft: ["not_started"],
   not_started: ["voting"],
   voting: ["closed"],
   closed: ["ended"],
-  // 确认要走 POST /confirm，见 CFG-06；这里不再放行。
+  // 確認要走 POST /confirm，見 CFG-06；這裡不再放行。
   ended: [],
   confirmed: [],
   cancelled: [],
@@ -52,7 +52,7 @@ const ASSIGNMENT_INCOMPLETE = {
   messageEn: "This assignment is incomplete.",
 };
 
-/** 确认时要写入的完整一行，标题和区已经补好。 */
+/** 確認時要寫入的完整一行，標題和區已經補好。 */
 type PreparedAssignment = {
   accountId: string;
   role: ElectionAssignmentRole;
@@ -69,14 +69,14 @@ function invalidAssignment(): Failure {
   return fail(400, "invalid_assignment", ASSIGNMENT_INCOMPLETE.messageZh, ASSIGNMENT_INCOMPLETE.messageEn);
 }
 
-/** 只接受真实存在的日期，格式为 YYYY-MM-DD，见 CFG-06。 */
+/** 只接受真實存在的日期，格式為 YYYY-MM-DD，見 CFG-06。 */
 function isDateOnly(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-/** 把一项请求内容补成可写入的行；不合法时返回 null。 */
+/** 把一項請求內容補成可寫入的行；不合法時返回 null。 */
 function prepareAssignment(
   input: ElectionAssignmentInput,
   seen: Set<string>,
@@ -104,7 +104,7 @@ function prepareAssignment(
   }
 
   if (input.role === "chief_executive" || input.role === "legislative_council") {
-    // FR-71：这两款由系统填职位，管理员不用填。
+    // FR-71：這兩款由系統填職位，管理員不用填。
     const chief = input.role === "chief_executive";
     return {
       accountId,
@@ -181,7 +181,7 @@ function parseList(value: unknown): string[] {
   }
 }
 
-/** MySQL 收 `YYYY-MM-DD HH:MM:SS`，一律按 UTC 存，见 T-11。 */
+/** MySQL 收 `YYYY-MM-DD HH:MM:SS`，一律按 UTC 存，見 T-11。 */
 function sqlTime(value: string): string {
   const date = new Date(value);
   const pad = (part: number) => String(part).padStart(2, "0");
@@ -191,7 +191,7 @@ function sqlTime(value: string): string {
   );
 }
 
-/** 管理员身份与字段校验；不通过就返回一段说明。 */
+/** 管理員身份與字段校驗；不通過就返回一段說明。 */
 function checkDraft(draft: ElectionDraft): Failure | null {
   if (!CATEGORIES.includes(draft.category)) {
     return fail(400, "election_category_invalid", "選舉類別不正確。", "That election category is not supported.");
@@ -616,7 +616,7 @@ export async function setElectionStatus(
       return fail(404, "not_found", "找不到這場選舉。", "That election does not exist.");
     }
     const from = current.status as ElectionStatus;
-    // 确认必须走 /confirm，才能在同一事务里赋予类别并留下记录，见 CFG-06。
+    // 確認必須走 /confirm，才能在同一事務裡賦予類別並留下記錄，見 CFG-06。
     if (status === "confirmed") {
       await connection.rollback();
       return fail(
@@ -775,7 +775,7 @@ export async function confirmElection(
       );
     }
 
-    // 先全部校验，任何一条不合法就整体回滚，不留下半份赋予。
+    // 先全部校驗，任何一條不合法就整體回滾，不留下半份賦予。
     const seen = new Set<string>();
     const prepared: PreparedAssignment[] = [];
     for (const assignment of input.assignments) {
@@ -801,7 +801,7 @@ export async function confirmElection(
     }
 
     for (const row of prepared) {
-      // FR-59：一个账户同时只有一个功能组别，先移除原有组别再写入。
+      // FR-59：一個帳戶同時只有一個功能組別，先移除原有組別再寫入。
       await connection.query("DELETE FROM account_roles WHERE account_id = ?", [row.accountId]);
       await connection.query(
         `INSERT INTO account_roles (account_id, role_key, level, title_zh, title_en, district_code, expires_at)

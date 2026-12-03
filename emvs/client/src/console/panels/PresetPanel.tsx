@@ -98,7 +98,7 @@ function PollFacts({ poll }: { poll: ConsolePresetPoll }) {
       </div>
       <div>
         <dt>結果</dt>
-        <dd>{poll.published ? "已公布" : "未公布"}</dd>
+        <dd>{poll.published ? "已公佈" : "未公佈"}</dd>
       </div>
       <div>
         <dt>顯示</dt>
@@ -108,7 +108,7 @@ function PollFacts({ poll }: { poll: ConsolePresetPoll }) {
   );
 }
 
-/** 只有已截止、已結束或已確認的場次可以公布或撤回公布，與服務端同一個條件。 */
+/** 只有已截止、已結束或已確認的場次可以公佈或撤回公佈，與服務端同一個條件。 */
 function canPublish(status: ElectionStatus): boolean {
   return status === "closed" || status === "ended" || status === "confirmed";
 }
@@ -281,7 +281,7 @@ export function PresetPanel() {
                 </button>
               </div>
 
-              <h4>合計與公布</h4>
+              <h4>合計與公佈</h4>
               <div className="console-row">
                 <button
                   type="button"
@@ -291,12 +291,12 @@ export function PresetPanel() {
                       void run(
                         "/publish-results",
                         { pollId: poll.id, publish: true },
-                        `公布「${poll.titleZh}」的結果？公布後所有帳戶都看得到合計。`,
+                        `公佈「${poll.titleZh}」的結果？公佈後所有帳戶都看得到合計。`,
                       );
                     }
                   }}
                 >
-                  公布結果
+                  公佈結果
                 </button>
                 <button
                   type="button"
@@ -306,12 +306,12 @@ export function PresetPanel() {
                       void run(
                         "/publish-results",
                         { pollId: poll.id, publish: false },
-                        `撤回「${poll.titleZh}」的結果公布？撤回後只有系統管理員看得到合計。`,
+                        `撤回「${poll.titleZh}」的結果公佈？撤回後只有系統管理員看得到合計。`,
                       );
                     }
                   }}
                 >
-                  撤回公布
+                  撤回公佈
                 </button>
                 {poll && !closable ? <span className="console-hint">要等這一場截止</span> : null}
               </div>

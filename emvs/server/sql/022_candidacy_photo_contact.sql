@@ -1,5 +1,5 @@
--- CFG-19、FR-61：场次可以要求参选人上传照片，照片按个人资料证明文件的方式存盘。
--- FR-50：参选申请另记申请表的联络电话与电邮，通过后可对外显示。
+-- CFG-19、FR-61：場次可以要求參選人上傳照片，照片按個人資料證明文件的方式存盤。
+-- FR-50：參選申請另記申請表的聯絡電話與電郵，通過後可對外顯示。
 ALTER TABLE elections
   ADD COLUMN requires_photo TINYINT(1) NOT NULL DEFAULT 0;
 

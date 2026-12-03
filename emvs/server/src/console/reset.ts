@@ -9,8 +9,8 @@ import { ROLE_SEEDS, ensureSeedRole, seedHkid, standInAccount } from "./seeds.js
 import type { WriteFailure } from "./state.js";
 
 /**
- * 操作台分区三的三级重置，见 TL-06。
- * 应用账户没有删改选票与记录的权限（NFR-02），所以这里一律用维护账户，每个动作一个事务。
+ * 操作枱分區三的三級重置，見 TL-06。
+ * 應用帳戶沒有刪改選票與記錄的權限（NFR-02），所以這裡一律用維護帳戶，每個動作一個事務。
  */
 
 const pollNotFound: ApiErrorBody = {
@@ -36,7 +36,7 @@ async function inTransaction<T>(run: (connection: PoolConnection) => Promise<T>)
   }
 }
 
-/** mysql2 会把数组展开成逗号分隔的清单，空清单就直接跳过，不要拼出 IN ()。 */
+/** mysql2 會把數組展開成逗號分隔的清單，空清單就直接跳過，不要拼出 IN ()。 */
 async function deleteWhere(
   connection: PoolConnection,
   sql: string,
@@ -58,7 +58,7 @@ async function lockPoll(connection: PoolConnection, pollId: string): Promise<Pol
 
 type LogKind = "election" | "candidacy" | "notice" | "manifesto";
 
-/** 清掉指向被删对象的操作记录；各种对象的编号各自编号，所以要按类别分别删，不能混成一个清单。 */
+/** 清掉指向被刪對象的操作記錄；各種對象的編號各自編號，所以要按類別分別刪，不能混成一個清單。 */
 async function deleteLogsFor(
   connection: PoolConnection,
   kind: LogKind,
@@ -98,8 +98,8 @@ async function idsOf(
 }
 
 /**
- * 清掉一场的全部内容：选票与选择、选项、政纲、参选申请、挂在这一场的社区近况，
- * 以及指向这些对象的评议与操作记录。场次本身由调用方删或保留。
+ * 清掉一場的全部內容：選票與選擇、選項、政綱、參選申請、掛在這一場的社區近況，
+ * 以及指向這些對象的評議與操作記錄。場次本身由調用方刪或保留。
  */
 export async function clearPollContents(
   connection: PoolConnection,
@@ -128,7 +128,7 @@ export async function clearPollContents(
     [pollId],
   );
   await connection.query("DELETE FROM ballots WHERE election_id = ?", [pollId]);
-  // choice_attempts 有指向场次的外键，不先删就删不了场次。
+  // choice_attempts 有指向場次的外鍵，不先刪就刪不了場次。
   await connection.query("DELETE FROM choice_attempts WHERE election_id = ?", [pollId]);
   await connection.query("DELETE FROM poll_options WHERE election_id = ?", [pollId]);
   await connection.query("DELETE FROM manifestos WHERE election_id = ?", [pollId]);
@@ -155,7 +155,7 @@ export async function clearPollContents(
   await deleteLogsFor(connection, "manifesto", manifestoIds);
 }
 
-/** 全局重置要按外键次序清掉这些表；场次与外键指向它的表必须排在它前面。 */
+/** 全局重置要按外鍵次序清掉這些表；場次與外鍵指向它的表必須排在它前面。 */
 const GLOBAL_TABLES = [
   "ballot_choices",
   "ballots",
@@ -177,8 +177,8 @@ const GLOBAL_TABLES = [
 ] as const;
 
 /**
- * 所有场次、选票、记录回到最初；替身账户删掉再按模型重建，系统管理员（administrators 表）
- * 与 .env 配置都不动。
+ * 所有場次、選票、記錄回到最初；替身帳戶刪掉再按模型重建，系統管理員（administrators 表）
+ * 與 .env 配置都不動。
  */
 export async function resetGlobal(adminId: number): Promise<ConsoleGlobalResetResult> {
   return inTransaction(async (connection) => {
@@ -213,14 +213,14 @@ export async function resetGlobal(adminId: number): Promise<ConsoleGlobalResetRe
       "console_reset_global",
       "system",
       null,
-      "操作台：全局重置資料",
+      "操作枱：全局重置資料",
       "Console: reset all data",
     );
     return { ok: true, polls, accounts };
   });
 }
 
-/** 清空一场：连场次、选项、政纲、参选申请一起删，只留全局记录以外的东西。 */
+/** 清空一場：連場次、選項、政綱、參選申請一起刪，只留全局記錄以外的東西。 */
 export async function resetPoll(adminId: number, pollId: string): Promise<WriteFailure | null> {
   return inTransaction(async (connection) => {
     const poll = await lockPoll(connection, pollId);
@@ -233,14 +233,14 @@ export async function resetPoll(adminId: number, pollId: string): Promise<WriteF
       "console_reset_poll",
       "election",
       null,
-      `操作台：清空場次 #${poll.id}『${poll.titleZh}』`,
+      `操作枱：清空場次 #${poll.id}『${poll.titleZh}』`,
       `Console: cleared election #${poll.id} "${poll.titleEn}"`,
     );
     return null;
   });
 }
 
-/** 只清一场的票：场次与选项不动，票与选择一起删。 */
+/** 只清一場的票：場次與選項不動，票與選擇一起刪。 */
 export async function clearVotes(
   adminId: number,
   pollId: string,
@@ -266,7 +266,7 @@ export async function clearVotes(
       "console_clear_votes",
       "election",
       poll.id,
-      `操作台：清空場次 #${poll.id}『${poll.titleZh}』的選票`,
+      `操作枱：清空場次 #${poll.id}『${poll.titleZh}』的選票`,
       `Console: cleared the ballots of election #${poll.id} "${poll.titleEn}"`,
     );
     return { ok: true, pollId: poll.id, removed };

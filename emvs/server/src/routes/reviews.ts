@@ -108,7 +108,7 @@ reviewRouter.post("/reviews/:kind/:id", async (request, response) => {
   response.json({ done: true });
 });
 
-/** 证明文件只给有权限处理那份申请的人看，见 FR-64、FR-65。 */
+/** 證明文件只給有權限處理那份申請的人看，見 FR-64、FR-65。 */
 const proofDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../data/proofs");
 
 reviewRouter.get("/reviews/proofs/:id", async (request, response) => {

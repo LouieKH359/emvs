@@ -21,7 +21,7 @@ export const cases = [
   {
     id: "R01",
     group: "public",
-    title: "未登入可以讀公告、近況和已公布場次，看不到草稿",
+    title: "未登入可以讀公告、近況和已公佈場次，看不到草稿",
     async run(t) {
       const admin = await t.extraSession();
       await asAdmin(admin);
@@ -32,7 +32,7 @@ export const cases = [
       await seedUpdate({ zh: updateTitle, en: `Community update ${stamp}` });
       const pollId = await preset(admin, "district_council", "closed", "CW");
       const published = await publishResults(admin, pollId, true);
-      t.check("公布結果成功", published.status === 200, `${published.status} ${JSON.stringify(published.body)}`);
+      t.check("公佈結果成功", published.status === 200, `${published.status} ${JSON.stringify(published.body)}`);
       const draftId = await createPoll(admin, {
         category: "legislative_council",
         titleZh: `未發布草稿 ${stamp}`,
@@ -46,7 +46,7 @@ export const cases = [
       const home = await anon.bodyText();
       t.check("首頁有公告", home.includes(noticeTitle), home.slice(0, 200));
       t.check("首頁有已審核近況", home.includes(updateTitle));
-      t.check("首頁有已公布場次", home.includes("區議會選舉（中西區）"));
+      t.check("首頁有已公佈場次", home.includes("區議會選舉（中西區）"));
       t.check("首頁沒有草稿", !home.includes(`未發布草稿 ${stamp}`));
       t.check("未登入沒有投票入口", !home.includes("參與投票"));
 
@@ -60,7 +60,7 @@ export const cases = [
       const poll = await anon.bodyText();
       t.check("場次頁有類別與狀態", poll.includes("區議會選舉") && poll.includes("已截止"), poll.slice(0, 200));
       t.check("場次頁有投票時段", poll.includes("投票時段"));
-      t.check("已公布場次看到合計", poll.includes("點票合計"));
+      t.check("已公佈場次看到合計", poll.includes("點票合計"));
 
       const draft = await anon.api("GET", `/api/v1/polls/${draftId}`);
       t.check("草稿接口回 404", draft.status === 404, `${draft.status}`);

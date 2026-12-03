@@ -321,7 +321,7 @@ export const cases = [
       );
       await s.page.getByRole("button", { name: "發送驗證碼" }).first().click();
       const issued = await (await codeWait).json();
-      t.check("操作台出示驗證碼", Boolean(issued?.code), JSON.stringify(issued));
+      t.check("操作枱出示驗證碼", Boolean(issued?.code), JSON.stringify(issued));
       await s.page.fill('[data-code="phone"]', String(issued.code));
       await s.page.getByRole("button", { name: "驗證", exact: true }).first().click();
       await s.page.waitForTimeout(700);
@@ -598,7 +598,7 @@ export const cases = [
       t.check("個人資料說明改名待審核", text.includes("已提交的姓名正在等待審核"));
 
       // 查自己的選票：要後四位，展開身份證不代替。
-      // 用不限地區的微投票做查閱前置，避免住址待審核擋住投票。
+      // 用不限地區的微投票做查閲前置，避免住址待審核擋住投票。
       const poll = await createPoll(admin, {
         category: "micro_poll",
         titleZh: "我的選擇（測試）",
@@ -609,15 +609,15 @@ export const cases = [
       const paper = await s.api("GET", `/api/v1/polls/${poll}/ballot`, undefined, 200);
       const optionId = paper.body.options[0].id;
       const voted = await castBallot(s, poll, [optionId], await humanTicket(s, poll));
-      t.check("先投票作為查閱前置", voted.status === 201, `${voted.status} ${JSON.stringify(voted.body)}`);
+      t.check("先投票作為查閲前置", voted.status === 201, `${voted.status} ${JSON.stringify(voted.body)}`);
 
       await s.goto("/profile");
       await s.clickText("顯示號碼");
-      t.check("查閱前身份證已展開", (await s.bodyText()).includes(account.hkid));
+      t.check("查閲前身份證已展開", (await s.bodyText()).includes(account.hkid));
 
       await s.goto(`/polls/${poll}/my-choice`);
       text = await s.bodyText();
-      t.check("查閱選票仍要後四位", text.includes("後四位"));
+      t.check("查閲選票仍要後四位", text.includes("後四位"));
       t.check(
         "後四位欄最多四位",
         (await s.page.getAttribute("#last4", "maxlength")) === "4",

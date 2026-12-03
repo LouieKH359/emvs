@@ -26,8 +26,8 @@ export function districtByCode(code: string) {
 }
 
 /**
- * FR-55：2023 年区议会地方选区的名称和代号，每个只属于一个区。
- * 审核人员通过住址时，只能从该账户所选的那个区里面指定一个。
+ * FR-55：2023 年區議會地方選區的名稱和代號，每個只屬於一個區。
+ * 審核人員通過住址時，只能從該帳戶所選的那個區裡面指定一個。
  */
 export const CONSTITUENCIES = [
   { code: "A1", districtCode: "CW", zh: "中區", en: "Central" },
@@ -60,12 +60,12 @@ export const CONSTITUENCIES = [
   { code: "M3", districtCode: "YL", zh: "天水圍南及屏廈", en: "Tin Shui Wai South and Ping Ha" },
   { code: "M4", districtCode: "YL", zh: "天水圍北", en: "Tin Shui Wai North" },
   { code: "N1", districtCode: "N", zh: "蝴蝶山", en: "Butterfly Hill" },
-  { code: "N2", districtCode: "N", zh: "红花岭", en: "Robin's Nest" },
+  { code: "N2", districtCode: "N", zh: "紅花嶺", en: "Robin's Nest" },
   { code: "P1", districtCode: "TP", zh: "大埔南", en: "Tai Po South" },
   { code: "P2", districtCode: "TP", zh: "大埔北", en: "Tai Po North" },
-  { code: "Q1", districtCode: "SK", zh: "西贡及坑口", en: "Sai Kung and Hang Hau" },
-  { code: "Q2", districtCode: "SK", zh: "将军澳南", en: "Tseung Kwan O South" },
-  { code: "Q3", districtCode: "SK", zh: "将军澳北", en: "Tseung Kwan O North" },
+  { code: "Q1", districtCode: "SK", zh: "西貢及坑口", en: "Sai Kung and Hang Hau" },
+  { code: "Q2", districtCode: "SK", zh: "將軍澳南", en: "Tseung Kwan O South" },
+  { code: "Q3", districtCode: "SK", zh: "將軍澳北", en: "Tseung Kwan O North" },
   { code: "R1", districtCode: "ST", zh: "沙田西", en: "Sha Tin West" },
   { code: "R2", districtCode: "ST", zh: "沙田東", en: "Sha Tin East" },
   { code: "R3", districtCode: "ST", zh: "沙田南", en: "Sha Tin South" },
@@ -73,7 +73,7 @@ export const CONSTITUENCIES = [
   { code: "S1", districtCode: "KW", zh: "青衣", en: "Tsing Yi" },
   { code: "S2", districtCode: "KW", zh: "葵涌東", en: "Kwai Chung East" },
   { code: "S3", districtCode: "KW", zh: "葵涌西", en: "Kwai Chung West" },
-  { code: "T1", districtCode: "IS", zh: "离岛", en: "Islands" },
+  { code: "T1", districtCode: "IS", zh: "離島", en: "Islands" },
 ] as const;
 
 export type ConstituencyCode = (typeof CONSTITUENCIES)[number]["code"];
@@ -82,7 +82,7 @@ export function constituencyByCode(code: string) {
   return CONSTITUENCIES.find((item) => item.code === code) ?? null;
 }
 
-/** 只列出属于这个区的地方选区。 */
+/** 只列出屬於這個區的地方選區。 */
 export function constituenciesOfDistrict(districtCode: string) {
   return CONSTITUENCIES.filter((item) => item.districtCode === districtCode);
 }

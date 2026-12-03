@@ -254,7 +254,7 @@ function FillPage({ pathname }: { pathname: string }) {
   const [presence, setPresence] = useState<Presence>(readPresence);
 
   useEffect(() => {
-    // 頁面可能比操作台晚渲染（例如個人資料要讀取後才出現），欄位一出現就更新按鈕。
+    // 頁面可能比操作枱晚渲染（例如個人資料要讀取後才出現），欄位一出現就更新按鈕。
     // 第一次讀取放在下一個影格，等這一批 DOM 改動真的落地。
     let timer = 0;
     const sync = () => {

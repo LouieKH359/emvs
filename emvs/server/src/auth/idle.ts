@@ -4,9 +4,9 @@ import type { ApiErrorBody } from "@emvs/shared";
 /** NFR-04：已登入後連續 15 分鐘沒有新的操作，就結束這次會話。 */
 export const IDLE_TIMEOUT_MS = 1000 * 60 * 15;
 
-/** 操作台自己的輪詢不算操作，只檢查、不續期。見 NFR-04。 */
+/** 操作枱自己的輪詢不算操作，只檢查、不續期。見 NFR-04。 */
 function isConsolePoll(request: Request): boolean {
-  // 只认 GET：操作台上按下去的动作（换身分、改状态、跑预设）是真的操作，要续期。
+  // 只認 GET：操作枱上按下去的動作（換身分、改狀態、跑預設）是真的操作，要續期。
   if (request.method !== "GET") return false;
   return (
     request.path === "/api/v1/console" ||

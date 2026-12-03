@@ -86,7 +86,7 @@ async function assignGroup(admin, accountId, body) {
   return result.body;
 }
 
-/** 開一個操作台身分（admin、reviewer1～3、區議員、政府官員……）。 */
+/** 開一個操作枱身分（admin、reviewer1～3、區議員、政府官員……）。 */
 async function signAs(t, role) {
   const session = await t.extraSession();
   t.track(session);
@@ -582,7 +582,7 @@ export const cases = [
       const spec = {
         titleZh: "灣仔海濱長廊試行",
         titleEn: "Wan Chai waterfront trial",
-        descriptionZh: "是否支持在海濱長廊試行周末市集。",
+        descriptionZh: "是否支持在海濱長廊試行週末市集。",
         descriptionEn: "Do you support a weekend market trial on the waterfront?",
         votingOpensAt: iso(-5),
         votingClosesAt: iso(1_440),
@@ -636,7 +636,7 @@ export const cases = [
       const outsider = await voter(t, { districtCode: "WC", constituencyCode: "B1" });
       const read = await outsider.session.api("GET", `/api/v1/polls/${created.id}`, undefined, 200);
       const paper = await ballotPaper(outsider.session, String(created.id));
-      // 讀場次與讀選票本身不設地區限制（FR-24 允許查閱）；真正按下去投票才擋。
+      // 讀場次與讀選票本身不設地區限制（FR-24 允許查閲）；真正按下去投票才擋。
       const ticket = await humanTicket(outsider.session, String(created.id));
       const optionIds = (paper.body?.options ?? []).slice(0, 1).map((option) => option.id);
       const attempt = await outsider.session.api("POST", `/api/v1/polls/${created.id}/ballots`, {
@@ -645,7 +645,7 @@ export const cases = [
       });
       await outsider.session.goto(`/polls/${created.id}/vote`);
       const outsiderText = await outsider.session.bodyText();
-      t.check("不在限定地區的帳戶可以打開閱讀", read.body?.titleZh === spec.titleZh, JSON.stringify(read.body).slice(0, 200));
+      t.check("不在限定地區的帳戶可以打開閲讀", read.body?.titleZh === spec.titleZh, JSON.stringify(read.body).slice(0, 200));
       t.check(
         "不在限定地區的帳戶不能投票，並看到原因",
         attempt.status === 403 &&

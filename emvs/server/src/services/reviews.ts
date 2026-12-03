@@ -15,7 +15,7 @@ import type {
 import { constituencyByCode, constituenciesOfDistrict, districtByCode, REVIEW_LEVEL, reasonByCode } from "@emvs/shared";
 import { pool } from "../db/pool.js";
 
-/** 审核人员能处理到哪一级；系统管理员按 FR-28 直接审全部，当三级用。 */
+/** 審核人員能處理到哪一級；系統管理員按 FR-28 直接審全部，當三級用。 */
 export async function reviewerLevel(session: {
   adminId?: number;
   accountId?: number;
@@ -82,7 +82,7 @@ function accountOf(row: RowDataPacket): ReviewAccount {
   };
 }
 
-/** 队列里的一行摘要，只写这个人交了什么，不写完整身份资料。 */
+/** 隊列裡的一行摘要，只寫這個人交了什麼，不寫完整身份資料。 */
 type QueueRow = RowDataPacket & {
   id: number;
   account_id: number;
@@ -431,7 +431,7 @@ async function proofsOf(kind: "name" | "address", id: string): Promise<ReviewPro
   }));
 }
 
-/** 理由必须属于这一类申请，且与结果是退回还是拒绝相符。 */
+/** 理由必須屬於這一類申請，且與結果是退回還是拒絕相符。 */
 function checkReasons(kind: ReviewKind, result: Exclude<ReviewOutcome, "approved">, codes: string[]): ReviewReason[] | null {
   if (codes.length === 0) return null;
   const chosen: ReviewReason[] = [];
@@ -611,12 +611,12 @@ export async function decideReview(
   }
 }
 
-/** 通过住址时可选的地方选区，只列这个账户这次申报的那个区。 */
+/** 通過住址時可選的地方選區，只列這個帳戶這次申報的那個區。 */
 export function constituenciesFor(districtCode: string) {
   return constituenciesOfDistrict(districtCode);
 }
 
-/** 参选申请的审核：通过就写进候选名单与政纲，退回或拒绝只改状态，见 FR-20、FR-26、FR-51。 */
+/** 參選申請的審核：通過就寫進候選名單與政綱，退回或拒絕只改狀態，見 FR-20、FR-26、FR-51。 */
 async function decideCandidacy(
   id: string,
   input: { action: ReviewOutcome; reasons: string[]; note: string },
@@ -937,7 +937,7 @@ async function decidePollText(
 
     const accountId = String(row.account_id);
     if (input.action === "approved") {
-      // 文字通过后，这一场才由草稿进入未开始，见 FR-40。
+      // 文字通過後，這一場才由草稿進入未開始，見 FR-40。
       await connection.query(
         `UPDATE elections
             SET text_review = 'approved', text_reasons = NULL, text_note = NULL,

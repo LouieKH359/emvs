@@ -11,7 +11,7 @@ export type PolicySummary = {
   generatedAt: string;
 };
 
-/** 每个候选人取多少字作为本地摘要；只够读个大概，不是评价。 */
+/** 每個候選人取多少字作為本地摘要；只夠讀個大概，不是評價。 */
 const EXCERPT = 90;
 
 /** FR-27：本地摘要只轉述，遇到叫人投給誰的句子就略過。 */
@@ -108,8 +108,8 @@ async function modelSummary(
 }
 
 /**
- * 政策总结：只转述已经审核通过的政纲，注明是谁写的，不评价、不建议投谁，见 FR-27。
- * 没有设定模型时用本地抽取式摘要，结果一样只含政纲原句。
+ * 政策總結：只轉述已經審核通過的政綱，註明是誰寫的，不評價、不建議投誰，見 FR-27。
+ * 沒有設定模型時用本地抽取式摘要，結果一樣只含政綱原句。
  */
 export async function buildPolicySummary(pollId: string): Promise<PolicySummary | null> {
   const [polls] = await pool.query<RowDataPacket[]>(

@@ -19,7 +19,7 @@ const notAdmin: ApiErrorBody = {
   messageEn: "Only a system administrator can do that.",
 };
 
-/** 用戶与管理员账户都只由系统管理员处理，见 FR-54、FR-28。 */
+/** 用戶與管理員帳戶都只由系統管理員處理，見 FR-54、FR-28。 */
 adminAccountsRouter.use(["/admin/users", "/admin/admins"], (request, response, next) => {
   if (!request.session.adminId) {
     response.status(403).json(notAdmin);

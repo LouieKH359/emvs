@@ -165,7 +165,7 @@ export type MyChoice = {
   options: BallotOption[];
 };
 
-/** FR-29、FR-59、FR-71：一般账户上的功能组别，同一时间只有一个。 */
+/** FR-29、FR-59、FR-71：一般帳戶上的功能組別，同一時間只有一個。 */
 export type AccountGroupKey =
   | "general"
   | "reviewer"
@@ -177,16 +177,16 @@ export type AccountGroupKey =
 
 export type AccountGroup = {
   key: AccountGroupKey;
-  /** 审核级别：1 至 3。其他组别为 null。 */
+  /** 審核級別：1 至 3。其他組別為 null。 */
   level: number | null;
-  /** 政府官员组的职位，例如「教育局局長」。其余组别为 null。 */
+  /** 政府官員組的職位，例如「教育局局長」。其餘組別為 null。 */
   titleZh: string | null;
   titleEn: string | null;
-  /** 有效期已过，功能暂停，见 FR-71。 */
+  /** 有效期已過，功能暫停，見 FR-71。 */
   paused: boolean;
 };
 
-/** FR-29：审核队列里的一类申请。级别要求见 REVIEW_LEVEL。 */
+/** FR-29：審核隊列裡的一類申請。級別要求見 REVIEW_LEVEL。 */
 export type AdminRecord = {
   id: string;
   actorKind: "admin" | "account";
@@ -227,10 +227,10 @@ export type ReviewCounts = {
 
 export type ReviewKind = "name" | "address" | "candidacy" | "update" | "poll_text";
 
-/** 通过不必写理由；退回与拒绝必须选至少一个理由，见 RSN-01 至 RSN-32。 */
+/** 通過不必寫理由；退回與拒絕必須選至少一個理由，見 RSN-01 至 RSN-32。 */
 export type ReviewOutcome = "approved" | "returned" | "rejected";
 
-/** 队列里的一行。列表只写摘要，完整资料在详情。 */
+/** 隊列裡的一行。列表只寫摘要，完整資料在詳情。 */
 export type ReviewItem = {
   kind: ReviewKind;
   id: string;
@@ -250,7 +250,7 @@ export type ReviewProof = {
   sizeBytes: number;
 };
 
-/** FR-65：处理的人在详情里看到的该账户资料。不含密码，也不含任何选票选择。 */
+/** FR-65：處理的人在詳情裡看到的該帳戶資料。不含密碼，也不含任何選票選擇。 */
 export type ReviewAccount = {
   id: string;
   nameZh: string | null;
@@ -264,7 +264,7 @@ export type ReviewAccount = {
   districtZh: string | null;
   districtEn: string | null;
   constituencyCode: string | null;
-  /** 现时的住址各项，按 FR-63 的分栏，见 FR-65。 */
+  /** 現時的住址各項，按 FR-63 的分欄，見 FR-65。 */
   address: {
     flat: string | null;
     floor: string | null;
@@ -274,7 +274,7 @@ export type ReviewAccount = {
     street: string | null;
   };
   group: AccountGroup;
-  /** 政府官员组与区议员的有效期，见 FR-71。 */
+  /** 政府官員組與區議員的有效期，見 FR-71。 */
   expiresAt: string | null;
 };
 
@@ -339,24 +339,24 @@ export type ReviewDetail = {
   proofs: ReviewProof[];
 };
 
-/** 处理结果。confirm 为 true 才写入，见 FR-62。 */
+/** 處理結果。confirm 為 true 才寫入，見 FR-62。 */
 export type ReviewDecision = {
   confirm: true;
   action: ReviewOutcome;
   reasons: string[];
   note?: string;
-  /** 通过住址时必须从该区的地方选区中指定一个，见 FR-55。 */
+  /** 通過住址時必須從該區的地方選區中指定一個，見 FR-55。 */
   constituencyCode?: string;
 };
 
-/** 选举与微投票的类别，见 FR-21、FR-23。 */
+/** 選舉與微投票的類別，見 FR-21、FR-23。 */
 export type ElectionCategory =
   | "chief_executive"
   | "legislative_council"
   | "district_council"
   | "micro_poll";
 
-/** 七个状态，见 FR-22。 */
+/** 七個狀態，見 FR-22。 */
 export type ElectionStatus =
   | "draft"
   | "not_started"
@@ -366,24 +366,24 @@ export type ElectionStatus =
   | "confirmed"
   | "cancelled";
 
-/** 管理员配置的项目，见 CFG-01 至 CFG-21。 */
+/** 管理員配置的項目，見 CFG-01 至 CFG-21。 */
 export type ElectionSettings = {
   maxChoices: number;
   mustFill: boolean;
   allowBlank: boolean;
   randomOrder: boolean;
   pageLimitMinutes: number;
-  /** 公布前是否向已投票的账户显示合计；默认关闭，见 FR-25。 */
+  /** 公佈前是否向已投票的帳戶顯示合計；默認關閉，見 FR-25。 */
   showTotalsToVoters: boolean;
-  /** 只准已绑定智方便的账户投票，见 FR-23、SIM-01。 */
+  /** 只准已綁定智方便的帳戶投票，見 FR-23、SIM-01。 */
   requireIamBound: boolean;
-  /** 只准已完成最近一次选民登记核对的账户投票，见 FR-23。 */
+  /** 只准已完成最近一次選民登記核對的帳戶投票，見 FR-23。 */
   requireRegistrationCheck: boolean;
-  /** 参选申请是否必须附上照片，见 CFG-19、FR-61。 */
+  /** 參選申請是否必須附上照片，見 CFG-19、FR-61。 */
   requiresPhoto: boolean;
-  /** 指定名单，存账户编号；空的表示不限。 */
+  /** 指定名單，存帳戶編號；空的表示不限。 */
   allowList: string[];
-  /** 排除名单，存账户编号；与指定名单不可同时包含同一账户。 */
+  /** 排除名單，存帳戶編號；與指定名單不可同時包含同一帳戶。 */
   excludeList: string[];
 };
 
@@ -417,11 +417,11 @@ export type AdminElectionDetail = AdminElectionSummary &
     candidacyOpensAt: string | null;
     candidacyClosesAt: string | null;
     options: ElectionOptionDraft[];
-    /** 确认时赋予的类别，只读；没有赋予时为空数组。 */
+    /** 確認時賦予的類別，只讀；沒有賦予時為空數組。 */
     assignments: ElectionAssignmentView[];
   };
 
-/** 确认选举时可赋予的功能组别，不含 general，见 CFG-06。 */
+/** 確認選舉時可賦予的功能組別，不含 general，見 CFG-06。 */
 export type ElectionAssignmentRole =
   | "reviewer"
   | "chief_executive"
@@ -429,7 +429,7 @@ export type ElectionAssignmentRole =
   | "government_official"
   | "district_councilor";
 
-/** 确认选举时的一项赋予，见 CFG-06、FR-59、FR-71。 */
+/** 確認選舉時的一項賦予，見 CFG-06、FR-59、FR-71。 */
 export type ElectionAssignmentInput = {
   accountId: string;
   role: ElectionAssignmentRole;
@@ -440,13 +440,13 @@ export type ElectionAssignmentInput = {
   expiresAt: string;
 };
 
-/** 结束选举并赋予类别，见 FR-22、CFG-06；assignments 为空表示只确认结束。 */
+/** 結束選舉並賦予類別，見 FR-22、CFG-06；assignments 為空表示只確認結束。 */
 export type ElectionConfirmInput = {
   confirm: true;
   assignments: ElectionAssignmentInput[];
 };
 
-/** 已确认选举的类别清单，只读。 */
+/** 已確認選舉的類別清單，只讀。 */
 export type ElectionAssignmentView = {
   accountId: string;
   nameZh: string;
@@ -462,7 +462,7 @@ export type ElectionAssignmentView = {
   expiresAt: string;
 };
 
-/** 建立或编辑选举。confirm 为 true 才写入，见 FR-62。 */
+/** 建立或編輯選舉。confirm 為 true 才寫入，見 FR-62。 */
 export type ElectionDraft = ElectionSettings & {
   confirm: true;
   category: ElectionCategory;
@@ -500,17 +500,17 @@ export type NoticeDraft = {
   bodyEn: string;
 };
 
-/** 参选申请。每一轮另起一条记录，见 FR-51。 */
+/** 參選申請。每一輪另起一條記錄，見 FR-51。 */
 export type CandidacyRound = {
   id: string;
   round: number;
   status: "pending" | "returned" | "rejected" | "approved" | "withdrawn";
   manifestoZh: string;
   manifestoEn: string;
-  /** 申请表上填的联络电话与电邮，见 FR-50。 */
+  /** 申請表上填的聯絡電話與電郵，見 FR-50。 */
   contactPhone: string | null;
   contactEmail: string | null;
-  /** 已存盘的参选照片尺寸；没有照片时为空。 */
+  /** 已存盤的參選照片尺寸；沒有照片時為空。 */
   photoWidth: number | null;
   photoHeight: number | null;
   submittedAt: string;
@@ -527,13 +527,13 @@ export type CandidacyView = {
   opensAt: string | null;
   closesAt: string | null;
   votingStarted: boolean;
-  /** 这一场是否要求参选人附上照片，见 CFG-19、FR-61。 */
+  /** 這一場是否要求參選人附上照片，見 CFG-19、FR-61。 */
   requiresPhoto: boolean;
-  /** 现在可以提交就为 true。 */
+  /** 現在可以提交就為 true。 */
   canApply: boolean;
-  /** 不能提交时的原因代号，见 candidacy.ts。 */
+  /** 不能提交時的原因代號，見 candidacy.ts。 */
   blockCode: string | null;
-  /** 目前可以再次提交的轮次；退回后再交就是这一轮加一。 */
+  /** 目前可以再次提交的輪次；退回後再交就是這一輪加一。 */
   nextRound: number;
   latest: CandidacyRound | null;
   rounds: CandidacyRound[];
@@ -609,16 +609,16 @@ export type AdminAccount = {
   lockedUntil: string | null;
 };
 
-/** 社区近况由四类发布者提交，三级审核通过后才对外，见 FR-40、FR-67。 */
+/** 社區近況由四類發佈者提交，三級審核通過後才對外，見 FR-40、FR-67。 */
 export type UpdateDraft = {
   confirm: true;
   titleZh: string;
   titleEn: string;
   bodyZh: string;
   bodyEn: string;
-  /** 区议员固定为所属区；其余三类可以不填，表示全港。 */
+  /** 區議員固定為所屬區；其餘三類可以不填，表示全港。 */
   districtCode: string | null;
-  /** 可以关联一场自己发布、已经公布结果的微投票，见 FR-67。 */
+  /** 可以關聯一場自己發佈、已經公佈結果的微投票，見 FR-67。 */
   electionId: string | null;
 };
 
@@ -639,7 +639,7 @@ export type UpdateView = {
   linkedPollTitleEn: string | null;
 };
 
-/** 发布者开的微投票；文字通过三级审核后，这一场才由草稿进入未开始，见 FR-40。 */
+/** 發佈者開的微投票；文字通過三級審核後，這一場才由草稿進入未開始，見 FR-40。 */
 export type PublisherPollDraft = {
   confirm: true;
   titleZh: string;
@@ -672,7 +672,7 @@ export type PublisherPollView = {
   votingClosesAt: string | null;
 };
 
-/** 操作台分區一「當前身分」的組別，比頁頭的組別多一個有效期，見 TL-01、FR-71。 */
+/** 操作枱分區一「當前身分」的組別，比頁頭的組別多一個有效期，見 TL-01、FR-71。 */
 export type ConsoleGroup = AccountGroup & {
   /** 有效期最後一天（YYYY-MM-DD）；沒有設有效期為 null。 */
   expiresAt: string | null;
@@ -725,7 +725,7 @@ export type ConsoleCanVote = {
   reasonEn: string;
 };
 
-/** 操作台分區一讀到的整個會話快照，見 TL-01。 */
+/** 操作枱分區一讀到的整個會話快照，見 TL-01。 */
 export type ConsoleState = {
   signedIn: boolean;
   kind: "none" | "account" | "admin";
@@ -734,22 +734,22 @@ export type ConsoleState = {
   canVote: ConsoleCanVote;
 };
 
-/** 操作台改選民登記核對狀態，見 TL-01。 */
+/** 操作枱改選民登記核對狀態，見 TL-01。 */
 export type ConsoleRegistrationInput = {
   confirm: true;
   status: "confirmed" | "pending" | "new";
 };
 
-/** 操作台改住址審核狀態，見 TL-01、FR-55。 */
+/** 操作枱改住址審核狀態，見 TL-01、FR-55。 */
 export type ConsoleAddressInput = {
   confirm: true;
   status: "pending" | "approved" | "rejected";
 };
 
-/** 操作台可以賦予的組別；一般帳戶與系統管理員不在其中。 */
+/** 操作枱可以賦予的組別；一般帳戶與系統管理員不在其中。 */
 export type ConsoleRoleKey = Exclude<AccountGroupKey, "general" | "admin">;
 
-/** 操作台換組別：先刪後插，一個帳戶同時只有一個組別，見 FR-59、FR-71。 */
+/** 操作枱換組別：先刪後插，一個帳戶同時只有一個組別，見 FR-59、FR-71。 */
 export type ConsoleRoleInput = {
   confirm: true;
   role: ConsoleRoleKey | "none";
@@ -761,27 +761,27 @@ export type ConsoleRoleInput = {
   expiresAt?: string | null;
 };
 
-/** 操作台只解綁智方便，不在這裡綁定，見 FR-47。 */
+/** 操作枱只解綁智方便，不在這裡綁定，見 FR-47。 */
 export type ConsoleBindingInput = {
   confirm: true;
   bound: false;
 };
 
-/** 操作台清掉本帳戶在一場選舉的投票紀錄，見 TL-01。 */
+/** 操作枱清掉本帳戶在一場選舉的投票紀錄，見 TL-01。 */
 export type ConsoleBallotInput = {
   confirm: true;
   pollId: string;
   clear: true;
 };
 
-/** 操作台五個寫入端點成功時都回這個。 */
+/** 操作枱五個寫入端點成功時都回這個。 */
 export type ConsoleWriteResult = {
   ok: true;
 };
 
 /**
- * 操作台分区三「资料」把一类场次直接写成某个阶段，见 TL-06。
- * candidacy 与 awaiting_confirm 都写成 status 'not_started'，差别在参选时段与有没有待审申请。
+ * 操作枱分區三「資料」把一類場次直接寫成某個階段，見 TL-06。
+ * candidacy 與 awaiting_confirm 都寫成 status 'not_started'，差別在參選時段與有沒有待審申請。
  */
 export type ConsolePresetStage =
   | "not_started"
@@ -793,7 +793,7 @@ export type ConsolePresetStage =
   | "confirmed"
   | "cancelled";
 
-/** 分区三某一类现存的场次摘要；这一类还没有场次时为 null。 */
+/** 分區三某一類現存的場次摘要；這一類還沒有場次時為 null。 */
 export type ConsolePresetPoll = {
   id: string;
   titleZh: string;
@@ -803,9 +803,9 @@ export type ConsolePresetPoll = {
   votingClosesAt: string;
   optionCount: number;
   ballotCount: number;
-  /** 合计是否已公布，见 TL-07。 */
+  /** 合計是否已公佈，見 TL-07。 */
   published: boolean;
-  /** 对外显示票数还是百分比；没有设定时为 count。 */
+  /** 對外顯示票數還是百分比；沒有設定時為 count。 */
   display: "count" | "percent";
 };
 
@@ -814,18 +814,18 @@ export type ConsolePresetCard = {
   poll: ConsolePresetPoll | null;
 };
 
-/** 分区三的列表；admin 为 false 时前端把写入按钮置灰。 */
+/** 分區三的列表；admin 為 false 時前端把寫入按鈕置灰。 */
 export type ConsolePresetList = {
   admin: boolean;
   items: ConsolePresetCard[];
 };
 
-/** 写预设：先清掉同一类的旧场次，再插新场次、选项，投票中与已截止另插两张选票。 */
+/** 寫預設：先清掉同一類的舊場次，再插新場次、選項，投票中與已截止另插兩張選票。 */
 export type ConsolePresetInput = {
   confirm: true;
   category: PollCategory;
   stage: ConsolePresetStage;
-  /** 区议会必填；立法会可选；行政长官与微投票不设区。 */
+  /** 區議會必填；立法會可選；行政長官與微投票不設區。 */
   districtCode: string | null;
 };
 
@@ -834,7 +834,7 @@ export type ConsolePresetResult = {
   pollId: string;
 };
 
-/** 全局重置：所有场次、选票、记录回到最初，保留系统管理员，见 TL-06。 */
+/** 全局重置：所有場次、選票、記錄回到最初，保留系統管理員，見 TL-06。 */
 export type ConsoleGlobalResetInput = {
   confirm: true;
 };
@@ -845,7 +845,7 @@ export type ConsoleGlobalResetResult = {
   accounts: number;
 };
 
-/** 清空一场：场次本身也删掉。 */
+/** 清空一場：場次本身也刪掉。 */
 export type ConsolePollResetInput = {
   confirm: true;
   pollId: string;
@@ -856,14 +856,14 @@ export type ConsolePollResetResult = {
   pollId: string;
 };
 
-/** 只清一场的票：场次与选项不动。 */
+/** 只清一場的票：場次與選項不動。 */
 export type ConsoleVotesClearedResult = {
   ok: true;
   pollId: string;
   removed: number;
 };
 
-/** 合计表的一行：count 只算已提交的选票。 */
+/** 合計表的一行：count 只算已提交的選票。 */
 export type PollTotalsOption = {
   optionId: string;
   nameZh: string | null;
@@ -871,11 +871,11 @@ export type PollTotalsOption = {
   count: number;
 };
 
-/** 合计与公布：published 为 false 时只有管理员看得到，见 TL-07。 */
+/** 合計與公佈：published 為 false 時只有管理員看得到，見 TL-07。 */
 export type PollTotals = {
   pollId: string;
   published: boolean;
-  /** 按这一场的设定显示票数或百分比；没有设定时按票数。 */
+  /** 按這一場的設定顯示票數或百分比；沒有設定時按票數。 */
   display: "count" | "percent";
   totalBallots: number;
   options: PollTotalsOption[];
@@ -894,7 +894,7 @@ export type ConsolePublishResult = {
   publishedAt: string | null;
 };
 
-/** 切换合计表的显示方式：只影响对外显示，不改票数，见 TL-07。 */
+/** 切換合計表的顯示方式：只影響對外顯示，不改票數，見 TL-07。 */
 export type ConsolePollDisplayInput = {
   confirm: true;
   pollId: string;

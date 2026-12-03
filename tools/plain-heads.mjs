@@ -4,19 +4,19 @@ const file = "ppt/index.html";
 let html = readFileSync(file, "utf8");
 
 const heads = {
-  p02: ["Why we built it", "为什么要做这套系统"],
-  p03: ["Two account systems and who uses them", "两套账户与使用者"],
+  p02: ["Why we built it", "為什麼要做這套系統"],
+  p03: ["Two account systems and who uses them", "兩套帳戶與使用者"],
   p04: ["Functional requirements", "功能需求"],
-  p05: ["Non-functional requirements", "质量需求"],
-  p06: ["Structure and technology choices", "结构与选型"],
-  p07: ["Use cases", "用例总图"],
-  p08: ["Accounts and sign-in", "账户与登入"],
-  p09: ["Profile and changes", "个人资料与更改"],
-  p10: ["Configuration and publishing", "配置与发布"],
-  p11: ["Ballot and looking back", "投票与查阅"],
-  p12: ["Validation", "验证"],
+  p05: ["Non-functional requirements", "質量需求"],
+  p06: ["Structure and technology choices", "結構與選型"],
+  p07: ["Use cases", "用例總圖"],
+  p08: ["Accounts and sign-in", "帳戶與登入"],
+  p09: ["Profile and changes", "個人資料與更改"],
+  p10: ["Configuration and publishing", "配置與發佈"],
+  p11: ["Ballot and looking back", "投票與查閲"],
+  p12: ["Validation", "驗證"],
   p13: ["Evolution", "演化"],
-  p14: ["Thank you", "谢谢"],
+  p14: ["Thank you", "謝謝"],
 };
 
 for (const [id, [enText, zhText]] of Object.entries(heads)) {

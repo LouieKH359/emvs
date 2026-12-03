@@ -4,11 +4,11 @@ import { formatHkid, hkidCheckCharacter } from "@emvs/shared";
 import { hashSecret } from "../auth/secrets.js";
 
 /**
- * 操作台只会用自己的替身账户登入，不在一般选民页面出现，见 TL-01。
- * 全局重置会删掉这些账户再按同一套种子重建，所以种子只写在这里一份。
+ * 操作枱只會用自己的替身帳戶登入，不在一般選民頁面出現，見 TL-01。
+ * 全局重置會刪掉這些帳戶再按同一套種子重建，所以種子只寫在這裡一份。
  */
 export type RoleSeed = {
-  /** 香港身份证号码的数字部分；前缀固定为 R。 */
+  /** 香港身份證號碼的數字部分；前綴固定為 R。 */
   digits: string;
   nameZh: string;
   nameEn: string;
@@ -89,15 +89,15 @@ export const ROLE_SEEDS: Record<Exclude<ConsoleRole, "admin" | "signed_out">, Ro
   },
 };
 
-/** 替身账户的完整身份证号码，也是识别这些账户的唯一依据。 */
+/** 替身帳戶的完整身份證號碼，也是識別這些帳戶的唯一依據。 */
 export function seedHkid(seed: RoleSeed): string {
   const check = hkidCheckCharacter("R", seed.digits) ?? "0";
   return formatHkid("R", seed.digits, check);
 }
 
 /**
- * 找替身账户；没有就按种子建一个。同一组参数既给操作台换身分用，也给全局重置用，
- * 所以调用方传自己手上的连线，让重置的删除与重建在同一个事务里。
+ * 找替身帳戶；沒有就按種子建一個。同一組參數既給操作枱換身分用，也給全局重置用，
+ * 所以調用方傳自己手上的連線，讓重置的刪除與重建在同一個事務裡。
  */
 export async function standInAccount(connection: PoolConnection, seed: RoleSeed): Promise<number> {
   const hkid = seedHkid(seed);
@@ -120,7 +120,7 @@ export async function standInAccount(connection: PoolConnection, seed: RoleSeed)
   return Number(result.insertId);
 }
 
-/** 一个账户同时只有一个组别，见 FR-59、FR-71：先删后插。 */
+/** 一個帳戶同時只有一個組別，見 FR-59、FR-71：先刪後插。 */
 export async function ensureSeedRole(
   connection: PoolConnection,
   accountId: number,

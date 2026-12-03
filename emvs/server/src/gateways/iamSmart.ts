@@ -53,7 +53,7 @@ export const IAM_PEOPLE: IamPerson[] = [
   },
   {
     id: "cheung",
-    nameZh: "張俊杰",
+    nameZh: "張俊傑",
     nameEn: "CHEUNG Chun Kit",
     sex: "male",
     birthDate: "1988-11-02",

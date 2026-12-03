@@ -1,4 +1,4 @@
-/* 审核队列与详情的版面，见 docs/design.md 的「待審核」与「审核详情」。 */
+/* 審核隊列與詳情的版面，見 docs/design.md 的「待審核」與「審核詳情」。 */
 
 .review-card .badge-address {
   background: #eef2ff;
@@ -6,7 +6,7 @@
   border: 1px solid #dbe1ff;
 }
 
-/* 队列卡片按内容自然排，不要像别的列表那样把每件东西撑开。 */
+/* 隊列卡片按內容自然排，不要像別的列表那樣把每件東西撐開。 */
 .review-card {
   min-height: 0;
   justify-content: flex-start;

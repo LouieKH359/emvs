@@ -5,7 +5,7 @@ import { syncElectionStatus } from "../services/electionStatus.js";
 import type { WriteFailure } from "./state.js";
 
 /**
- * 合计与公布，见 TL-07。合计只算已提交的选票；未公布时只有管理员看得到。
+ * 合計與公佈，見 TL-07。合計只算已提交的選票；未公佈時只有管理員看得到。
  */
 
 const pollNotFound: ApiErrorBody = {
@@ -16,17 +16,17 @@ const pollNotFound: ApiErrorBody = {
 
 const resultsNotPublished: ApiErrorBody = {
   code: "results_not_published",
-  messageZh: "結果尚未公布。",
+  messageZh: "結果尚未公佈。",
   messageEn: "The results have not been published yet.",
 };
 
 const notClosed: ApiErrorBody = {
   code: "poll_not_closed",
-  messageZh: "只有已截止、已結束或已確認的場次可以公布結果。",
+  messageZh: "只有已截止、已結束或已確認的場次可以公佈結果。",
   messageEn: "Only a closed, ended or confirmed election can publish its results.",
 };
 
-/** 管理員看得到未公布的合計；場次設定允許時，已投票的選民也看得到；其餘人要等公布，見 TL-07、FR-25。 */
+/** 管理員看得到未公佈的合計；場次設定允許時，已投票的選民也看得到；其餘人要等公佈，見 TL-07、FR-25。 */
 export async function readTotals(
   pollId: string,
   admin: boolean,
@@ -81,13 +81,13 @@ export async function readTotals(
   };
 }
 
-/** 公布或撤回公布；只有已截止、已结束或已确认的场次可以公布。 */
+/** 公佈或撤回公佈；只有已截止、已結束或已確認的場次可以公佈。 */
 export async function publishResults(
   adminId: number,
   pollId: string,
   publish: boolean,
 ): Promise<WriteFailure | ConsolePublishResult> {
-  // 公布与记录同一次写入：记录写不进去，公布就不生效（FR-62）。
+  // 公佈與記錄同一次寫入：記錄寫不進去，公佈就不生效（FR-62）。
   const connection = await maintenancePool.getConnection();
   try {
     await connection.beginTransaction();
@@ -121,8 +121,8 @@ export async function publishResults(
         adminId,
         pollId,
         publish
-          ? `操作台：公布場次 #${String(poll.id)}『${String(poll.title_zh)}』的結果`
-          : `操作台：撤回場次 #${String(poll.id)}『${String(poll.title_zh)}』的結果公布`,
+          ? `操作枱：公佈場次 #${String(poll.id)}『${String(poll.title_zh)}』的結果`
+          : `操作枱：撤回場次 #${String(poll.id)}『${String(poll.title_zh)}』的結果公佈`,
         publish
           ? `Console: published the results of election #${String(poll.id)} "${String(poll.title_en)}"`
           : `Console: withdrew the published results of election #${String(poll.id)} "${String(poll.title_en)}"`,
@@ -149,7 +149,7 @@ export async function publishResults(
   }
 }
 
-/** 合计表对外显示票数还是百分比；只改显示方式，不动票数，见 TL-07。 */
+/** 合計表對外顯示票數還是百分比；只改顯示方式，不動票數，見 TL-07。 */
 export async function setDisplay(
   adminId: number,
   pollId: string,
@@ -176,7 +176,7 @@ export async function setDisplay(
       [
         adminId,
         pollId,
-        `操作台：把場次 #${String(poll.id)}『${String(poll.title_zh)}』的合計改為顯示${
+        `操作枱：把場次 #${String(poll.id)}『${String(poll.title_zh)}』的合計改為顯示${
           display === "percent" ? "百分比" : "票數"
         }`,
         `Console: set the totals of election #${String(poll.id)} "${String(poll.title_en)}" to show ${

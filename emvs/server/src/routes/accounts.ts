@@ -7,7 +7,7 @@ import { acceptCode, issueCode, registerAccount } from "../auth/registration.js"
 
 export const accountRouter = Router();
 
-/** 没有功能组别的一般账户按「一般帳戶」显示；到期未处理的显示为暂停，见 FR-71。 */
+/** 沒有功能組別的一般帳戶按「一般帳戶」顯示；到期未處理的顯示為暫停，見 FR-71。 */
 function groupOf(row: RowDataPacket): AccountGroup {
   if (!row.role_key) {
     return { key: "general", level: null, titleZh: null, titleEn: null, paused: false };

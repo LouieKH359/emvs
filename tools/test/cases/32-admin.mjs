@@ -173,7 +173,7 @@ export const cases = [
 
       // 三筆已審核、一筆未審核、一筆已下架。名字刻意不與預設選項重複。
       const manifestos = [
-        ["何家俊", "HO Ka Chun", "我會先處理屋邨維修，並在每個月公布進度。", "I will fix estate repairs first and report progress every month.", 1, 0],
+        ["何家俊", "HO Ka Chun", "我會先處理屋邨維修，並在每個月公佈進度。", "I will fix estate repairs first and report progress every month.", 1, 0],
         ["吳美玲", "NG Mei Ling", "支持增設夜間巴士路線，方便晚班居民。", "Support extra night bus routes for late-shift residents.", 1, 0],
         ["鄭志強", "CHENG Chi Keung", "這段政綱未經審核，不應出現在總結。", "This manifesto is not approved and must not appear.", 0, 0],
         ["馮淑儀", "FUNG Shuk Yee", "這段政綱已下架，不應出現在總結。", "This manifesto is withdrawn and must not appear.", 1, 1],
@@ -573,7 +573,7 @@ export const cases = [
       await admin.page.locator(".modal").waitFor({ timeout: 8000 });
       await admin.page.locator("#admin-reset-password").fill("Self!Reset99");
       await admin.page.locator(".modal").getByRole("button", { name: "確認", exact: true }).click();
-      await waitForText(admin.page, "不能在這裏重設自己的密碼。");
+      await waitForText(admin.page, "不能在這裡重設自己的密碼。");
       const [ownAfter] = await db.query("SELECT password_hash FROM administrators ORDER BY id LIMIT 1");
       t.check(
         "管理員不能重設自己的密碼",

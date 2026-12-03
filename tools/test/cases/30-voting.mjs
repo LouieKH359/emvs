@@ -507,14 +507,14 @@ export const cases = [
   {
     id: "R33",
     group: "voting",
-    title: "查閱自己的選擇、後四位連錯三次鎖五分鐘、管理員看不到",
+    title: "查閲自己的選擇、後四位連錯三次鎖五分鐘、管理員看不到",
     async run(t) {
       const admin = t.s;
       await asAdmin(admin);
 
       const poll = await createPoll(admin, {
         category: "legislative_council",
-        titleZh: "R33 查閱場",
+        titleZh: "R33 查閲場",
         titleEn: "R33 my choice",
         votingOpensAt: iso(-5),
         votingClosesAt: iso(60),

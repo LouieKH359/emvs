@@ -377,7 +377,7 @@ export function IamProfilePage() {
       .catch(() => setError(t("iamProfileLoadFailed")));
   }, [t]);
 
-  // 名冊資料填進表單後才讓操作台代填，否則會填在未掛上的欄位。
+  // 名冊資料填進表單後才讓操作枱代填，否則會填在未掛上的欄位。
   useEffect(() => {
     if (profile) applyStoredProfileFill();
   }, [profile]);

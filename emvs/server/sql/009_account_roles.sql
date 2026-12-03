@@ -1,5 +1,5 @@
--- FR-29、FR-59、FR-71：一个一般账户同一时间只持有一个功能组别。
--- 审核级别（level）、政府官员组的职位（title）与有效期（expires_at）都放在这一行。
+-- FR-29、FR-59、FR-71：一個一般帳戶同一時間只持有一個功能組別。
+-- 審核級別（level）、政府官員組的職位（title）與有效期（expires_at）都放在這一行。
 CREATE TABLE account_roles (
   account_id BIGINT UNSIGNED NOT NULL,
   role_key ENUM(

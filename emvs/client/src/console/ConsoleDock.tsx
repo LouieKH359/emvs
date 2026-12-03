@@ -44,7 +44,7 @@ function initialPosition(): Point {
 }
 
 /**
- * 製作組操作台的三個分區，見 TL-01。
+ * 製作組操作枱的三個分區，見 TL-01。
  * 分區一「身分」由本檔掛上，分區二「本頁」與分區三「資料」目前只是位置。
  */
 export function ConsoleDock() {
@@ -171,7 +171,7 @@ export function ConsoleDock() {
       {open ? (
         <>
           <div className="console-top">
-            <span>操作台</span>
+            <span>操作枱</span>
             <button type="button" onClick={() => setOpen(false)}>
               收起
             </button>
@@ -186,7 +186,7 @@ export function ConsoleDock() {
             </p>
           ))}
 
-          <div className="console-tabs" role="tablist" aria-label="操作台分區">
+          <div className="console-tabs" role="tablist" aria-label="操作枱分區">
             {TABS.map((item) => (
               <button
                 key={item.key}
@@ -221,7 +221,7 @@ export function ConsoleDock() {
       ) : (
         <button type="button" className="console-square-button">
           {dot}
-          操作台
+          操作枱
         </button>
       )}
     </aside>

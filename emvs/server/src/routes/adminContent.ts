@@ -36,7 +36,7 @@ const notFound: ApiErrorBody = {
   messageEn: "That item does not exist.",
 };
 
-/** 选举配置与公告都只由系统管理员做，见 FR-21、FR-33。 */
+/** 選舉配置與公告都只由系統管理員做，見 FR-21、FR-33。 */
 adminContentRouter.use(["/admin/elections", "/admin/notices"], (request, response, next) => {
   if (!request.session.adminId) {
     response.status(403).json(notAdmin);

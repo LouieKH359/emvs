@@ -2,7 +2,7 @@ import { Router } from "express";
 import { requireAdmin } from "../console/guard.js";
 import { readTotals } from "../console/results.js";
 
-/** 合计表，见 TL-07；管理员会话一律可看，其他人要等结果公布。 */
+/** 合計表，見 TL-07；管理員會話一律可看，其他人要等結果公佈。 */
 export const pollTotalsRouter = Router();
 
 pollTotalsRouter.get("/polls/:id/totals", async (request, response) => {

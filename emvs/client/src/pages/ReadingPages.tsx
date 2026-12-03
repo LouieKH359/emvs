@@ -209,7 +209,7 @@ export function PollPage() {
     void fetch(`/api/v1/polls/${id}`)
       .then((response) => (response.ok ? response.json() : null))
       .then((body: PublicPollDetail | null) => setPoll(body));
-    // 合計未公布時，非管理員會收到 403，只顯示一句話，見 TL-07。
+    // 合計未公佈時，非管理員會收到 403，只顯示一句話，見 TL-07。
     void fetch(`/api/v1/polls/${id}/totals`).then(async (response) => {
       if (response.ok) {
         setTotals((await response.json()) as PollTotals);

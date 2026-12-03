@@ -133,7 +133,7 @@ async function switchRole(session, role) {
   }
 }
 
-/** 操作台抽屜：要打開才看得到驗證碼（SIM-02）。 */async function openConsole(session) {
+/** 操作枱抽屜：要打開才看得到驗證碼（SIM-02）。 */async function openConsole(session) {
   const label = session.page.locator('[data-verification="phone"]');
   if (!(await label.isVisible().catch(() => false))) {
     await session.page.locator("aside.console-note").first().click();
@@ -141,7 +141,7 @@ async function switchRole(session, role) {
   await label.waitFor({ state: "visible", timeout: 5000 });
 }
 
-/** 收合操作台，免得蓋住表單底部。 */
+/** 收合操作枱，免得蓋住表單底部。 */
 async function closeConsole(session) {
   const collapse = session.page.getByRole("button", { name: "收起", exact: true });
   if (await collapse.isVisible().catch(() => false)) await collapse.click();
@@ -151,16 +151,16 @@ export const cases = [
   {
     id: "U01",
     group: "user",
-    title: "未登入用瀏覽器讀公告、社區近況與已公布結果的選舉",
+    title: "未登入用瀏覽器讀公告、社區近況與已公佈結果的選舉",
     async run(t) {
       const admin = await t.extraSession();
       await asAdmin(admin);
 
-      // 前置：一場已結束並公布結果的區議會選舉（替身選票 2 張），一則公告，一篇近況。
+      // 前置：一場已結束並公佈結果的區議會選舉（替身選票 2 張），一則公告，一篇近況。
       const pollId = await preset(admin, "district_council", "confirmed", "CW");
       const published = await publishResults(admin, pollId, true);
       t.check(
-        "前置：公布結果成功",
+        "前置：公佈結果成功",
         published.status === 200,
         `${published.status} ${JSON.stringify(published.body)}`,
       );
@@ -185,7 +185,7 @@ export const cases = [
       t.check("首頁列出已發布資訊與公開動態", home.includes("已發布資訊與公開動態"));
       t.check("首頁看得到公告", home.includes(noticeZh), home.slice(0, 400));
       t.check("首頁看得到社區近況", home.includes(updateZh));
-      t.check("首頁看得到已公布結果的選舉", home.includes(poll.titleZh), home.slice(0, 800));
+      t.check("首頁看得到已公佈結果的選舉", home.includes(poll.titleZh), home.slice(0, 800));
       t.check(
         "場次卡寫得出投票時間",
         home.includes(opens) && home.includes(closes),
@@ -205,7 +205,7 @@ export const cases = [
       await waitText(s, `${updateZh}正文`);
       t.check("近況詳情有標題和正文", (await s.bodyText()).includes(`${updateZh}正文`));
 
-      // 再回首頁讀一場已經公布結果的選舉。
+      // 再回首頁讀一場已經公佈結果的選舉。
       await s.goto("/");
       await s.clickText(poll.titleZh);
       await waitText(s, "點票合計");
@@ -259,17 +259,17 @@ export const cases = [
       // 由註冊頁逐欄填，兩個驗證碼都按頁面上的「發送驗證碼」，再按「確認」。
       const { phoneCode, emailCode } = await registerThroughUi(s, spec);
 
-      // 驗證碼只出現在右下角操作台，所以打開它核對剛才填的就是頁面顯示的那一組。
+      // 驗證碼只出現在右下角操作枱，所以打開它核對剛才填的就是頁面顯示的那一組。
       await openConsole(s);
       const shownPhone = (await s.page.locator('[data-verification="phone"]').innerText()).trim();
       const shownEmail = (await s.page.locator('[data-verification="email"]').innerText()).trim();
       t.check(
-        "操作台顯示的手提電話驗證碼就是剛才填進去的那一組",
+        "操作枱顯示的手提電話驗證碼就是剛才填進去的那一組",
         shownPhone.includes(phoneCode),
         `${shownPhone} vs ${phoneCode}`,
       );
       t.check(
-        "操作台顯示的電郵驗證碼就是剛才填進去的那一組",
+        "操作枱顯示的電郵驗證碼就是剛才填進去的那一組",
         shownEmail.includes(emailCode),
         `${shownEmail} vs ${emailCode}`,
       );
@@ -313,12 +313,12 @@ export const cases = [
       const options = await pollOptions(pollId);
       const chosen = options[1] ?? options[0];
 
-      // 前置：智方便名單裡的張俊杰要先有齊全、已核的資料，才走得完投票。
+      // 前置：智方便名單裡的張俊傑要先有齊全、已核的資料，才走得完投票。
       const people = await prepareIamSmartPerson(
         t.browser,
         "C345678(A)",
         "CW",
-        "張俊杰",
+        "張俊傑",
         "Cheung Chun Kit",
       );
       t.check("智方便名單裡的選民在庫內", people > 0, String(people));
@@ -340,7 +340,7 @@ export const cases = [
       // 真人拿手機掃碼：同一個瀏覽器另開一頁，等於手機上的確認頁。
       const phone = await s.page.context().newPage();
       await phone.goto(confirmUrl, { waitUntil: "domcontentloaded" });
-      await phone.getByRole("button", { name: /張俊杰/ }).first().click();
+      await phone.getByRole("button", { name: /張俊傑/ }).first().click();
       await phone.locator('form.login-form button[type="submit"]').click();
       await phone.getByText("已確認，可以關閉此頁。").waitFor({ timeout: 10000 });
 
@@ -586,7 +586,7 @@ export const cases = [
       await waitText(rev, nameZh);
       t.check("審核詳情打開的是這名選民", (await rev.bodyText()).includes(nameZh));
 
-      // 通過，並指定中西區的地方選區 A1（中区）。
+      // 通過，並指定中西區的地方選區 A1（中區）。
       await rev.page.getByRole("button", { name: "通過", exact: true }).click();
       await rev.page.locator("#constituency").selectOption("A1");
       await rev.page.getByRole("button", { name: "處理這份申請", exact: true }).click();
@@ -714,7 +714,7 @@ export const cases = [
   {
     id: "U08",
     group: "user",
-    title: "管理員結束選舉、把類別賦予指定帳戶再公布，未登入看得到合計與賦予對象",
+    title: "管理員結束選舉、把類別賦予指定帳戶再公佈，未登入看得到合計與賦予對象",
     async run(t) {
       // 用系統管理員：主 session 直接切到管理員，前置場次也由同一個 session 造。
       const s = t.s;
@@ -772,9 +772,9 @@ export const cases = [
       t.check("畫面出現已賦予的類別", confirmedPage.includes("已賦予的類別"), confirmedPage.slice(0, 400));
       t.check("已賦予的類別列出這名帳戶", confirmedPage.includes(assigneeName), confirmedPage.slice(0, 800));
 
-      // 再公布結果（公布只在操作台，見 TL-02）。
+      // 再公佈結果（公佈只在操作枱，見 TL-02）。
       const published = await publishResults(admin, pollId, true);
-      t.check("公布結果成功", published.status === 200, `${published.status} ${JSON.stringify(published.body)}`);
+      t.check("公佈結果成功", published.status === 200, `${published.status} ${JSON.stringify(published.body)}`);
 
       // 退出後不登入打開這一場。
       const anon = await t.extraSession();

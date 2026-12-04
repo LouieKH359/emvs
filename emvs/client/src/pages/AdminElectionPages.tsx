@@ -1158,7 +1158,12 @@ export function AdminElectionEditPage() {
               <p className="modal-warn">{t("adminConfirmSave")}</p>
             ) : null}
             {pending.kind === "status" ? (
-              <p className="modal-warn">{t(`status.${pending.status}`)}</p>
+              <>
+                <p className="modal-warn">{t(`status.${pending.status}`)}</p>
+                {pending.status === "voting" ? (
+                  <p className="modal-warn">{t("adminStatusVotingWarn")}</p>
+                ) : null}
+              </>
             ) : null}
             {pending.kind === "confirm_candidates" ? (
               <>

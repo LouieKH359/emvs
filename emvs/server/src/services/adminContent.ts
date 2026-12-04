@@ -16,6 +16,7 @@ import type {
 } from "@emvs/shared";
 import { districtByCode } from "@emvs/shared";
 import { pool } from "../db/pool.js";
+import { clearElectionVotes } from "./ballotReset.js";
 
 export type Failure = { ok: false; status: number; body: ApiErrorBody };
 export type Success<T> = { ok: true; value: T };
@@ -542,7 +543,13 @@ export async function updateElection(
       ],
     );
     // FR-22／CFG-15：已截止的場次把截止時間改到未來，就回到投票中。
-    if (current.status === "closed" && new Date(draft.votingClosesAt).getTime() > Date.now()) {
+    // 重新開放時清空這一場的選票，讓每個帳戶都可以重新投一次。
+    if (
+      current.status === "closed" &&
+      new Date(draft.votingClosesAt).getTime() > Date.now() &&
+      new Date(draft.votingOpensAt).getTime() <= Date.now()
+    ) {
+      await clearElectionVotes(id);
       await connection.query("UPDATE elections SET status = 'voting' WHERE id = ?", [id]);
     }
     // 改早投票開始日之後，原本剛好夠歲的申請可能不再夠歲：
@@ -669,16 +676,36 @@ export async function setElectionStatus(
           "Some candidacy applications are still pending.",
         );
       }
+    }
+    // 轉為投票中時，時段必須真的涵蓋現在，否則一存就自動關閉，看起來像「不讓投」。
+    let clearedBallots = 0;
+    if (status === "voting") {
       if (current.voting_closes_at && new Date(current.voting_closes_at).getTime() <= Date.now()) {
         await connection.rollback();
-        return fail(409, "voting_closed", "這一場的投票時段已經過去。", "This poll's voting period has passed.");
+        return fail(
+          409,
+          "voting_closed",
+          "這一場的投票時段已經過去，請先把投票截止時間改到未來。",
+          "This poll's voting period has passed. Move the close time to the future first.",
+        );
       }
+      // 管理員可以提前開始：原本的開始時間未到，就把開始時間拉到現在。
+      if (current.voting_opens_at && new Date(current.voting_opens_at).getTime() > Date.now() + 60_000) {
+        await connection.query("UPDATE elections SET voting_opens_at = UTC_TIMESTAMP() WHERE id = ?", [id]);
+      }
+      // 開始（或重新開始）投票時清空這一場的選票，讓每個帳戶都可以重新投一次。
+      clearedBallots = await clearElectionVotes(id);
     }
     await connection.query("UPDATE elections SET status = ? WHERE id = ?", [status, id]);
     await connection.query(
       `INSERT INTO operation_logs (actor_kind, actor_id, action, target_kind, target_id, detail_zh, detail_en)
        VALUES ('admin', ?, 'election.status', 'election', ?, ?, ?)`,
-      [actorId, id, `選舉 #${id} 狀態改為 ${status}`, `Election #${id} status set to ${status}`],
+      [
+        actorId,
+        id,
+        `選舉 #${id} 狀態改為 ${status}${clearedBallots > 0 ? `，清空 ${clearedBallots} 張選票` : ""}`,
+        `Election #${id} status set to ${status}${clearedBallots > 0 ? `, ${clearedBallots} ballot(s) cleared` : ""}`,
+      ],
     );
     await connection.commit();
     return { ok: true, value: { status } };

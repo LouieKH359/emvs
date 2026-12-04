@@ -206,6 +206,12 @@ export async function readPoll(id: string): Promise<PublicPollDetail | null> {
      FROM manifestos WHERE election_id = ? AND approved = 1 AND withdrawn = 0 ORDER BY id`,
     [id],
   );
+  // 候選人清單與政綱摘要：即使還沒有已審核的完整政綱，也讓讀者看得到誰在選。
+  const [candidates] = await pool.query<RowDataPacket[]>(
+    `SELECT id, name_zh, name_en, summary_zh, summary_en
+       FROM poll_options WHERE election_id = ? ORDER BY seq, id`,
+    [id],
+  );
   const [assignments] = await pool.query<RowDataPacket[]>(
     `SELECT ea.role_key, ea.title_zh, ea.title_en, ea.district_code, ea.expires_at,
             a.name_zh, a.name_en
@@ -220,6 +226,13 @@ export async function readPoll(id: string): Promise<PublicPollDetail | null> {
     descriptionZh: poll.description_zh,
     descriptionEn: poll.description_en,
     manifestos: manifestos.map(manifestoOf),
+    candidates: candidates.map((row) => ({
+      id: String(row.id),
+      nameZh: String(row.name_zh ?? ""),
+      nameEn: String(row.name_en ?? ""),
+      summaryZh: (row.summary_zh as string | null) ?? null,
+      summaryEn: (row.summary_en as string | null) ?? null,
+    })),
     // FR-66：公佈結果之後，才公開確認時賦予的類別、帳戶和時限。
     assignments: poll.results_published_at === null ? [] : assignments.map((row) => {
       const district = row.district_code ? districtByCode(String(row.district_code)) : null;

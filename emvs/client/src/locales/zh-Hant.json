@@ -582,5 +582,11 @@
   "publishSchedule": "改期",
   "publishExtend": "延長截止",
   "publishScheduleSave": "儲存時段",
-  "formErrorTitle": "未能提交，請檢查以下資料。"
+  "formErrorTitle": "未能提交，請檢查以下資料。",
+  "pollCandidates": "候選人與政綱",
+  "signInToVote": "登入後投票",
+  "reviewLevelBanner": "你現時是 {{level}} 級審核人員；只列出這個級別可以處理的分類，其餘已上鎖。",
+  "reviewLocked": "需要 {{level}} 級審核人員",
+  "reviewLockedShort": "已上鎖",
+  "adminStatusVotingWarn": "開始投票會清空這一場已有的選票，讓每個帳戶可以重新投一次。"
 }

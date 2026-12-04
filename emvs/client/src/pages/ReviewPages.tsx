@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { constituenciesOfDistrict, REVIEW_REASONS } from "@emvs/shared";
+import { constituenciesOfDistrict, REVIEW_LEVEL, REVIEW_REASONS } from "@emvs/shared";
 import { pick } from "../text";
 import type {
   ApiErrorBody,
@@ -79,29 +79,47 @@ export function ReviewQueuePage() {
       </header>
       {error ? <p className="form-error">{error}</p> : null}
       {summary ? (
-        <div className="grid-list">
-          {KINDS.map((item) => {
-            const count = summary.counts[item.kind] ?? 0;
-            return (
-              <article className="item-card review-card review-hub-card" key={item.kind}>
-                <div className="item-main">
-                  <h2>
-                    {t(item.label)}
-                    {count > 0 ? <span className="review-count">{count}</span> : null}
-                  </h2>
-                  <p className="review-when">
-                    {count > 0 ? t(`reviewKindLead.${item.kind}`) : t("reviewHubNone")}
-                  </p>
-                </div>
-                <div className="item-actions">
-                  <Link className="link-blue" to={`/reviews/${item.kind}`}>
-                    {count > 0 ? t("reviewHubOpen") : t("reviewHubLook")}
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <>
+          <p className="meta">
+            {t("reviewLevelBanner", { level: summary.level })}
+          </p>
+          <div className="grid-list">
+            {KINDS.map((item) => {
+              const count = summary.counts[item.kind] ?? 0;
+              const level = REVIEW_LEVEL[item.kind as keyof typeof REVIEW_LEVEL];
+              const allowed = summary.level >= level;
+              return (
+                <article
+                  className={`item-card review-card review-hub-card${allowed ? "" : " is-locked"}`}
+                  key={item.kind}
+                >
+                  <div className="item-main">
+                    <h2>
+                      {t(item.label)}
+                      {allowed && count > 0 ? <span className="review-count">{count}</span> : null}
+                    </h2>
+                    <p className="review-when">
+                      {allowed
+                        ? count > 0
+                          ? t(`reviewKindLead.${item.kind}`)
+                          : t("reviewHubNone")
+                        : t("reviewLocked", { level })}
+                    </p>
+                  </div>
+                  <div className="item-actions">
+                    {allowed ? (
+                      <Link className="link-blue" to={`/reviews/${item.kind}`}>
+                        {count > 0 ? t("reviewHubOpen") : t("reviewHubLook")}
+                      </Link>
+                    ) : (
+                      <span className="meta">{t("reviewLockedShort")}</span>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
       ) : null}
       {summary && total === 0 ? <p className="review-empty">{t("reviewEmpty")}</p> : null}
     </>
@@ -134,6 +152,12 @@ export function ReviewKindPage() {
   }, [navigate, t]);
 
   const items = queue ? queue.items.filter((item) => item.kind === kind) : [];
+  const allowedKinds = queue
+    ? KINDS.filter((item) => queue.level >= REVIEW_LEVEL[item.kind as keyof typeof REVIEW_LEVEL])
+    : [];
+  const kindAllowed =
+    queue !== null &&
+    queue.level >= (REVIEW_LEVEL[kind as keyof typeof REVIEW_LEVEL] ?? Number.POSITIVE_INFINITY);
 
   return (
     <>
@@ -145,7 +169,7 @@ export function ReviewKindPage() {
         <p>{t("reviewKindLead")}</p>
       </header>
       <nav className="review-tabs">
-        {KINDS.map((item) => (
+        {allowedKinds.map((item) => (
           <Link
             key={item.kind}
             className={item.kind === kind ? "review-tab is-current" : "review-tab"}
@@ -156,7 +180,8 @@ export function ReviewKindPage() {
         ))}
       </nav>
       {error ? <p className="form-error">{error}</p> : null}
-      {queue && items.length === 0 ? (
+      {queue && !kindAllowed ? <p className="form-error">{t("reviewNoPermission")}</p> : null}
+      {queue && kindAllowed && items.length === 0 ? (
         <div className="card">
           <p className="review-empty">{t("reviewEmpty")}</p>
         </div>

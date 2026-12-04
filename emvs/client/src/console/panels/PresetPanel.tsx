@@ -179,6 +179,32 @@ export function PresetPanel() {
         </div>
       </div>
 
+      <div className="console-group">
+        <h3>示範內容</h3>
+        <div className="console-actions">
+          <h4>公告與社區近況</h4>
+          <p className="console-hint">
+            一次加入十則已發布公告或十則已審核社區近況。已存在的標題不會重複加入。
+          </p>
+          <div className="console-row">
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => void run("/demo-content", { kind: "notices" }, "加入十則示範公告？")}
+            >
+              加入十則公告
+            </button>
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => void run("/demo-content", { kind: "updates" }, "加入十則示範社區近況？")}
+            >
+              加入十則社區近況
+            </button>
+          </div>
+        </div>
+      </div>
+
       {list && !admin ? <p className="console-hint">先以任何身分登入，就可以改這裡的資料。</p> : null}
       {said ? (
         <p className="console-hint" role="status">

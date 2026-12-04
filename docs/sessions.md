@@ -1701,3 +1701,19 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **驗證**：以 Playwright 實測，未完成電話驗證提交時錯誤框取得焦點且電話驗證碼欄標紅；一般帳戶的 `GET /console/presets` 回 `admin:true`，全局重置在只帶 `confirm:false` 時回 400 `confirmation_required`（不再是 403）；掃碼會開新分頁並在原頁顯示已掃描。回歸測試模組 10（6/6）、20（7/7）、32（6/6）全過，`npm.cmd run typecheck` 0 錯誤。
 
 **改了哪些檔案**：`emvs/client/src/pages/RegisterPage.tsx`、`emvs/client/src/shell/shell.css`、`emvs/client/src/locales/zh-Hant.json`、`emvs/client/src/locales/en.json`、`emvs/client/src/console/panels/PresetPanel.tsx`、`emvs/client/src/console/panels/FillPanel.tsx`、`emvs/client/src/pages/SignInPages.tsx`、`emvs/client/src/pages/CheckPages.tsx`、`emvs/client/src/pages/AccessibilityPage.tsx`、`emvs/server/src/console/router.ts`、`docs/requirements.md`、`docs/implementation.md`、`docs/evolution.md`、`docs/sessions.md`。
+
+## S-162 2026-12-04 審核分級、示範內容、未登入頁與重新投票
+
+**主人說**：「然后是审核人员的审核功能，没有清晰显示不同级别可以使用的功能，要不就上锁不显示要不然就不让使用就隐藏。还有关于生成公告和社区近况的功能，之前不是说我们弄十几组内容放在里面，点击就可以生成出来吗。还有图1的内容，他理论上在未登入的时候，显示的内容会不一样。还有为什么没有大纲的内容，而且我修改选举成投票中，不是应该清空该投票的所有投票记录吗，让每个账户都能重新投票，我现在是改完，他不让我投票。帮我再找找有什么地方不合理」。
+
+**查到的情況**：場次 1657 的狀態已是「投票中」，但截止時間已過，讀取時被自動轉成已截止，畫面因此不讓投；舊的投票記錄也沒有清。公開選舉頁無論登入與否都顯示「我的選擇」與「參選申請」，也沒有候選人清單，只有已審核政綱。審核佇列把五類全部畫出來，級別不足的類別仍是可點的卡片。操作枱沒有大量寫入公告與近況的入口。
+
+**做了什麼**：每次進入「投票中」先確認截止時間在未來，再把該場的選票、選擇、後四位嘗試與頁面計時清空，讓每個帳戶重新投；管理員提前開始時，投票開始時間改為現在。公開選舉頁先查登入狀態，未登入只留閱讀內容，「參與投票」先登入，「我的選擇」與「參選申請」隱藏；加入候選人姓名與政綱摘要清單。審核佇列按 `REVIEW_LEVEL` 上鎖，未達級別寫明需要哪一級且不給連結；直接打開類別地址時只列出有權限的類別。操作枱「資料」加「示範內容」，可一次插入十則公告或十則社區近況，已存在的標題跳過。
+
+**定義了什麼**：沒有新編號。這是 FR-22、FR-24、FR-29 的落地修正，不改需求文字。
+
+**驗證**：場次 1657 的截止時間已過，介面說明要先改時間；重跑 R21、R28、R35 轉綠。公開頁 1656 未登入 `cand=true,my=false,apply=false,signInVote=true`，一般帳戶 `my=true,apply=true`；reviewer1 見四個上鎖類別、只有改名可進；公告與近況首次各插入十則、第二次零則。全套 56/56 通過，`npm.cmd run typecheck` 0 錯誤。
+
+**改了哪些檔案**：`emvs/server/src/services/adminContent.ts`、`emvs/server/src/services/ballotReset.ts`（新）、`emvs/server/src/services/publicContent.ts`、`emvs/server/src/console/demoContent.ts`（新）、`emvs/server/src/console/router.ts`、`emvs/shared/src/index.ts`、`emvs/client/src/pages/ReadingPages.tsx`、`emvs/client/src/pages/ReviewPages.tsx`、`emvs/client/src/console/panels/PresetPanel.tsx`、`emvs/client/src/locales/zh-Hant.json`、`emvs/client/src/locales/en.json`、`docs/implementation.md`、`docs/testing.md`、`docs/sessions.md`。
+
+**仍開放**：主人要求「再找找有什麼地方不合理」，這一輪只列了已知的截止時間與重投問題，下一輪要另做一次流程審查。

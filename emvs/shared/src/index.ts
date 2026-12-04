@@ -104,10 +104,19 @@ export type PublicManifesto = {
   bodyEn: string;
 };
 
+export type PublicCandidate = {
+  id: string;
+  nameZh: string;
+  nameEn: string;
+  summaryZh: string | null;
+  summaryEn: string | null;
+};
+
 export type PublicPollDetail = PublicPoll & {
   descriptionZh: string;
   descriptionEn: string;
   manifestos: PublicManifesto[];
+  candidates: PublicCandidate[];
   assignments: PublicAssignment[];
 };
 

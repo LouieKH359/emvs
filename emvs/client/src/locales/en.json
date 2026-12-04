@@ -582,5 +582,11 @@
   "publishSchedule": "Change dates",
   "publishExtend": "Extend closing",
   "publishScheduleSave": "Save dates",
-  "formErrorTitle": "Could not submit. Check the details below."
+  "formErrorTitle": "Could not submit. Check the details below.",
+  "pollCandidates": "Candidates and platforms",
+  "signInToVote": "Sign in to vote",
+  "reviewLevelBanner": "You are a level {{level}} reviewer. Only the categories you can handle are listed; the rest are locked.",
+  "reviewLocked": "Requires a level {{level}} reviewer",
+  "reviewLockedShort": "Locked",
+  "adminStatusVotingWarn": "Starting voting clears every ballot already cast in this poll, so each account can vote again."
 }

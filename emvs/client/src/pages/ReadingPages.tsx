@@ -193,6 +193,7 @@ export function PollPage() {
     sources: { nameZh: string | null; nameEn: string }[];
   } | null>(null);
   const [summaryBusy, setSummaryBusy] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
 
   const loadSummary = async () => {
     setSummaryBusy(true);
@@ -201,6 +202,14 @@ export function PollPage() {
     if (!response.ok) return;
     setSummary(await response.json());
   };
+
+  useEffect(() => {
+    void fetch("/api/v1/session", { credentials: "include" })
+      .then((response) => response.json())
+      .then((body: { account: unknown | null; admin?: unknown }) => {
+        setSignedIn(Boolean(body.account) || Boolean(body.admin));
+      });
+  }, []);
 
   useEffect(() => {
     // 換場次時先把上一場的合計清掉，免得短暫顯示別場的數字。
@@ -237,15 +246,35 @@ export function PollPage() {
         {formatWhen(i18n.language, poll.votingClosesAt)}
       </p>
       <p>{pick(i18n.language, poll.descriptionZh, poll.descriptionEn)}</p>
-      {poll.manifestos.map((item) => (
-        <div className="manifesto-box" key={item.id}>
-          <h2>{t("manifestos")}</h2>
-          <p>
-            <strong>{pick(i18n.language, item.nameZh, item.nameEn)}</strong>
-          </p>
-          <p>{pick(i18n.language, item.bodyZh, item.bodyEn)}</p>
+      {poll.candidates.length > 0 ? (
+        <div className="summary-box">
+          <h2>{t("pollCandidates")}</h2>
+          <ul className="plain-list">
+            {poll.candidates.map((item) => {
+              const summary = pick(i18n.language, item.summaryZh ?? "", item.summaryEn ?? "");
+              return (
+                <li key={item.id}>
+                  <strong>{pick(i18n.language, item.nameZh, item.nameEn)}</strong>
+                  {summary ? ` — ${summary}` : ""}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      ))}
+      ) : null}
+      {poll.manifestos.length > 0 ? (
+        <div className="summary-box">
+          <h2>{t("manifestos")}</h2>
+          {poll.manifestos.map((item) => (
+            <div className="manifesto-box" key={item.id}>
+              <p>
+                <strong>{pick(i18n.language, item.nameZh, item.nameEn)}</strong>
+              </p>
+              <p>{pick(i18n.language, item.bodyZh, item.bodyEn)}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
       {poll.assignments.length > 0 ? (
         <div className="summary-box">
           <h2>{t("pollAssignments")}</h2>
@@ -334,19 +363,23 @@ export function PollPage() {
           </button>
         )}
       </div>
-      <p>{t("signInRequired")}</p>
+      {signedIn ? null : <p className="meta">{t("signInRequired")}</p>}
       <div className="row-actions">
         {poll.status === "voting" ? (
-          <Link className="btn-primary" to={`/polls/${poll.id}/verify`}>{t("enterVote")}</Link>
+          <Link className="btn-primary" to={signedIn ? `/polls/${poll.id}/verify` : "/sign-in"}>
+            {signedIn ? t("enterVote") : t("signInToVote")}
+          </Link>
         ) : (
           <span className="meta">{t("voteClosedHint")}</span>
         )}
-        <Link className="btn-secondary" to={`/polls/${poll.id}/my-choice`}>{t("myChoice")}</Link>
-        {poll.category === "micro_poll" ? null : (
+        {signedIn ? (
+          <Link className="btn-secondary" to={`/polls/${poll.id}/my-choice`}>{t("myChoice")}</Link>
+        ) : null}
+        {signedIn && poll.category !== "micro_poll" ? (
           <Link className="btn-secondary" to={`/polls/${poll.id}/candidacy`}>
             {t("candidacyApply")}
           </Link>
-        )}
+        ) : null}
       </div>
       <p className="meta">
         <Link className="more" to="/polls">

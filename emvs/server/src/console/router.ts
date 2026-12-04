@@ -27,6 +27,7 @@ import { ROLE_SEEDS, ensureSeedRole, standInAccount } from "./seeds.js";
 import { clearVotes, resetGlobal, resetPoll } from "./reset.js";
 import { listPresets, writePreset } from "./presets.js";
 import { publishResults, setDisplay } from "./results.js";
+import { writeDemoContent } from "./demoContent.js";
 
 export const consoleRouter = Router();
 
@@ -50,20 +51,30 @@ const needsConfirm: ApiErrorBody = {
 };
 
 consoleRouter.post("/home-materials", async (request, response) => {
-  if (!confirmBody.safeParse(request.body).success) {
-    response.status(400).json(needsConfirm);
-    return;
-  }
+  if ((await beginAdminWrite(request, response)) === null) return;
   await loadHomeMaterials(maintenancePool);
   response.json({ loaded: true });
 });
 
 consoleRouter.post("/registration-check", async (request, response) => {
-  if (!confirmBody.safeParse(request.body).success) {
-    response.status(400).json(needsConfirm);
+  if ((await beginAdminWrite(request, response)) === null) return;
+  response.json(await ensureOpenCheck());
+});
+
+const demoContentBody = z.object({
+  confirm: z.literal(true),
+  kind: z.enum(["notices", "updates"]),
+});
+
+consoleRouter.post("/demo-content", async (request, response) => {
+  const adminId = await beginAdminWrite(request, response);
+  if (adminId === null) return;
+  const parsed = demoContentBody.safeParse(request.body);
+  if (!parsed.success) {
+    response.status(400).json(invalidStateInput);
     return;
   }
-  response.json(await ensureOpenCheck());
+  response.json(await writeDemoContent(parsed.data.kind));
 });
 
 const signInRequired: ApiErrorBody = {

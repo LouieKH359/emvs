@@ -1717,3 +1717,32 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`emvs/server/src/services/adminContent.ts`、`emvs/server/src/services/ballotReset.ts`（新）、`emvs/server/src/services/publicContent.ts`、`emvs/server/src/console/demoContent.ts`（新）、`emvs/server/src/console/router.ts`、`emvs/shared/src/index.ts`、`emvs/client/src/pages/ReadingPages.tsx`、`emvs/client/src/pages/ReviewPages.tsx`、`emvs/client/src/console/panels/PresetPanel.tsx`、`emvs/client/src/locales/zh-Hant.json`、`emvs/client/src/locales/en.json`、`docs/implementation.md`、`docs/testing.md`、`docs/sessions.md`。
 
 **仍開放**：主人要求「再找找有什麼地方不合理」，這一輪只列了已知的截止時間與重投問題，下一輪要另做一次流程審查。
+
+## S-163 2026-12-04 取消政策總結、訊息頁、住址版面與中文版整理
+
+**主人說**：「那个什么ai总结部分给他删干净，不要了。然后是住址资料那个部分，设计好奇怪，优化一下。还有增加一个信息的页面，就是显示需要审核的功能，如果被审核了就会发信息在那里能看得到，合理拓展一下。」之後再補：「先稍微美化一下前端，暂时只用中文，把完整的中文版本做出来。」
+
+**做了什麼**：政策總結由介面、接口、服務、環境變量與測試一併移除；`apps` 不再讀取模型。新增「訊息」頁：待審核清單（改名、住址、參選、社區近況、微投票文字）與審核完成通知，通知由 `review_actions` 派生，已讀時間存在 `message_reads`，不改只插入的審核記錄表。個人資料的住址改為區名一行、完整地址一行，按「街道→屋苑→大廈→座→樓→室」排列；更改住址表單按同一順序重排並預填現有值。前端另做一輪整理：統一字階、卡片、狀態色與寬度，首頁分「帳戶與表決」與「閱讀與資訊」，頁腳暫時只留中文。
+
+**定義了什麼**：FR-04、FR-27 取消，章程升 0.31，記在 `docs/evolution.md`。沒有新增功能編號。
+
+**驗證**：`npm.cmd run typecheck` 0 錯誤；訊息接口以種子帳戶實測，待審核 0、通知 1、未讀 1，讀取後未讀 0；`node tools/test/run.mjs --file 00` 2/2。完整 55 條在這次記錄時仍在跑。
+
+**改了哪些檔案**：`emvs/server/src/services/messages.ts`（新）、`emvs/server/src/routes/messages.ts`（新）、`emvs/server/sql/025_account_messages.sql`（新）、`emvs/server/src/services/reviews.ts`、`emvs/server/src/app.ts`、`emvs/server/scripts/apply-grants.ts`、`emvs/server/src/routes/public.ts`、`emvs/server/src/services/policySummary.ts`（刪）、`emvs/server/src/env.ts`、`emvs/shared/src/index.ts`、`emvs/client/src/pages/MessagesPage.tsx`（新）、`emvs/client/src/pages/ProfilePages.tsx`、`emvs/client/src/pages/ReadingPages.tsx`、`emvs/client/src/pages/HomePage.tsx`、`emvs/client/src/pages/BallotsPage.tsx`、`emvs/client/src/shell/Shell.tsx`、`emvs/client/src/shell/refresh.css`（新）、`emvs/client/src/shell/shell.css`、`emvs/client/src/App.tsx`、兩份 locale、`tools/test/cases/32-admin.mjs`、`ppt/index.html`、`EMVS-presentation-GROUP48.pptx`、`AGENTS.md`、`docs/requirements.md`、`emvs/docs/system-charter.md`、`docs/design.md`、`docs/simulation-contract.md`、`docs/implementation.md`、`docs/glossary.md`、`docs/testing.md`、`docs/presentation.md`、`docs/script.md`、`docs/process.md`、`docs/evolution.md`、`docs/sessions.md`。
+
+**仍開放**：英文版與語言切換暫時收起，稍後恢復；完整測試與示範資料重建要再做；Git 尚未提交這一輪。
+
+## S-164 2026-12-04 逐頁介面審查、操作枱帳戶一覽與中文版收尾
+
+**主人說**：「然后帮我增加个list显示在操作台底部，就是整个用户列表，因为我同学可能每个人拿的测试账户都不一样。还有我希望你去查看每一个会出现的页面，截图看看设计是否合理……多利用子智能体去提升效率。」
+
+**做了什麼**：派三個子代理分別截圖審查公開頁、會員頁與管理員頁，共四十多個畫面與 390px 手機版，逐頁列出層次、對齊、空狀態與操作距離的問題。按報告修了一輪：手機頁頭改為品牌、導航、帳戶三層，導航可橫向捲動；新增 404 頁與 `/registration-check`→`/check`；首頁分成公告、場次、近況三區；表決列表加狀態分頁與搜尋，已投票才顯示「我的選擇」；場次詳情按已投、參選時段與公布狀態切換按鈕；訊息頁改成白卡與狀態標籤；核對頁截止後只留摘要；住址按「街道→屋苑→大廈→座→樓→室」一行；管理員場次頁加搜尋、狀態篩選與總數；用戶頁顯示總數；管理員帳戶的新增表單收成按鈕；操作記錄的動作代碼轉中文。操作枱「資料」分頁最底加「帳戶一覽」，可搜尋、點一行複製身份證號碼，方便同學領取測試帳戶。另把審核完成頁由一大片空白改成狀態、申請人、時間、下一步與返回鍵。
+
+**定義了什麼**：沒有新需求編號。帳戶一覽屬 TL-01 操作枱的用法；介面改版只落實既有 FR-05、FR-19、FR-24、FR-39、FR-62、FR-66 的呈現，不改規則。
+
+**驗證**：`npm.cmd run typecheck` 0 錯誤；`node tools/test/run.mjs` 55/55（X01–X02、10 6/6、20 7/7、21 6/6、22 11/11、30 5/5、31 5/5、32 6/6、40 8/8），報告在 `.tmp/test-report.md`。逐頁截圖在 `.tmp/audit-public/`、`.tmp/audit-member/`、`.tmp/audit-admin/`。示範資料已用 `tools/demo/prepare.mjs` 重建：行政長官 2190、立法會 2191、區議會 2192、微投票 2193，行政長官替身帳戶 2880。
+
+**改了哪些檔案**：`emvs/client/src/shell/refresh.css`、`shell.css`、`Shell.tsx`、`HomePage.tsx`、`BallotsPage.tsx`、`ReadingPages.tsx`、`ProfilePages.tsx`、`CheckPages.tsx`、`MessagesPage.tsx`、`PublishPage.tsx`、`ReviewPages.tsx`、`AdminElectionPages.tsx`、`AdminUserPages.tsx`、`NotFoundPage.tsx`（新）、`App.tsx`、`emvs/client/src/console/panels/AccountList.tsx`（新）、`PresetPanel.tsx`、`fill.css`、`emvs/server/src/console/router.ts`、`emvs/server/src/services/publicContent.ts`、`emvs/server/src/routes/public.ts`、`emvs/shared/src/index.ts`、兩份 locale、`tools/test/cases/10-public.mjs`、`20-account.mjs`、`21-profile.mjs`、`32-admin.mjs`、`docs/implementation.md`、`docs/sessions.md`。
+
+**仍開放**：英文介面與語言切換要恢復並逐頁檢查英文版；首頁公告卡仍缺日期；`/publish` 的長表單可再收成步驟；操作枱面板在 720px 高仍要捲動。
+

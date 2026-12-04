@@ -91,21 +91,21 @@ function AddressLines({ address, language }: { address: Address; language: boole
         address.floor ? `${address.floor}樓` : null,
         address.flat ? `${address.flat}室` : null,
       ].filter(Boolean);
-  const place = [
-    address.building,
-    address.estate,
-    address.street,
-  ].filter((line): line is string => Boolean(line));
-  const detail = language ? [...unit, ...place] : [...place, ...unit];
+  const place = language
+    ? [address.building, address.estate, address.street]
+    : [address.street, address.estate, address.building];
 
   return (
-    <div className="address-block">
+    <>
       <p className="address-district">
         {districtName}
         {constituencyName ? <span className="meta">（{t("constituency")}：{constituencyName}）</span> : null}
       </p>
-      <p className="address-line">{detail.length > 0 ? detail.join(language ? ", " : " ") : "—"}</p>
-    </div>
+      {place.filter((line): line is string => Boolean(line)).map((line) => (
+        <p className="address-line" key={line}>{line}</p>
+      ))}
+      {unit.length > 0 ? <p className="address-line">{unit.join(" ")}</p> : null}
+    </>
   );
 }
 
@@ -250,7 +250,7 @@ export function AddressChangePage() {
       <form className="register-form" onSubmit={(event) => void onSubmit(event)}>
         <label>
           {t("district")}
-          <select name="districtCode" defaultValue="">
+          <select name="districtCode" defaultValue={profile.address.districtCode ?? ""}>
             <option value="">{t("districtChoose")}</option>
             {DISTRICTS.map((district) => (
               <option key={district.code} value={district.code}>{language ? district.en : district.zh}</option>

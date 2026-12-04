@@ -70,7 +70,7 @@ const groupBody = z.object({
 
 adminAccountsRouter.get("/admin/users", async (request, response) => {
   const query = typeof request.query.q === "string" ? request.query.q : "";
-  response.json({ items: await listUsers(query) });
+  response.json(await listUsers(query));
 });
 
 adminAccountsRouter.get("/admin/users/:id", async (request, response) => {

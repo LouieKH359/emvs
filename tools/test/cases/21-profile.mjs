@@ -194,7 +194,10 @@ export const cases = [
       t.check("住址頁沒有地圖", maps === 0, `找到 ${maps} 個地圖元素`);
       t.check("住址頁沒有地圖字樣", !(await s.bodyText()).includes("地圖"));
 
-      // 大廈與街道都留空：不應提交。
+      // 表單會預填現有住址；先清空，才測「大廈與街道都留空」。
+      for (const field of ["flat", "floor", "block", "building", "estate", "street"]) {
+        await s.page.fill(`input[name=${field}]`, "");
+      }
       await s.page.selectOption("select[name=districtCode]", "CW");
       await s.page.setInputFiles("input[name=proofs]", [proof]);
       const empty = await submitAndWait(s, "/api/v1/profile/address");
@@ -254,7 +257,7 @@ export const cases = [
       });
       t.check(
         "住址按區、大廈分行顯示",
-        lines.length >= 2 && lines[0] === "中西區" && lines[1] === "測試大廈",
+        lines.length >= 2 && lines[0].startsWith("中西區") && lines[1] === "測試大廈",
         JSON.stringify(lines),
       );
       t.check("住址只有大廈一行，沒有併成一串", lines.filter((line) => line === "測試大廈").length === 1);

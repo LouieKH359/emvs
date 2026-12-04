@@ -387,7 +387,7 @@ export const cases = [
       await row.waitFor({ timeout: 12000 });
       const rowText = await row.innerText();
       t.check("操作記錄找得到這個帳戶", rowText.includes(`#${accountId}`), rowText.slice(0, 120));
-      t.check("操作記錄有糾正與組別的動作", rowText.includes("user.corrected") || rowText.includes("user.group"), rowText.slice(0, 120));
+      t.check("操作記錄有糾正與組別的動作", rowText.includes("糾正帳戶") || rowText.includes("更改組別"), rowText.slice(0, 120));
       t.check("操作記錄不含密碼與選票", !/密碼|password|收據/.test(rowText), rowText.slice(0, 120));
     },
   },
@@ -399,7 +399,9 @@ export const cases = [
     async run(t) {
       const admin = await t.extraSession();
       await asAdmin(admin);
-      await openPage(admin.page, "/admin/accounts", "#admin-name");
+      await openPage(admin.page, "/admin/accounts", "h1");
+      await admin.page.getByRole("button", { name: "新增管理員" }).click();
+      await admin.page.waitForSelector("#admin-name");
 
       // 已有名稱不能再建立。
       await admin.page.fill("#admin-name", "admin");
@@ -445,7 +447,9 @@ export const cases = [
 
       // 由另一名管理員重設密碼。
       const newPassword = "Qa!Admin99";
-      await openPage(admin.page, "/admin/accounts", "#admin-name");
+      await openPage(admin.page, "/admin/accounts", "h1");
+      await admin.page.getByRole("button", { name: "新增管理員" }).click();
+      await admin.page.waitForSelector("#admin-name");
       const row = admin.page.locator("tbody tr", { hasText: adminName }).first();
       await row.getByRole("button", { name: "重設密碼", exact: true }).click();
       const modal = admin.page.locator(".modal");
@@ -474,7 +478,9 @@ export const cases = [
 
       // 不能重設自己的密碼。
       const [ownBefore] = await db.query("SELECT password_hash FROM administrators ORDER BY id LIMIT 1");
-      await openPage(admin.page, "/admin/accounts", "#admin-name");
+      await openPage(admin.page, "/admin/accounts", "h1");
+      await admin.page.getByRole("button", { name: "新增管理員" }).click();
+      await admin.page.waitForSelector("#admin-name");
       const ownRow = admin.page
         .locator("tbody tr")
         .filter({ has: admin.page.getByText("admin", { exact: true }) })

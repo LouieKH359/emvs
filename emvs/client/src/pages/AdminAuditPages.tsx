@@ -13,6 +13,25 @@ function when(iso: string): string {
 
 type RecordPage = { items: AdminRecord[]; total: number };
 
+const ACTION_LABELS: Record<string, string> = {
+  "election.status": "場次狀態",
+  "election.updated": "修改場次",
+  "election.confirmed": "確認場次",
+  "election.candidates_confirmed": "確認參選人",
+  "election.assignment": "賦予類別",
+  "ballot.cast": "提交選票",
+  "review.decided": "審核決定",
+  "notice.published": "發布公告",
+  "notice.withdrawn": "撤回公告",
+  "user.corrected": "糾正帳戶",
+  "user.group": "更改組別",
+  "admin.created": "建立管理員",
+  "admin.password": "重設管理員密碼",
+  "poll.publisher_reschedule": "發布者改期",
+  "poll.publisher_status": "發布者取消或結束",
+  "poll.results": "公布結果",
+};
+
 export function AdminRecordsPage() {
   const { t } = useTranslation();
   const [page, setPage] = useState(0);
@@ -61,8 +80,8 @@ export function AdminRecordsPage() {
                       {item.actorKind === "admin" ? t("auditActorAdmin") : t("auditActorAccount")}
                     </span>
                   </td>
-                  <td>
-                    <code>{item.action}</code>
+                  <td title={item.action}>
+                    {ACTION_LABELS[item.action] ?? t("auditActionOther")}
                   </td>
                   <td>
                     {item.targetKind ? `${item.targetKind} #${item.targetId ?? ""}` : "—"}

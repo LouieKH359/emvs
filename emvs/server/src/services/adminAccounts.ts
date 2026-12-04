@@ -135,15 +135,24 @@ async function readRow(id: string): Promise<Row | null> {
 }
 
 /** 按完整身份證號碼，或姓名中的文字找帳戶，見 FR-54。 */
-export async function listUsers(query: string): Promise<AdminUserSummary[]> {
+export async function listUsers(
+  query: string,
+): Promise<{ items: AdminUserSummary[]; total: number }> {
   const text = query.trim();
+  const [counts] = await pool.query<RowDataPacket[]>(
+    text === ""
+      ? "SELECT COUNT(*) AS total FROM accounts"
+      : "SELECT COUNT(*) AS total FROM accounts WHERE hkid = ? OR name_zh LIKE ? OR name_en LIKE ?",
+    text === "" ? [] : [text, `%${text}%`, `%${text}%`],
+  );
+  const total = Number((counts[0] as { total: number }).total);
   if (text === "") {
     const [rows] = await pool.query<Row[]>(
       `SELECT ${ACCOUNT_COLUMNS} FROM accounts a
          LEFT JOIN account_roles r ON r.account_id = a.id
         ORDER BY a.id DESC LIMIT 40`,
     );
-    return rows.map(summaryOf);
+    return { items: rows.map(summaryOf), total };
   }
   const like = `%${text}%`;
   const [rows] = await pool.query<Row[]>(
@@ -153,7 +162,7 @@ export async function listUsers(query: string): Promise<AdminUserSummary[]> {
       ORDER BY a.id DESC LIMIT 40`,
     [text, like, like],
   );
-  return rows.map(summaryOf);
+  return { items: rows.map(summaryOf), total };
 }
 
 export async function readUser(id: string): Promise<Success<AdminUserDetail> | Failure> {

@@ -215,12 +215,16 @@ export function PollPage() {
 
   if (!poll) return <p>{t("emptyPolls")}</p>;
   return (
-    <article className="card">
-      <h1>{pick(i18n.language, poll.titleZh, poll.titleEn)}</h1>
+    <article className="card poll-detail">
+      <h1>
+        {pick(i18n.language, poll.titleZh, poll.titleEn)}
+        <span className={poll.status === "voting" ? "badge badge-voting" : "badge"}>
+          {t(`status.${poll.status}`)}
+        </span>
+      </h1>
       <p className="meta">
         {t(`category.${poll.category}`)}
-        {" · "}
-        {t(`status.${poll.status}`)}
+        {poll.votedAt ? ` · ${t("youVoted")}` : ""}
       </p>
       <p className="meta">
         {t("candidacy")}: {formatWhen(i18n.language, poll.candidacyOpensAt)} –{" "}
@@ -289,8 +293,9 @@ export function PollPage() {
           </ul>
         </div>
       ) : null}
-      <div className="summary-box">
-        <h2>{t("totals")}</h2>
+      {totals ? (
+        <div className="summary-box">
+          <h2>{t("totals")}</h2>
         {totals ? (
           <>
             <table className="audit-table">
@@ -322,19 +327,33 @@ export function PollPage() {
           <p className="meta">{t("totalsNotPublished")}</p>
         ) : null}
       </div>
-      {signedIn ? null : <p className="meta">{t("signInRequired")}</p>}
+      ) : poll.status !== "not_started" ? (
+        <p className="empty-note">{t("totalsNotPublished")}</p>
+      ) : null}
+      {!signedIn && poll.status === "voting" ? <p className="meta">{t("signInRequired")}</p> : null}
       <div className="row-actions">
-        {poll.status === "voting" ? (
+        {poll.status === "voting" && !poll.votedAt ? (
           <Link className="btn-primary" to={signedIn ? `/polls/${poll.id}/verify` : "/sign-in"}>
             {signedIn ? t("enterVote") : t("signInToVote")}
           </Link>
-        ) : (
-          <span className="meta">{t("voteClosedHint")}</span>
-        )}
-        {signedIn ? (
-          <Link className="btn-secondary" to={`/polls/${poll.id}/my-choice`}>{t("myChoice")}</Link>
         ) : null}
-        {signedIn && poll.category !== "micro_poll" ? (
+        {poll.votedAt ? (
+          <Link className="btn-primary" to={`/polls/${poll.id}/my-choice`}>
+            {t("myChoice")}
+          </Link>
+        ) : null}
+        {poll.status === "voting" && poll.votedAt ? (
+          <span className="meta">{t("youVotedHint")}</span>
+        ) : null}
+        {!poll.votedAt && poll.status !== "voting" ? (
+          <span className="meta">{t("voteClosedHint")}</span>
+        ) : null}
+        {signedIn &&
+        poll.category !== "micro_poll" &&
+        poll.candidacyOpensAt &&
+        poll.candidacyClosesAt &&
+        new Date(poll.candidacyOpensAt) <= new Date() &&
+        new Date(poll.candidacyClosesAt) > new Date() ? (
           <Link className="btn-secondary" to={`/polls/${poll.id}/candidacy`}>
             {t("candidacyApply")}
           </Link>

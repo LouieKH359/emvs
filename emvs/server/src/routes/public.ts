@@ -10,8 +10,8 @@ const notFound: ApiErrorBody = {
   messageEn: "This item was not found.",
 };
 
-publicRouter.get("/home", async (_request, response) => {
-  response.json(await readHome());
+publicRouter.get("/home", async (request, response) => {
+  response.json(await readHome(request.session.accountId ?? 0));
 });
 
 publicRouter.get("/announcements/:id", async (request, response) => {
@@ -38,7 +38,7 @@ publicRouter.get("/updates/:id", async (request, response) => {
 });
 
 publicRouter.get("/polls/:id", async (request, response) => {
-  const poll = await readPoll(request.params.id);
+  const poll = await readPoll(request.params.id, request.session.accountId ?? 0);
   if (!poll) {
     response.status(404).json(notFound);
     return;

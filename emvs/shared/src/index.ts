@@ -93,6 +93,8 @@ export type PublicPoll = {
   candidacyClosesAt: string | null;
   votingOpensAt: string;
   votingClosesAt: string;
+  votedAt?: string | null;
+  resultsPublishedAt?: string | null;
 };
 
 export type PublicManifesto = {

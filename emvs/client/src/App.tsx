@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import "./pages/admin.css";
 import "./pages/publish.css";
 import "./pages/ballot.css";
@@ -18,6 +18,7 @@ import { CheckPage, PublishCheckPage } from "./pages/CheckPages";
 import { HomePage } from "./pages/HomePage";
 import { HumanCheckPage } from "./pages/HumanCheckPage";
 import { MessagesPage } from "./pages/MessagesPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { NoticeListPage, NoticePage, PollListPage, PollPage, UpdateListPage, UpdatePage } from "./pages/ReadingPages";
 import { IamBindPage } from "./pages/IamBindPage";
 import { IamConfirmPage, IamProfilePage, IamSmartPage } from "./pages/IamSmartPages";
@@ -74,6 +75,8 @@ export function App() {
           <Route path="profile/name" element={<NameChangePage />} />
           <Route path="profile/address" element={<AddressChangePage />} />
           <Route path="check" element={<CheckPage />} />
+          <Route path="registration-check" element={<Navigate to="/check" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

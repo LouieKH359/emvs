@@ -17,13 +17,14 @@ type Inbox = { pending: Item[]; decisions: Item[]; unread: number };
 function when(value: string, language: string): string {
   const date = new Date(value.includes("T") ? value : `${value.replace(" ", "T")}Z`);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString(language.startsWith("zh") ? "zh-HK" : "en-HK", {
+  return new Intl.DateTimeFormat(language.startsWith("zh") ? "zh-HK" : "en-HK", {
     year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
+    month: "long",
+    day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  });
+    hour12: false,
+  }).format(date);
 }
 
 export function MessagesPage() {
@@ -65,9 +66,17 @@ export function MessagesPage() {
     if (item.status === "pending") return null;
     return (language.startsWith("zh") ? item.bodyZh : item.bodyEn) ?? null;
   };
+  const statusLabel = (status: Item["status"]) =>
+    status === "approved"
+      ? t("reviewStatusApproved")
+      : status === "returned"
+        ? t("reviewStatusReturned")
+        : status === "rejected"
+          ? t("reviewStatusRejected")
+          : t("messagesWaiting");
 
   return (
-    <div className="inbox">
+    <article className="card inbox-card">
       <h1>{t("messages")}</h1>
       <p className="page-lead">{t("messagesLead")}</p>
 
@@ -77,13 +86,13 @@ export function MessagesPage() {
           <p className="empty-note">{t("messagesEmptyPending")}</p>
         ) : (
           inbox.pending.map((item) => (
-            <article className="inbox-item" key={`pending-${item.kind}-${item.id}`}>
-              <div className="inbox-head">
-                <strong>{title(item)}</strong>
-                <span className="status-pill">{t("messagesWaiting")}</span>
+            <div className="message-card" key={`pending-${item.kind}-${item.id}`}>
+              <div className="message-head">
+                <span className="message-title">{title(item)}</span>
+                <span className="status-pill">{statusLabel("pending")}</span>
               </div>
-              <time className="inbox-date">{when(item.createdAt, language)}</time>
-            </article>
+              <span className="message-meta">{when(item.createdAt, language)}</span>
+            </div>
           ))
         )}
       </section>
@@ -94,16 +103,17 @@ export function MessagesPage() {
           <p className="empty-note">{t("messagesEmptyDecisions")}</p>
         ) : (
           inbox.decisions.map((item) => (
-            <article className="inbox-item" key={`decision-${item.id}`}>
-              <div className="inbox-head">
-                <strong>{title(item)}</strong>
+            <div className="message-card" key={`decision-${item.id}`}>
+              <div className="message-head">
+                <span className="message-title">{title(item)}</span>
+                <span className={`status-pill status-${item.status}`}>{statusLabel(item.status)}</span>
               </div>
-              <time className="inbox-date">{when(item.createdAt, language)}</time>
-              {body(item) ? <p className="inbox-body">{body(item)}</p> : null}
-            </article>
+              <span className="message-meta">{when(item.createdAt, language)}</span>
+              {body(item) ? <p>{body(item)}</p> : null}
+            </div>
           ))
         )}
       </section>
-    </div>
+    </article>
   );
 }

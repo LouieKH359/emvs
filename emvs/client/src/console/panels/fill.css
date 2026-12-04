@@ -93,3 +93,15 @@
   outline: 2px solid #2d5a27;
   outline-offset: 1px;
 }
+
+
+/* 帳戶一覽（操作枱「資料」分頁最底） */
+.account-list { border-top: 1px solid #e3e8df; padding-top: 12px; }
+.account-list input[type="search"] { width: 100%; margin: 4px 0 6px; }
+.account-rows { list-style: none; margin: 6px 0 0; padding: 0; max-height: 260px; overflow: auto; border: 1px solid #e3e8df; border-radius: 10px; }
+.account-rows li + li { border-top: 1px solid #eef1ec; }
+.account-rows button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; text-align: left; padding: 7px 9px; background: none; border: 0; cursor: pointer; }
+.account-rows button:hover { background: #f3f6f0; }
+.account-name { font-weight: 600; color: #1f3322; font-size: 13px; }
+.account-hkid { font-family: var(--mono, monospace); font-size: 12px; color: #2d5a27; }
+.account-role { grid-column: 1 / -1; color: #6b7568; font-size: 11.5px; }

@@ -205,7 +205,7 @@ export function PublishPage() {
           <h2>{t("publishUpdateTitle")}</h2>
           <button
             type="button"
-            className="btn-primary"
+            className={updateOpen ? "btn-secondary" : "btn-primary"}
             onClick={() => setUpdateOpen((open) => !open)}
             disabled={publisher.paused}
           >
@@ -324,7 +324,7 @@ export function PublishPage() {
           <h2>{t("publishPollTitle")}</h2>
           <button
             type="button"
-            className="btn-primary"
+            className={pollOpen ? "btn-secondary" : "btn-primary"}
             onClick={() => setPollOpen((open) => !open)}
             disabled={publisher.paused}
           >

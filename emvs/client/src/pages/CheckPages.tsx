@@ -37,17 +37,19 @@ async function readError(response: Response): Promise<string> {
   return document.documentElement.lang === "en" ? body.messageEn : body.messageZh;
 }
 
-function linesOf(address: Address, language: boolean): string[] {
+function linesOf(address: Address, _language: boolean): string[] {
   const district = DISTRICTS.find((item) => item.code === address.districtCode);
-  return [
-    district ? (language ? district.en : district.zh) : address.districtCode,
-    address.flat,
-    address.floor,
-    address.block,
-    address.building,
-    address.estate,
-    address.street,
-  ].filter((line): line is string => Boolean(line));
+  const street = [address.street, address.estate, address.building].filter(Boolean).join(" ");
+  const unit = [
+    address.block ? `${address.block}座` : null,
+    address.floor ? `${address.floor}樓` : null,
+    address.flat ? `${address.flat}室` : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return [district?.zh ?? address.districtCode, street, unit].filter(
+    (line): line is string => Boolean(line),
+  );
 }
 
 export function CheckPage() {
@@ -160,40 +162,53 @@ export function CheckPage() {
             <div><dt>{t("hkid")}</dt><dd>{body.account.hkid}</dd></div>
           </dl>
           <h2 className="section-title">{t("contact")}</h2>
-          <form className="register-form" onSubmit={(event) => void onSubmit(event)}>
-            <label>
-              {t("phone")}
-              <span className="input-with-btn">
-                <input name="phone" defaultValue={body.account.phone} disabled={locked} />
-                <button className="btn-secondary" type="button" disabled={locked} onClick={() => void send("phone")}>{t("sendCode")}</button>
-              </span>
-            </label>
-            <label>
-              {t("phoneCode")}
-              <span className="input-with-btn">
-                <input name="phoneCode" data-code="phone" disabled={locked} />
-                <button className="btn-secondary" type="button" disabled={locked} onClick={() => void verify("phone")}>{phonePass ? t("verified") : t("verify")}</button>
-              </span>
-            </label>
-            <label>
-              {t("email")}
-              <span className="input-with-btn">
-                <input name="email" type="email" defaultValue={body.account.email} disabled={locked} />
-                <button className="btn-secondary" type="button" disabled={locked} onClick={() => void send("email")}>{t("sendCode")}</button>
-              </span>
-            </label>
-            <label>
-              {t("emailCode")}
-              <span className="input-with-btn">
-                <input name="emailCode" data-code="email" disabled={locked} />
-                <button className="btn-secondary" type="button" disabled={locked} onClick={() => void verify("email")}>{emailPass ? t("verified") : t("verify")}</button>
-              </span>
-            </label>
-            <h2 className="section-title">{t("addressGroup")}</h2>
-            {linesOf(body.account, language).map((line) => <p key={line}>{line}</p>)}
-            {locked ? null : <p><Link to="/profile/address">{t("changeAddress")}</Link></p>}
-            {locked ? null : <button className="btn-primary" type="submit">{t("confirmCheck")}</button>}
-          </form>
+          {locked ? (
+            <dl className="profile-facts">
+              <div><dt>{t("phone")}</dt><dd>{body.account.phone}</dd></div>
+              <div><dt>{t("email")}</dt><dd>{body.account.email}</dd></div>
+              <div className="fact-wide">
+                <dt>{t("addressGroup")}</dt>
+                <dd>{linesOf(body.account, language).join("，")}</dd>
+              </div>
+            </dl>
+          ) : (
+            <>
+              <form className="register-form" onSubmit={(event) => void onSubmit(event)}>
+                <label>
+                  {t("phone")}
+                  <span className="input-with-btn">
+                    <input name="phone" defaultValue={body.account.phone} />
+                    <button className="btn-secondary" type="button" onClick={() => void send("phone")}>{t("sendCode")}</button>
+                  </span>
+                </label>
+                <label>
+                  {t("phoneCode")}
+                  <span className="input-with-btn">
+                    <input name="phoneCode" data-code="phone" />
+                    <button className="btn-secondary" type="button" onClick={() => void verify("phone")}>{phonePass ? t("verified") : t("verify")}</button>
+                  </span>
+                </label>
+                <label>
+                  {t("email")}
+                  <span className="input-with-btn">
+                    <input name="email" type="email" defaultValue={body.account.email} />
+                    <button className="btn-secondary" type="button" onClick={() => void send("email")}>{t("sendCode")}</button>
+                  </span>
+                </label>
+                <label>
+                  {t("emailCode")}
+                  <span className="input-with-btn">
+                    <input name="emailCode" data-code="email" />
+                    <button className="btn-secondary" type="button" onClick={() => void verify("email")}>{emailPass ? t("verified") : t("verify")}</button>
+                  </span>
+                </label>
+                <h2 className="section-title">{t("addressGroup")}</h2>
+                <p>{linesOf(body.account, language).join("，")}</p>
+                <p><Link to="/profile/address">{t("changeAddress")}</Link></p>
+                <button className="btn-primary" type="submit">{t("confirmCheck")}</button>
+              </form>
+            </>
+          )}
         </>
       )}
     </article>

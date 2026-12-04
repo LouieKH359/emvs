@@ -8,6 +8,7 @@ import type {
   PollCategory,
 } from "@emvs/shared";
 import { DISTRICTS } from "@emvs/shared";
+import { AccountList } from "./AccountList.js";
 
 /**
  * 分區三「資料」：把場次寫成某個階段，或清掉場次與選票，見 TL-02。
@@ -381,6 +382,7 @@ export function PresetPanel() {
           </div>
         );
       })}
+      <AccountList />
     </section>
   );
 }

@@ -42,6 +42,7 @@ export function AdminUserListPage() {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [items, setItems] = useState<AdminUserSummary[] | null>(null);
+  const [total, setTotal] = useState(0);
   const [error, setError] = useState("");
 
   async function load(text: string): Promise<void> {
@@ -54,8 +55,9 @@ export function AdminUserListPage() {
       setItems([]);
       return;
     }
-    const body = (await response.json()) as { items: AdminUserSummary[] };
+    const body = (await response.json()) as { items: AdminUserSummary[]; total: number };
     setItems(body.items);
+    setTotal(body.total);
   }
 
   useEffect(() => {
@@ -88,6 +90,11 @@ export function AdminUserListPage() {
       </form>
       {items === null ? <p className="muted">{t("loading")}</p> : null}
       {items && items.length === 0 ? <p className="muted">{t("adminUsersEmpty")}</p> : null}
+      {items ? (
+        <p className="result-count">
+          {t("adminUsersShown", { shown: items.length, total })}
+        </p>
+      ) : null}
       <div className="grid-list">
         {(items ?? []).map((item) => (
           <article key={item.id} className="item-card admin-card">
@@ -579,6 +586,7 @@ export function AdminAccountsPage() {
   const [items, setItems] = useState<AdminAccount[] | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [newOpen, setNewOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
@@ -648,6 +656,11 @@ export function AdminAccountsPage() {
       </header>
       {error ? <p className="form-error">{error}</p> : null}
       {notice ? <p className="form-notice">{notice}</p> : null}
+      <p className="row-actions">
+        <button className="btn-primary" type="button" onClick={() => setNewOpen((open) => !open)}>
+          {newOpen ? t("cancel") : t("adminAccountNew")}
+        </button>
+      </p>
 
       <table className="audit-table">
         <thead>
@@ -674,6 +687,7 @@ export function AdminAccountsPage() {
         </tbody>
       </table>
 
+      {newOpen ? (
       <form
         className="admin-form"
         onSubmit={(event) => {
@@ -711,6 +725,7 @@ export function AdminAccountsPage() {
           </div>
         </section>
       </form>
+      ) : null}
 
       {resetFor ? (
         <div className="modal-backdrop" role="dialog" aria-modal="true">

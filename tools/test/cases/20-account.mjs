@@ -476,6 +476,7 @@ const R07 = {
   title: "發布07：名冊帶入的資料、補密碼與再次掃碼",
   async run(t) {
     await endSession(t.s);
+    await t.s.page.context().clearCookies();
 
     const admin = await t.extraSession();
     await asAdmin(admin);

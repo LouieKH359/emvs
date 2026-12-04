@@ -47,6 +47,8 @@ type PollRow = RowDataPacket & {
   voting_opens_at: Date;
   voting_closes_at: Date;
   candidates_confirmed_at?: Date | null;
+  results_published_at?: Date | null;
+  voted_at?: Date | null;
 };
 
 type ManifestoRow = RowDataPacket & {
@@ -84,6 +86,8 @@ function pollOf(row: PollRow): PublicPoll {
     candidacyClosesAt: row.candidacy_closes_at ? iso(row.candidacy_closes_at) : null,
     votingOpensAt: iso(row.voting_opens_at),
     votingClosesAt: iso(row.voting_closes_at),
+    votedAt: row.voted_at ? iso(row.voted_at) : null,
+    resultsPublishedAt: row.results_published_at ? iso(row.results_published_at) : null,
   };
 }
 
@@ -102,7 +106,7 @@ function shownStatus(row: PollRow): PollStatus {
   return row.status;
 }
 
-export async function readHome(): Promise<HomeFeed> {
+export async function readHome(accountId = 0): Promise<HomeFeed> {
   const [notices] = await pool.query<NoticeRow[]>(
     `SELECT id, title_zh, title_en, body_zh, body_en, published_at
      FROM announcements WHERE status = 'published' ORDER BY published_at DESC`,
@@ -114,8 +118,12 @@ export async function readHome(): Promise<HomeFeed> {
   const [polls] = await pool.query<PollRow[]>(
     `SELECT id, category, status, title_zh, title_en, description_zh, description_en,
             candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at,
-            candidates_confirmed_at
+            candidates_confirmed_at,
+            results_published_at,
+            (SELECT MAX(b.submitted_at) FROM ballots b
+              WHERE b.election_id = elections.id AND b.account_id = ?) AS voted_at
      FROM elections WHERE status <> 'draft' ORDER BY voting_opens_at DESC`,
+    [accountId],
   );
   const [manifestos] = await pool.query<ManifestoRow[]>(
     `SELECT m.id, m.election_id, m.name_zh, m.name_en, m.body_zh, m.body_en
@@ -190,14 +198,16 @@ export async function readUpdate(id: string): Promise<PublicUpdateDetail | null>
   };
 }
 
-export async function readPoll(id: string): Promise<PublicPollDetail | null> {
+export async function readPoll(id: string, accountId = 0): Promise<PublicPollDetail | null> {
   await syncElectionStatus(id);
   const [polls] = await pool.query<PollRow[]>(
     `SELECT id, category, status, title_zh, title_en, description_zh, description_en,
             candidacy_opens_at, candidacy_closes_at, voting_opens_at, voting_closes_at,
-            candidates_confirmed_at, results_published_at
+            candidates_confirmed_at, results_published_at,
+            (SELECT MAX(b.submitted_at) FROM ballots b
+              WHERE b.election_id = elections.id AND b.account_id = ?) AS voted_at
      FROM elections WHERE id = ? AND status <> 'draft'`,
-    [id],
+    [accountId, id],
   );
   const poll = polls[0];
   if (!poll) return null;

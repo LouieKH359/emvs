@@ -5,6 +5,7 @@ import type { AccountGroup } from "@emvs/shared";
 import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate } from "react-router-dom";
 import { ConsoleDock } from "../console/ConsoleDock";
 import "./shell.css";
+import "./refresh.css";
 
 type Account = {
   nameZh: string | null;

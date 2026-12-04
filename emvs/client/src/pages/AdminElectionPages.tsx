@@ -236,6 +236,8 @@ export function AdminElectionListPage() {
   const navigate = useNavigate();
   const [items, setItems] = useState<AdminElectionSummary[] | null>(null);
   const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("all");
 
   useEffect(() => {
     void fetch("/api/v1/admin/elections", { credentials: "include" }).then(async (response) => {
@@ -252,13 +254,21 @@ export function AdminElectionListPage() {
     });
   }, [t]);
 
+  const shown = (items ?? []).filter((item) => {
+    const text = `${item.titleZh} ${item.titleEn}`.toLowerCase();
+    const byQuery = !query.trim() || text.includes(query.trim().toLowerCase());
+    const byStatus = status === "all" || item.status === status;
+    return byQuery && byStatus;
+  });
+  const statuses = ["draft", "not_started", "voting", "closed", "ended", "confirmed", "cancelled"];
+
   return (
     <>
       <header className="page-head">
         <h1>{t("adminElectionsTitle")}</h1>
         <p>{t("adminElectionsLead")}</p>
       </header>
-      <p className="row-actions">
+      <div className="list-toolbar">
         <button
           className="btn-primary"
           type="button"
@@ -266,13 +276,32 @@ export function AdminElectionListPage() {
         >
           {t("adminElectionNew")}
         </button>
-      </p>
+        <input
+          className="search-input"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t("adminElectionSearch")}
+          aria-label={t("adminElectionSearch")}
+        />
+        <select value={status} onChange={(event) => setStatus(event.target.value)} aria-label={t("adminElectionStatusFilter")}>
+          <option value="all">{t("adminElectionStatusAll")}</option>
+          {statuses.map((value) => (
+            <option key={value} value={value}>{t(`status.${value}`)}</option>
+          ))}
+        </select>
+        <span className="toolbar-count">
+          {t("adminElectionShown", { shown: shown.length, total: items?.length ?? 0 })}
+        </span>
+      </div>
       {error ? <p className="form-error">{error}</p> : null}
       {items === null && !error ? <p className="muted">{t("loading")}</p> : null}
       {items && items.length === 0 ? <p className="muted">{t("adminElectionEmpty")}</p> : null}
-      {items && items.length > 0 ? (
+      {items && items.length > 0 && shown.length === 0 ? (
+        <p className="empty-note">{t("adminElectionNoMatch")}</p>
+      ) : null}
+      {shown.length > 0 ? (
         <div className="grid-list">
-          {items.map((item) => (
+          {shown.map((item) => (
             <article key={item.id} className="item-card admin-card">
               <div className="item-main">
                 <span className={`badge badge-${item.status}`}>

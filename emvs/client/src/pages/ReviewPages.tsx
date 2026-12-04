@@ -344,15 +344,39 @@ export function ReviewDetailPage() {
   }
 
   if (done || detail.status !== "pending") {
+    const statusLabel =
+      detail.status === "approved"
+        ? t("reviewStatusApproved")
+        : detail.status === "returned"
+          ? t("reviewStatusReturned")
+          : detail.status === "rejected"
+            ? t("reviewStatusRejected")
+            : t("reviewDone");
     return (
       <>
         <p className="page-back">
           <Link to="/reviews">{t("reviewBack")}</Link>
         </p>
         <div className="card review-done">
-          <p className="review-done-mark">✓</p>
-          <h1>{t("reviewDone")}</h1>
-          <p>{account.nameZh || account.nameEn}</p>
+          <div className="review-result-head">
+            <p className={`review-result-mark is-${detail.status}`}>✓</p>
+            <div>
+              <p className="eyebrow">{t(kindLabel(detail.kind))}</p>
+              <h1>{statusLabel}</h1>
+              <p className="review-result-lead">{t("reviewDoneLead")}</p>
+            </div>
+          </div>
+          <dl className="review-facts">
+            <div>
+              <dt>{t("reviewApplicant")}</dt>
+              <dd>{account.nameZh || account.nameEn}</dd>
+            </div>
+            <div>
+              <dt>{t("reviewSubmittedAt")}</dt>
+              <dd>{when(detail.submittedAt)}</dd>
+            </div>
+          </dl>
+          <p className="review-result-next">{t("reviewNext")}</p>
           <Link className="btn-primary" to="/reviews">
             {t("reviewBack")}
           </Link>

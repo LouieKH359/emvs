@@ -111,6 +111,45 @@ consoleRouter.get("/state", async (request, response) => {
   response.json(await readConsoleState(request.session.accountId, request.session.adminId));
 });
 
+consoleRouter.get("/users", async (request, response) => {
+  if (!request.session.accountId && !requireAdmin(request)) {
+    response.status(401).json({
+      code: "sign_in_required",
+      messageZh: "請先登入。",
+      messageEn: "Sign in first.",
+    } satisfies ApiErrorBody);
+    return;
+  }
+  const q = String(request.query.q ?? "").trim();
+  const pattern = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT a.id, a.name_zh, a.name_en, a.hkid, a.district_code,
+            r.role_key, r.level, r.title_zh, r.title_en, r.expires_at
+       FROM accounts a
+       LEFT JOIN account_roles r ON r.account_id = a.id
+      WHERE ? = '' OR a.name_zh LIKE ? OR a.name_en LIKE ? OR a.hkid LIKE ?
+      ORDER BY (r.role_key IS NOT NULL) DESC, a.name_zh, a.id
+      LIMIT 400`,
+    [q, pattern, pattern, pattern],
+  );
+  const [countRows] = await pool.query<RowDataPacket[]>("SELECT COUNT(*) AS total FROM accounts");
+  response.json({
+    total: Number(countRows[0]?.total ?? 0),
+    accounts: rows.map((row) => ({
+      id: String(row.id),
+      nameZh: String(row.name_zh ?? ""),
+      nameEn: String(row.name_en ?? ""),
+      hkid: String(row.hkid ?? ""),
+      districtCode: row.district_code ? String(row.district_code) : null,
+      role: row.role_key ? String(row.role_key) : null,
+      level: row.level === null || row.level === undefined ? null : Number(row.level),
+      titleZh: row.title_zh ? String(row.title_zh) : null,
+      titleEn: row.title_en ? String(row.title_en) : null,
+      expiresAt: row.expires_at ? new Date(row.expires_at as Date).toISOString() : null,
+    })),
+  });
+});
+
 const stateRegistrationBody = z.object({
   confirm: z.literal(true),
   status: z.enum(["confirmed", "pending", "new"]),

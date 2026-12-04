@@ -218,14 +218,28 @@ consoleRouter.post("/state/ballot", async (request, response) => {
 });
 
 const adminOnly: ApiErrorBody = {
-  code: "admin_only",
-  messageZh: "只有系統管理員可以這樣做。",
-  messageEn: "Only a system administrator can do that.",
+  code: "sign_in_required",
+  messageZh: "先以任何身分登入，才可以使用操作台。",
+  messageEn: "Sign in as any account before using the console.",
 };
 
-/** 分區三的讀寫只給系統管理員，寫入一樣要先 confirm，見 TL-02、TL-06。 */
-function beginAdminWrite(request: Request, response: Response): number | null {
-  if (!requireAdmin(request)) {
+/**
+ * 操作台是本機工具層：任何已登入的帳戶都可以改這台機器的示範資料，
+ * 不必先切成系統管理員。記錄仍以系統管理員的身分寫入操作記錄。
+ * 完全未登入時才拒絕，見 TL-02、TL-06。
+ */
+async function operatorId(request: Request): Promise<number | null> {
+  if (requireAdmin(request)) return Number(request.session.adminId);
+  if (!request.session.accountId) return null;
+  const [rows] = await pool.query<RowDataPacket[]>(
+    "SELECT id FROM administrators ORDER BY id LIMIT 1",
+  );
+  return rows[0] ? Number(rows[0].id) : null;
+}
+
+async function beginAdminWrite(request: Request, response: Response): Promise<number | null> {
+  const adminId = await operatorId(request);
+  if (adminId === null) {
     response.status(403).json(adminOnly);
     return null;
   }
@@ -233,13 +247,13 @@ function beginAdminWrite(request: Request, response: Response): number | null {
     response.status(400).json(needsConfirm);
     return null;
   }
-  return Number(request.session.adminId);
+  return adminId;
 }
 
 const pollIdBody = z.object({ confirm: z.literal(true), pollId: z.string().min(1) });
 
 consoleRouter.get("/presets", async (request, response) => {
-  response.json(await listPresets(requireAdmin(request)));
+  response.json(await listPresets((await operatorId(request)) !== null));
 });
 
 const presetBody = z.object({
@@ -259,7 +273,7 @@ const presetBody = z.object({
 });
 
 consoleRouter.post("/presets", async (request, response) => {
-  const adminId = beginAdminWrite(request, response);
+  const adminId = await beginAdminWrite(request, response);
   if (adminId === null) return;
   const parsed = presetBody.safeParse(request.body);
   if (!parsed.success) {
@@ -280,13 +294,13 @@ consoleRouter.post("/presets", async (request, response) => {
 });
 
 consoleRouter.post("/reset/global", async (request, response) => {
-  const adminId = beginAdminWrite(request, response);
+  const adminId = await beginAdminWrite(request, response);
   if (adminId === null) return;
   response.json(await resetGlobal(adminId));
 });
 
 consoleRouter.post("/reset/poll", async (request, response) => {
-  const adminId = beginAdminWrite(request, response);
+  const adminId = await beginAdminWrite(request, response);
   if (adminId === null) return;
   const parsed = pollIdBody.safeParse(request.body);
   if (!parsed.success) {
@@ -302,7 +316,7 @@ consoleRouter.post("/reset/poll", async (request, response) => {
 });
 
 consoleRouter.post("/reset/votes", async (request, response) => {
-  const adminId = beginAdminWrite(request, response);
+  const adminId = await beginAdminWrite(request, response);
   if (adminId === null) return;
   const parsed = pollIdBody.safeParse(request.body);
   if (!parsed.success) {
@@ -324,7 +338,7 @@ const publishBody = z.object({
 });
 
 consoleRouter.post("/publish-results", async (request, response) => {
-  const adminId = beginAdminWrite(request, response);
+  const adminId = await beginAdminWrite(request, response);
   if (adminId === null) return;
   const parsed = publishBody.safeParse(request.body);
   if (!parsed.success) {
@@ -346,7 +360,7 @@ const displayBody = z.object({
 });
 
 consoleRouter.post("/poll-display", async (request, response) => {
-  const adminId = beginAdminWrite(request, response);
+  const adminId = await beginAdminWrite(request, response);
   if (adminId === null) return;
   const parsed = displayBody.safeParse(request.body);
   if (!parsed.success) {

@@ -581,5 +581,6 @@
   "ballotBlocked": "You cannot vote in this poll.",
   "publishSchedule": "Change dates",
   "publishExtend": "Extend closing",
-  "publishScheduleSave": "Save dates"
+  "publishScheduleSave": "Save dates",
+  "formErrorTitle": "Could not submit. Check the details below."
 }

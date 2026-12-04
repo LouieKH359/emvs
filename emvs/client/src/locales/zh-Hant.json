@@ -581,5 +581,6 @@
   "ballotBlocked": "你現在不能投這一場。",
   "publishSchedule": "改期",
   "publishExtend": "延長截止",
-  "publishScheduleSave": "儲存時段"
+  "publishScheduleSave": "儲存時段",
+  "formErrorTitle": "未能提交，請檢查以下資料。"
 }

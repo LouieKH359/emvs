@@ -1689,3 +1689,15 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **定義了什麼**：沒有新編號。這是啟動腳本的編碼修正。
 
 **改了哪些檔案**：`start.cmd`、`docs/sessions.md`；`D:\Study\EMVS-handover.zip` 重新產生（不進 Git）。
+
+## S-161 2026-12-04 註冊錯誤提示、操作枱資料權限、掃碼與返回
+
+**主人說**：註冊填錯資料時只有頂部紅字，畫面沒有捲上去，第一時間看不到；操作枱的「掃描本頁二維碼」不見了；部分頁面沒有返回；操作枱改資料庫要求系統管理員，應該任何情況下都能用，否則不能直接切換資料看各階段的頁面。
+
+**做了什麼**：註冊頁把錯誤摘要改成可聚焦的告示，失敗時自動捲到畫面中央並取得焦點，相關欄位標紅；必填欄加 `required`，空表提交先由瀏覽器聚焦第一個缺欄。操作枱的三級重置與場次預設改為任何已登入身分都可寫，完全未登入仍拒絕；寫入仍記操作記錄，名義是資料庫第一個管理員。「本頁」在智方便二維碼頁加回「掃描本頁二維碼」，按後在新分頁打開確認頁。登入驗證、重設密碼、管理員登入、登記核對與無障礙說明頁補上返回連結。
+
+**定義了什麼**：TL-06 由「都由管理員會話執行」改為「任何已登入操作枱的會話，不限身分；完全未登入不可用」。沒有新編號。
+
+**驗證**：以 Playwright 實測，未完成電話驗證提交時錯誤框取得焦點且電話驗證碼欄標紅；一般帳戶的 `GET /console/presets` 回 `admin:true`，全局重置在只帶 `confirm:false` 時回 400 `confirmation_required`（不再是 403）；掃碼會開新分頁並在原頁顯示已掃描。回歸測試模組 10（6/6）、20（7/7）、32（6/6）全過，`npm.cmd run typecheck` 0 錯誤。
+
+**改了哪些檔案**：`emvs/client/src/pages/RegisterPage.tsx`、`emvs/client/src/shell/shell.css`、`emvs/client/src/locales/zh-Hant.json`、`emvs/client/src/locales/en.json`、`emvs/client/src/console/panels/PresetPanel.tsx`、`emvs/client/src/console/panels/FillPanel.tsx`、`emvs/client/src/pages/SignInPages.tsx`、`emvs/client/src/pages/CheckPages.tsx`、`emvs/client/src/pages/AccessibilityPage.tsx`、`emvs/server/src/console/router.ts`、`docs/requirements.md`、`docs/implementation.md`、`docs/evolution.md`、`docs/sessions.md`。

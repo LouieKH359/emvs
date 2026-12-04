@@ -179,7 +179,7 @@ export function PresetPanel() {
         </div>
       </div>
 
-      {list && !admin ? <p className="console-hint">需要系統管理員登入</p> : null}
+      {list && !admin ? <p className="console-hint">先以任何身分登入，就可以改這裡的資料。</p> : null}
       {said ? (
         <p className="console-hint" role="status">
           {said}

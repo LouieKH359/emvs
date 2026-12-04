@@ -629,8 +629,31 @@ a {
 }
 
 .form-error {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin: 0 0 24px;
-  color: #b91c1c;
+  padding: 12px 16px;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #b91c1c;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  scroll-margin: 90px;
+}
+
+.form-error strong {
+  font-weight: 700;
+}
+
+.form-error:focus {
+  outline: 2px solid #b91c1c;
+  outline-offset: 2px;
+}
+
+[aria-invalid="true"] {
+  border-color: #b91c1c !important;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
 }
 
 .required-tag {

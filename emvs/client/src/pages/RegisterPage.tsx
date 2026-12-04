@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { DISTRICTS } from "@emvs/shared";
@@ -9,15 +9,49 @@ import { publishCode } from "../console/shownCodes";
 
 type Channel = "phone" | "email";
 
-async function readError(response: Response): Promise<string> {
+async function readError(response: Response): Promise<{ code: string; message: string }> {
   const body = (await response.json()) as ApiErrorBody;
-  return document.documentElement.lang === "en" ? body.messageEn : body.messageZh;
+  return {
+    code: body.code,
+    message: document.documentElement.lang === "en" ? body.messageEn : body.messageZh,
+  };
+}
+
+/** 伺服器的錯誤碼對應到要標紅的欄位，讓本人一眼看到是哪一欄。 */
+function fieldsFor(code: string): Element[] {
+  const one = (selector: string) => Array.from(document.querySelectorAll(selector));
+  switch (code) {
+    case "hkid_registered":
+    case "hkid_invalid":
+      return one('[name="hkidDigits"]');
+    case "english_name_required":
+      return one("#name-en");
+    case "chinese_name_required":
+      return one("#name-zh");
+    case "sex_invalid":
+      return one('[name="sex"]');
+    case "birth_date_invalid":
+      return one("#birth-date");
+    case "district_invalid":
+      return one("#district");
+    case "address_incomplete":
+      return one("#building, #street");
+    case "verification_required":
+      return one("#phone-code, #email-code");
+    case "password_mismatch":
+    case "password_weak":
+      return one("#password, #password-confirm");
+    default:
+      return [];
+  }
 }
 
 export function RegisterPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const [error, setError] = useState("");
+  const [error, setError] = useState<{ code: string; message: string; seq: number } | null>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const errorSeq = useRef(0);
   const [phonePass, setPhonePass] = useState("");
   const [emailPass, setEmailPass] = useState("");
   const [noChineseName, setNoChineseName] = useState(false);
@@ -32,8 +66,27 @@ export function RegisterPage() {
     applyStoredRegistrationFill();
   }, []);
 
+  function showError(failure: { code: string; message: string }): void {
+    errorSeq.current += 1;
+    setError({ ...failure, seq: errorSeq.current });
+  }
+
+  useEffect(() => {
+    if (!error) return;
+    const marked = fieldsFor(error.code);
+    for (const field of marked) field.setAttribute("aria-invalid", "true");
+    errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const timer = window.setTimeout(() => errorRef.current?.focus({ preventScroll: true }), 280);
+    return () => {
+      window.clearTimeout(timer);
+      for (const field of marked) field.removeAttribute("aria-invalid");
+    };
+  }, [error]);
+
+
+
   async function sendCode(channel: Channel, target: string): Promise<void> {
-    setError("");
+    setError(null);
     const response = await fetch("/api/v1/verification-codes", {
       method: "POST",
       credentials: "include",
@@ -41,7 +94,7 @@ export function RegisterPage() {
       body: JSON.stringify({ channel, target }),
     });
     if (!response.ok) {
-      setError(await readError(response));
+      showError(await readError(response));
       return;
     }
     const body = (await response.json()) as { code: string };
@@ -50,7 +103,7 @@ export function RegisterPage() {
   }
 
   async function checkCode(channel: Channel, target: string, code: string): Promise<void> {
-    setError("");
+    setError(null);
     const response = await fetch("/api/v1/verification-codes/check", {
       method: "POST",
       credentials: "include",
@@ -58,7 +111,7 @@ export function RegisterPage() {
       body: JSON.stringify({ channel, target, code }),
     });
     if (!response.ok) {
-      setError(await readError(response));
+      showError(await readError(response));
       return;
     }
     const body = (await response.json()) as { token: string };
@@ -96,7 +149,7 @@ export function RegisterPage() {
       }),
     });
     if (!response.ok) {
-      setError(await readError(response));
+      showError(await readError(response));
       return;
     }
     setRegistered(true);
@@ -106,8 +159,19 @@ export function RegisterPage() {
     <article className="register-page">
       <p className="page-back"><Link to="/sign-in">{t("voterSignIn")}</Link></p>
       <h1>{t("registerTitle")}</h1>
-      {error ? <p className="form-error">{error}</p> : null}
-      <form className="register-form" onSubmit={(event) => void onSubmit(event)}>
+      {error ? (
+        <div className="form-error" role="alert" tabIndex={-1} ref={errorRef} key={error.seq}>
+          <strong>{t("formErrorTitle")}</strong>
+          <span>{error.message}</span>
+        </div>
+      ) : null}
+      <form
+        className="register-form"
+        onInput={(event) => {
+          if (event.target instanceof Element) event.target.removeAttribute("aria-invalid");
+        }}
+        onSubmit={(event) => void onSubmit(event)}
+      >
         <section className="form-section">
           <h2 className="section-title">{t("identity")}</h2>
           <div className="grid-row">
@@ -116,11 +180,11 @@ export function RegisterPage() {
                 {t("englishName")}
                 <span className="required-tag">*</span>
               </label>
-              <input id="name-en" name="nameEn" autoComplete="name" placeholder="CHAN Tai Man" />
+              <input id="name-en" name="nameEn" autoComplete="name" placeholder="CHAN Tai Man" required />
             </div>
             <div className="form-group">
               <label htmlFor="name-zh">{t("chineseName")}</label>
-              <input id="name-zh" name="nameZh" disabled={noChineseName} placeholder="陳大文" />
+              <input id="name-zh" name="nameZh" disabled={noChineseName} placeholder="陳大文" required={!noChineseName} />
               <label className="checkbox-label">
                 <input
                   name="noChineseName"
@@ -143,11 +207,11 @@ export function RegisterPage() {
               </span>
               <div className="radio-group">
                 <label className="radio-label">
-                  <input name="sex" type="radio" value="male" />
+                  <input name="sex" type="radio" value="male" required />
                   {t("male")}
                 </label>
                 <label className="radio-label">
-                  <input name="sex" type="radio" value="female" />
+                  <input name="sex" type="radio" value="female" required />
                   {t("female")}
                 </label>
               </div>
@@ -157,7 +221,7 @@ export function RegisterPage() {
                 {t("birthDate")}
                 <span className="required-tag">*</span>
               </label>
-              <input id="birth-date" name="birthDate" type="date" />
+              <input id="birth-date" name="birthDate" type="date" required />
             </div>
           </div>
         </section>
@@ -171,7 +235,7 @@ export function RegisterPage() {
                 <span className="required-tag">*</span>
               </label>
               <div className="input-with-btn">
-                <input id="phone" name="phone" autoComplete="tel" placeholder="91234567" />
+                <input id="phone" name="phone" autoComplete="tel" placeholder="91234567" required />
                 <button
                   className={sent.phone ? "btn-secondary sent-btn" : "btn-secondary"}
                   type="button"
@@ -205,7 +269,7 @@ export function RegisterPage() {
                 <span className="required-tag">*</span>
               </label>
               <div className="input-with-btn">
-                <input id="email" name="email" type="email" autoComplete="email" placeholder="name@example.com" />
+                <input id="email" name="email" type="email" autoComplete="email" placeholder="name@example.com" required />
                 <button
                   className={sent.email ? "btn-secondary sent-btn" : "btn-secondary"}
                   type="button"
@@ -242,7 +306,7 @@ export function RegisterPage() {
                 {t("district")}
                 <span className="required-tag">*</span>
               </label>
-              <select id="district" name="districtCode" defaultValue="">
+              <select id="district" name="districtCode" defaultValue="" required>
                 <option value="">{t("districtChoose")}</option>
                 {DISTRICTS.map((district) => (
                   <option key={district.code} value={district.code}>
@@ -306,6 +370,7 @@ export function RegisterPage() {
                 name="password"
                 type="password"
                 autoComplete="new-password"
+                required
                 onInput={(event) => setPassword(event.currentTarget.value)}
               />
             </div>
@@ -319,6 +384,7 @@ export function RegisterPage() {
                 name="passwordConfirm"
                 type="password"
                 autoComplete="new-password"
+                required
                 onInput={(event) => setPasswordConfirm(event.currentTarget.value)}
               />
             </div>

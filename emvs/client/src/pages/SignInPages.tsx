@@ -186,6 +186,9 @@ export function VerifySignInPage() {
 
   return (
     <article className="card login-card verify-card">
+      <p className="page-back">
+        <Link to="/sign-in">{t("voterSignIn")}</Link>
+      </p>
       <h1>{t("verifyTitle")}</h1>
       <p>{t("verifyLead")}</p>
       {error ? <p className="form-error">{error}</p> : null}
@@ -298,6 +301,9 @@ export function ResetPasswordPage() {
 
   return (
     <article className="card login-card login-card-wide">
+      <p className="page-back">
+        <Link to="/sign-in">{t("voterSignIn")}</Link>
+      </p>
       <h1>{t("resetTitle")}</h1>
       <p>{t("resetLead")}</p>
       {error ? <p className="form-error">{error}</p> : null}
@@ -393,6 +399,9 @@ export function AdminSignInPage() {
 
   return (
     <article className="card login-card">
+      <p className="page-back">
+        <Link to="/">{t("backHome")}</Link>
+      </p>
       <h1>{t("adminSignIn")}</h1>
       {locked ? <p className="notice-box">{error}</p> : null}
       {!locked && error ? <p className="form-error">{error}</p> : null}

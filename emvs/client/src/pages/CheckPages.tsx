@@ -140,6 +140,9 @@ export function CheckPage() {
   const locked = body.status !== "open" || Boolean(body.confirmedAt);
   return (
     <article className="card contact-card">
+      <p className="page-back">
+        <Link to="/">{t("backHome")}</Link>
+      </p>
       <h1>{t("checkTitle")}</h1>
       {body.status === "none" ? <p>{t("noCheck")}</p> : null}
       {body.status === "closed" ? <p className="notice-box">{t("checkClosed")}</p> : null}
@@ -222,6 +225,9 @@ export function PublishCheckPage() {
 
   return (
     <article className="card contact-card">
+      <p className="page-back">
+        <Link to="/">{t("backHome")}</Link>
+      </p>
       <h1>{t("checkTitle")}</h1>
       <p>{t("publishCheckLead")}</p>
       {error ? <p className="form-error">{error}</p> : null}

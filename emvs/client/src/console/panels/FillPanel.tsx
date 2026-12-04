@@ -121,7 +121,7 @@ function missingOf(
 
 /** 只認這幾條路徑；其他頁面沒有可代填的範本。 */
 type RouteKind =
-  "sign-in" | "register" | "check" | "address" | "name" | "candidacy" | "iam";
+  "sign-in" | "register" | "check" | "address" | "name" | "candidacy" | "iam" | "iam-smart";
 
 function routeOf(pathname: string): RouteKind | null {
   if (pathname === "/sign-in") return "sign-in";
@@ -130,6 +130,7 @@ function routeOf(pathname: string): RouteKind | null {
   if (pathname === "/profile/address") return "address";
   if (pathname === "/profile/name") return "name";
   if (/^\/polls\/[^/]+\/candidacy$/.test(pathname)) return "candidacy";
+  if (pathname === "/iam-smart") return "iam-smart";
   if (pathname === "/iam-smart/profile") return "iam";
   return null;
 }
@@ -250,6 +251,7 @@ export function FillPanel() {
 function FillPage({ pathname }: { pathname: string }) {
   const navigate = useNavigate();
   const [said, setSaid] = useState<string | null>(null);
+  const [scanSaid, setScanSaid] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [presence, setPresence] = useState<Presence>(readPresence);
 
@@ -285,6 +287,41 @@ function FillPage({ pathname }: { pathname: string }) {
     );
   }
 
+  /** 等同用手機掃描這一頁的二維碼：在新分頁打開確認頁，並把這一頁標成已掃描。 */
+  async function scanQr(): Promise<void> {
+    const image = document.querySelector<HTMLImageElement>(".iam-qr[data-iam-url]");
+    const url = image?.dataset.iamUrl;
+    if (!url) {
+      setScanSaid("這一頁還沒有二維碼，請稍等或按「刷新二維碼」。");
+      return;
+    }
+    let token = "";
+    try {
+      token = new URL(url).searchParams.get("token") ?? "";
+    } catch {
+      token = "";
+    }
+    if (!token) {
+      setScanSaid("二維碼沒有有效連結，請刷新後再試。");
+      return;
+    }
+    const tab = window.open(url, "_blank");
+    if (!tab) {
+      setScanSaid("瀏覽器攔截了新分頁，請允許這個網站彈出視窗。");
+      return;
+    }
+    const response = await fetch("/api/v1/iam-smart/scans", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token }),
+    });
+    setScanSaid(
+      response.ok
+        ? "已掃描，確認頁已在新分頁打開。"
+        : "掃描沒有完成，請刷新二維碼後再試。",
+    );
+  }
+
   const route = routeOf(pathname);
 
   const saidLine = said ? (
@@ -308,6 +345,24 @@ function FillPage({ pathname }: { pathname: string }) {
             </button>
           </div>
         </div>
+      </section>
+    );
+  }
+
+  if (route === "iam-smart") {
+    return (
+      <section className="console-panel fill-panel">
+        <h3>本頁</h3>
+        <div className="console-actions">
+          <div className="console-row">
+            <button type="button" onClick={() => void scanQr()}>
+              掃描本頁二維碼
+            </button>
+          </div>
+        </div>
+        <p className="console-hint">
+          {scanSaid ?? "等同用手機掃描這一頁的二維碼，會在新分頁打開確認頁。"}
+        </p>
       </section>
     );
   }

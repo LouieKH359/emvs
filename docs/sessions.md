@@ -1659,3 +1659,19 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`tools/launcher/server.mjs`、`README.md`、`README.zh-Hant.md`、`docs/sessions.md`；另外重新產生 `D:\Study\EMVS-handover.zip`（不進 Git）。
 
 **仍開放**：主人手上已解壓的那一份，要覆蓋新的 `tools/launcher/server.mjs` 或重新解壓，並關掉舊控制枱再開 `start.cmd`，自動安裝才會生效。
+
+## S-159 2026-12-04 雙擊 start.cmd 開錯程式與控制台窗口
+
+**主人說**：點擊 `cmd` 會打開一個文件，關掉那個文件又會把 cmd 一起關掉。
+
+**查到的情況**：`start.cmd` 本身沒有問題，它用同一個窗口運行 `node tools/launcher/server.mjs`。常見原因是該電腦把 `.cmd` 關聯到文字編輯器（例如 Cursor），雙擊只會開啟檔案而不是執行；另一種情況是把控制台窗口當成檔案關掉，而那個窗口就是控制台進程本身，關掉它自然會停掉接口、網頁和隧道。
+
+**做了什麼**：`start.cmd` 加 `title EMVS 本機控制台`，並在退出碼非 0 時 `pause`，讓錯誤留在畫面上；`tools/launcher/server.mjs` 開瀏覽器改用 `rundll32 url.dll,FileProtocolHandler`，不再經 `cmd start`，避免 `.cmd` 關聯被改過時把網址當檔案開啟。兩份 README 都補了「窗口要留住、關掉瀏覽器分頁不影響、雙擊只開編輯器時改用命令提示字元」的說明。
+
+**驗證**：`node --check tools/launcher/server.mjs` 通過；新版已複製到 `D:\Study\EMVS-handover`，交接 ZIP 重新打包（245 個檔案、2.19 MB，仍無 `.env`、`local.env`、`node_modules`、`server/data`）。
+
+**定義了什麼**：沒有新編號。這是啓動方式與提示的修正。
+
+**改了哪些檔案**：`start.cmd`、`tools/launcher/server.mjs`、`README.md`、`README.zh-Hant.md`、`docs/sessions.md`。
+
+**仍開放**：主人若雙擊仍只開編輯器，要在 Windows 設定把 `.cmd` 關聯改回「Windows Command Processor」，或每次用命令提示字元運行；這一點無法由倉庫內的檔案修正。

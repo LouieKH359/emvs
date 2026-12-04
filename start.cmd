@@ -2,6 +2,7 @@
 setlocal EnableExtensions
 chcp 65001 >nul
 cd /d "%~dp0"
+title EMVS 本機控制台
 
 where node >nul 2>&1
 if errorlevel 1 (
@@ -41,8 +42,10 @@ set "EXITCODE=%ERRORLEVEL%"
 
 echo.
 if "%EXITCODE%"=="0" (
-  echo 控制枱已退出。
+  echo 控制台已退出。
 ) else (
-  echo 控制枱已退出（退出碼 %EXITCODE%）。
+  echo 控制台已退出（退出碼 %EXITCODE%）。
+  rem 出錯時留住窗口，讓人看到錯誤；正常關閉則直接結束。
+  pause
 )
 endlocal & exit /b %EXITCODE%

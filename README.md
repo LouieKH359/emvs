@@ -60,6 +60,8 @@ When `emvs-db`, `emvs-api` and `emvs-web` are healthy, open <http://localhost:80
 
 Node.js 24 and Docker Desktop are required. Double-click `start.cmd`; it prepares `.env` and opens the local console at <http://127.0.0.1:5199>. On the first run, if `emvs/node_modules` is missing, the console runs `npm install` itself before starting the API or web app (this needs network access and may take a few minutes). From there you can start MySQL, the API (4000), the web app (5173) and the tunnel separately, or start everything at once.
 
+The console window must stay open while you use the system: closing it stops the API, web app and tunnel it started (MySQL keeps running). Closing the browser tab does not stop anything. If double-clicking `start.cmd` opens a text editor instead of a console, the `.cmd` file association on that machine is wrong; open Command Prompt, `cd` into the project folder, and run `start.cmd`, or right-click the file and choose to open it with **Windows Command Processor**. On a failed start the window now stays open so the error can be read.
+
 Or run it manually:
 
 ```bash

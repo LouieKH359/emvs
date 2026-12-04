@@ -1110,14 +1110,16 @@ server.listen(CONFIG.port, '127.0.0.1', () => {
   console.log(`服務：db（MySQL）、api（${API_PORT}）、web（${WEB_PORT}）、tunnel（cloudflared）`);
   // 由 start.cmd 設 EMVS_OPEN_BROWSER=1：服務起來了才開瀏覽器，避免打開時還是空白頁。
   if (process.env.EMVS_OPEN_BROWSER === '1' && process.platform === 'win32') {
+    const url = `http://127.0.0.1:${CONFIG.port}`;
     try {
-      spawn('cmd', ['/c', 'start', '', `http://127.0.0.1:${CONFIG.port}`], {
+      // 用 url.dll 交給系統默認瀏覽器；不用 cmd start，避免 .cmd 關聯被改過時開錯程式。
+      spawn('rundll32', ['url.dll,FileProtocolHandler', url], {
         detached: true,
         stdio: 'ignore',
         windowsHide: true,
       }).unref();
     } catch (error) {
-      console.log(`[提示] 沒能自動打開瀏覽器，請手動訪問 http://127.0.0.1:${CONFIG.port}`);
+      console.log(`[提示] 沒能自動打開瀏覽器，請手動訪問 ${url}`);
     }
   }
 });

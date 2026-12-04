@@ -58,7 +58,7 @@ docker compose up -d --build
 
 ### 本機開發
 
-需要 Node.js 24 與 Docker Desktop。雙擊 `start.cmd`，它會準備 `.env` 並打開本機控制枱 <http://127.0.0.1:5199>；在控制枱裡按需啓動 MySQL、接口（4000）、網頁（5173）和隧道，也可以一鍵全部啓動。
+需要 Node.js 24 與 Docker Desktop。雙擊 `start.cmd`，它會準備 `.env` 並打開本機控制枱 <http://127.0.0.1:5199>。第一次啓動時，如果 `emvs/node_modules` 不存在，控制枱會先自動運行 `npm install`（需要網絡，可能要幾分鐘），再啓動接口或網頁；在控制枱裡可以按需啓動 MySQL、接口（4000）、網頁（5173）和隧道，也可以一鍵全部啓動。
 
 也可以手動運行：
 

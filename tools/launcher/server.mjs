@@ -526,6 +526,41 @@ async function startDb() {
   }
 }
 
+// 從 ZIP 解壓出來第一次啓動時沒有 node_modules。控制枱自己補上，避免使用者要先開終端機。
+let installPromise = null;
+
+function installDependencies(service) {
+  if (installPromise) return installPromise;
+  const cwd = path.join(ROOT, 'emvs');
+  pushLog(service, '> 首次啓動：npm install（需要網絡，可能要幾分鐘）');
+  installPromise = new Promise((resolve, reject) => {
+    const child = spawnChild('npm.cmd install --no-audit --no-fund', {
+      cwd,
+      shell: true,
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    const pipe = (stream) => {
+      stream.setEncoding('utf8');
+      stream.on('data', (chunk) => {
+        for (const line of String(chunk).split(/\r?\n/)) {
+          if (line.trim()) pushLog(service, `[npm] ${line}`);
+        }
+      });
+    };
+    pipe(child.stdout);
+    pipe(child.stderr);
+    child.on('error', (error) => reject(error));
+    child.on('exit', (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`npm install 失敗（退出碼 ${code}）。請在 ${cwd} 手動運行 npm install，再按「啓動」。`));
+    });
+  }).finally(() => {
+    installPromise = null;
+  });
+  return installPromise;
+}
+
 async function startPortService(id, command, port, cwd, runningNote) {
   const service = services[id];
   assertStartable(service);
@@ -535,6 +570,18 @@ async function startPortService(id, command, port, cwd, runningNote) {
   service.since = nowIso();
   service.pid = null;
   service.note = `正在檢查端口 ${port}…`;
+
+  if ((id === 'api' || id === 'web') && !fs.existsSync(path.join(ROOT, 'emvs', 'node_modules'))) {
+    service.note = '首次啓動，正在安裝依賴…';
+    try {
+      await installDependencies(service);
+    } catch (error) {
+      service.state = 'error';
+      service.note = error.message;
+      pushLog(service, `[錯誤] ${error.message}`);
+      throw error;
+    }
+  }
 
   if (await isPortOpen(port)) {
     service.state = 'stopped';

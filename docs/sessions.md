@@ -1643,3 +1643,19 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`emvs/client/src/pages/HumanCheckPage.tsx`、`docs/sessions.md`。
 
 **仍開放**：無。
+
+## S-158 2026-12-04 交接 ZIP 第一次啓動自動安裝依賴
+
+**主人說**：用 `EMVS-handover` 啟動服務，理論上應該先裝好組件、再填好乾淨的資料庫，但現在用不了；截圖顯示 API 進程退出（退出碼 1）。
+
+**查到的原因**：交接 ZIP 不含 `node_modules`，而本機控制枱只負責啓動，不會安裝依賴；`npm run dev:server` 找不到 `tsx`，所以接口一啟動就退出。資料庫本身由 API 首次啓動時跑遷移，這部分沒有問題。
+
+**做了什麼**：`tools/launcher/server.mjs` 的 `startPortService()` 在啓動 `api` 或 `web` 前檢查 `emvs/node_modules`；不存在就先跑 `npm install --no-audit --no-fund`，把輸出以 `[npm]` 寫進該服務的日誌，失敗時提示在 `emvs` 目錄手動運行 `npm install`。README 兩種語言都補了「第一次啓動會自動安裝依賴，需要網絡、可能要幾分鐘」。重新打包 `D:\Study\EMVS-handover.zip`，這次排除 `local.env`、`.env`、`node_modules`、`data`、`bin`、`docs/shots`。
+
+**驗證**：`node --check tools/launcher/server.mjs` 通過；在 `D:\Study\EMVS-handover\emvs` 手動跑 `npm install` 後，`npm run dev:server` 能啓動並在 4000 監聽，`/api/v1/health` 正常；ZIP 245 個檔案、2.19 MB，沒有 `.env`、`local.env`、`node_modules` 或 `server/data`。
+
+**定義了什麼**：沒有新需求編號。這是工具層的可用性修正，不改業務規則。
+
+**改了哪些檔案**：`tools/launcher/server.mjs`、`README.md`、`README.zh-Hant.md`、`docs/sessions.md`；另外重新產生 `D:\Study\EMVS-handover.zip`（不進 Git）。
+
+**仍開放**：主人手上已解壓的那一份，要覆蓋新的 `tools/launcher/server.mjs` 或重新解壓，並關掉舊控制枱再開 `start.cmd`，自動安裝才會生效。

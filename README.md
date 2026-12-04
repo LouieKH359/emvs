@@ -58,7 +58,7 @@ When `emvs-db`, `emvs-api` and `emvs-web` are healthy, open <http://localhost:80
 
 ### Local development
 
-Node.js 24 and Docker Desktop are required. Double-click `start.cmd`; it prepares `.env` and opens the local console at <http://127.0.0.1:5199>. From there you can start MySQL, the API (4000), the web app (5173) and the tunnel separately, or start everything at once.
+Node.js 24 and Docker Desktop are required. Double-click `start.cmd`; it prepares `.env` and opens the local console at <http://127.0.0.1:5199>. On the first run, if `emvs/node_modules` is missing, the console runs `npm install` itself before starting the API or web app (this needs network access and may take a few minutes). From there you can start MySQL, the API (4000), the web app (5173) and the tunnel separately, or start everything at once.
 
 Or run it manually:
 

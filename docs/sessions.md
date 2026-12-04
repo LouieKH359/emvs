@@ -1675,3 +1675,17 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`start.cmd`、`tools/launcher/server.mjs`、`README.md`、`README.zh-Hant.md`、`docs/sessions.md`。
 
 **仍開放**：主人若雙擊仍只開編輯器，要在 Windows 設定把 `.cmd` 關聯改回「Windows Command Processor」，或每次用命令提示字元運行；這一點無法由倉庫內的檔案修正。
+
+## S-160 2026-12-04 start.cmd 編碼造成解析錯誤
+
+**主人說**：`start.cmd` 啟動不了，點擊後窗口直接關閉。
+
+**查到的原因**：S-159 用編輯工具改寫 `start.cmd` 後，檔案變成 LF 換行、UTF-8 中文。`cmd.exe` 讀批次檔時按位元組解析，遇到中文的 UTF-8 位元組與 LF 會把一行拆開，出現 `'/' is not recognized` 之類的錯誤，後面的 `node` 沒有執行，窗口便直接關閉。原始版本是 CRLF 而且訊息不含中文，所以一直正常。
+
+**做了什麼**：把 `start.cmd` 改成純 ASCII 的啟動外殼（英文提示），保留 CRLF；仍用 `chcp 65001`，讓 `server.mjs` 輸出的繁體中文在控制台正常顯示。控制台頁面本身仍是繁體中文。另把錯誤訊息與 `pause` 留在外殼，失敗時窗口不會一閃而過。
+
+**驗證**：`cmd /c start.cmd` 實跑，無 `'/'` 錯誤，控制台在 5199 監聽，`server.mjs` 的繁體日誌正常；交接 ZIP 重新打包（245 個檔案、2.19 MB，`start.cmd` 全 ASCII、CRLF，仍無 `.env`、`local.env`、`node_modules`、`server/data`）。
+
+**定義了什麼**：沒有新編號。這是啟動腳本的編碼修正。
+
+**改了哪些檔案**：`start.cmd`、`docs/sessions.md`；`D:\Study\EMVS-handover.zip` 重新產生（不進 Git）。

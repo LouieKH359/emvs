@@ -1770,4 +1770,17 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`emvs/client/src/shell/Shell.tsx`、`refresh.css`、`BackHome.tsx`、`pages/HomePage.tsx`、`MessagesPage.tsx`、`BallotsPage.tsx`、`ReadingPages.tsx`、`ProfilePages.tsx`、`PublishPage.tsx`、`ReviewPages.tsx`、`locales/zh-Hant.json`、`locales/en.json`、`tools/test/cases/32-admin.mjs`、`tools/test/cases/40-user.mjs`、`docs/sessions.md`。
 
 **示範資料**：跑 `node tools/demo/prepare.mjs` 重建四場：行政長官 2331、立法會 2332、區議會 2333、微投票 2334；行政長官替身帳戶 3089；公告「2026 年選舉安排」。錄影前不要再建其他場次。
+## S-167 2026-12-04 表決卡改為卡內狀態列、頁頭與頁腳換色
+
+**主人說**：卡片頂部粗線不好看；希望卡片高一點，直接把一行的內容顯示在卡內，比較像卡片；導覽欄現在太淺；頁腳顏色太深，沒有自然粗紙的感覺。
+
+**做了什麼**：表決卡取消頂部粗色線，改成卡內第一行是一整條狀態帶（投票中淺綠、未開始淺黃、已截止淺棕、已結束淺紫），標題與投票時段在帶下面，底部固定一行「閱讀詳情」與「參與投票／我的選擇」按鈕。表決列表與公開的選舉列表用同一個卡型。頁頭由半透明白改成實色鼠尾草綠 `#dfe7d5`，加一條較深的底線。頁腳改成牛皮紙色 `#eae3d3`，加兩層極淡的紙紋，文字改深棕，語言切換也改深色。
+
+**定義了什麼**：沒有新需求編號。只改視覺與卡片的資訊層次。
+
+**驗證**：`npm.cmd run typecheck` 0 錯誤；`node tools/test/run.mjs --file 10` 6/6、`--file 30` 5/5、`--file 40` 8/8。截圖 `.tmp/final-ballots.png`、`final-polls.png`、`final-footer.png`。
+
+**改了哪些檔案**：`emvs/client/src/shell/refresh.css`、`pages/BallotsPage.tsx`、`pages/ReadingPages.tsx`、`docs/sessions.md`。
+
+**示範資料**：再跑 `node tools/demo/prepare.mjs`，四場為行政長官 2358、立法會 2359、區議會 2360、微投票 2361；行政長官替身帳戶 3122。
 

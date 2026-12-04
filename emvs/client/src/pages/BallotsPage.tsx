@@ -104,21 +104,21 @@ export function BallotsPage() {
       {feed && polls.length === 0 ? <p className="empty-note">{t("ballotEmpty")}</p> : null}
       <div className="grid-list">
         {polls.map((poll) => (
-          <div className="item-card" key={poll.id} data-status={poll.status}>
+          <div className="item-card item-card-status" key={poll.id} data-status={poll.status}>
+            <span className="badge" data-status={poll.status}>
+              {t(`status.${poll.status}`)} · {t(`category.${poll.category}`)}
+            </span>
             <Link className="item-main" to={`/polls/${poll.id}`}>
               <div>
-                <span className="badge" data-status={poll.status}>
-                  {t(`status.${poll.status}`)} · {t(`category.${poll.category}`)}
-                </span>
                 <span className="item-title">{pick(i18n.language, poll.titleZh, poll.titleEn)}</span>
                 <span className="item-desc">
                   {t("votingPeriod")}: {formatWhen(i18n.language, poll.votingOpensAt)} –{" "}
                   {formatWhen(i18n.language, poll.votingClosesAt)}
                 </span>
               </div>
-              <span className="more">{t("readMore")}</span>
             </Link>
             <div className="item-actions">
+              <Link className="btn-secondary" to={`/polls/${poll.id}`}>{t("readMore")}</Link>
               {poll.status === "voting" && !poll.votedAt ? (
                 <Link className="btn-primary" to={`/polls/${poll.id}/verify`}>{t("enterVote")}</Link>
               ) : null}

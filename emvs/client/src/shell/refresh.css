@@ -76,9 +76,8 @@ p {
 }
 
 .masthead {
-  background: rgba(252, 253, 249, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  background: #dfe7d5;
+  border-bottom: 1px solid #cbd6c2;
 }
 
 .masthead-inner {
@@ -352,14 +351,76 @@ p {
   box-shadow: var(--shadow);
 }
 
+/* 表決卡：狀態成為卡內第一行，不再用粗頂線。 */
+.item-card-status {
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.item-card-status > .badge {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 12px 22px;
+  justify-content: flex-start;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: #f3f6ef;
+  color: #4e5c49;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+}
+
+.item-card-status > .badge[data-status="voting"] { background: #e4efe0; color: #2d5a27; }
+.item-card-status > .badge[data-status="not_started"],
+.item-card-status > .badge[data-status="candidacy"] { background: #f7efd9; color: #8a6516; }
+.item-card-status > .badge[data-status="closed"] { background: #f1e9de; color: #7c5a3a; }
+.item-card-status > .badge[data-status="ended"] { background: #ece9f5; color: #5b4b8a; }
+.item-card-status > .badge[data-status="confirmed"] { background: #dfeade; color: #1f4d1a; }
+
+.item-card-status > .item-main {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 20px 22px 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.item-card-status .item-title {
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.item-card-status .item-desc {
+  color: #68735f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.item-card-status > .item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding: 8px 22px 22px;
+}
+
 .item-card[data-status="voting"] {
-  border-top: 3px solid var(--green);
+  border-top: 2px solid #b9cbb2;
 }
 
 .item-card[data-status="closed"],
 .item-card[data-status="ended"],
 .item-card[data-status="confirmed"] {
-  border-top: 3px solid #b9c2b2;
+  border-top: 2px solid #d3cec3;
 }
 
 .item-title {
@@ -986,16 +1047,22 @@ label {
 /* 2026-12-04 第二輪：頁腳、個人資料密度、階段色與表決排序 */
 .footer {
   margin-top: 56px;
-  background: #1f3520;
-  color: #dfe9da;
+  border-top: 1px solid #d8cfbd;
+  background-color: #eae3d3;
+  background-image:
+    radial-gradient(rgba(120, 104, 78, 0.07) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 6px 6px, 11px 11px;
+  background-position: 0 0, 3px 4px;
+  color: #4a4437;
 }
-.footer .footer-inner { padding: 28px 0; }
-.footer .office-zh { color: #ffffff; }
-.footer .office-en { color: #a9bda3; }
-.footer a, .footer button { color: #cfe0c8; }
-.footer a:hover, .footer button:hover { color: #ffffff; }
-.footer .lang-rule { background: #4a6344; }
-.footer button[aria-pressed="true"] { color: #ffffff; }
+.footer .footer-inner { padding: 30px 0; }
+.footer .office-zh { color: #332e24; }
+.footer .office-en { color: #6d6555; }
+.footer a, .footer button { color: #4d623f; }
+.footer a:hover, .footer button:hover { color: #23371d; }
+.footer .lang-rule { background: #c9bfab; }
+.footer button[aria-pressed="true"] { color: #23371d; }
 
 .contact-card { max-width: 780px; padding: 32px 36px; }
 .contact-card .section-title { margin: 24px 0 10px; padding-bottom: 8px; font-size: 18px; }
@@ -1013,10 +1080,6 @@ label {
 .badge[data-status="ended"], .badge-ended { background: #ece9f5; color: #5b4b8a; }
 .badge[data-status="confirmed"], .badge-confirmed { background: #dfeade; color: #1f4d1a; }
 .badge[data-status="cancelled"], .badge-cancelled { background: #fde8e4; color: #b42318; }
-
-.item-card[data-status="voting"] { border-top-color: #2d5a27; }
-.item-card[data-status="not_started"], .item-card[data-status="candidacy"] { border-top-color: #c9a227; }
-.item-card[data-status="ended"], .item-card[data-status="closed"], .item-card[data-status="confirmed"] { border-top-color: #8b7bb0; }
 
 .list-toolbar { align-items: flex-end; }
 .toolbar-controls { display: flex; align-items: center; gap: 10px; }
@@ -1041,5 +1104,5 @@ label {
 .contact-card .btn-secondary { background: #edf4e9; border-color: #b9cbb2; padding: 9px 16px; }
 .status-line { display: inline-block; margin: 4px 0 10px; padding: 4px 12px; border-radius: 999px; background: #e9f0e5; color: #3f5a38; font-size: 13px; }
 
-.footer .languages button { color: #cfe0c8; }
-.footer .languages button[aria-pressed="true"] { color: #ffffff; }
+.footer .languages button { color: #4d623f; }
+.footer .languages button[aria-pressed="true"] { color: #23371d; }

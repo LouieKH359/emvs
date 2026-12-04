@@ -65,19 +65,23 @@ export function PollListPage() {
       </header>
       <div className="grid-list">
         {feed?.polls.map((poll) => (
-          <Link className="item-card" key={poll.id} to={`/polls/${poll.id}`}>
-            <div>
-              <span className={poll.status === "confirmed" ? "badge badge-confirmed" : "badge"}>
-                {t(`status.${poll.status}`)} · {t(`category.${poll.category}`)}
-              </span>
-              <span className="item-title">{pick(i18n.language, poll.titleZh, poll.titleEn)}</span>
-              <span className="item-desc">
-                {t("votingPeriod")}: {formatWhen(i18n.language, poll.votingOpensAt)} –{" "}
-                {formatWhen(i18n.language, poll.votingClosesAt)}
-              </span>
+          <div className="item-card item-card-status" key={poll.id} data-status={poll.status}>
+            <span className="badge" data-status={poll.status}>
+              {t(`status.${poll.status}`)} · {t(`category.${poll.category}`)}
+            </span>
+            <Link className="item-main" to={`/polls/${poll.id}`}>
+              <div>
+                <span className="item-title">{pick(i18n.language, poll.titleZh, poll.titleEn)}</span>
+                <span className="item-desc">
+                  {t("votingPeriod")}: {formatWhen(i18n.language, poll.votingOpensAt)} –{" "}
+                  {formatWhen(i18n.language, poll.votingClosesAt)}
+                </span>
+              </div>
+            </Link>
+            <div className="item-actions">
+              <Link className="btn-secondary" to={`/polls/${poll.id}`}>{t("viewPoll")}</Link>
             </div>
-            <span className="more">{t("viewPoll")}</span>
-          </Link>
+          </div>
         ))}
       </div>
     </div>

@@ -66,11 +66,6 @@ export function HomePage() {
             <h1>{t("adminHomeTitle")}</h1>
             <p>{t("adminHomeLead")}</p>
           </div>
-          <div className="hero-actions">
-            <Link className="btn-primary" to="/admin/elections">
-              {t("pollsShort")}
-            </Link>
-          </div>
         </div>
         <div className="home-section">
           <div className="home-section-head">
@@ -111,14 +106,6 @@ export function HomePage() {
             <p className="eyebrow">選舉事務處 · 選民服務</p>
             <h1>{t("signedHello", { name })}</h1>
             <p>{t("signedInHomeLead")}</p>
-          </div>
-          <div className="hero-actions">
-            <Link className="btn-primary" to="/ballots">
-              {t("myBallots")}
-            </Link>
-            <Link className="btn-secondary" to="/messages">
-              {t("messages")}
-            </Link>
           </div>
         </div>
         <div className="home-section">
@@ -172,10 +159,6 @@ export function HomePage() {
           <p className="eyebrow">{t("officeShort")}</p>
           <h1>{t("systemName")}</h1>
           <p>{t("homeLead")}</p>
-        </div>
-        <div className="hero-actions">
-          <Link className="btn-primary" to="/register">{t("registerAction")}</Link>
-          <Link className="btn-secondary" to="/sign-in">{t("signIn")}</Link>
         </div>
       </article>
 

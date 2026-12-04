@@ -76,8 +76,8 @@ p {
 }
 
 .masthead {
-  background: #dfe7d5;
-  border-bottom: 1px solid #cbd6c2;
+  background: #c9d5bd;
+  border-bottom: 1px solid #b3c2a5;
 }
 
 .masthead-inner {
@@ -1037,8 +1037,8 @@ label {
 /* 2026-12-04 第二輪：頁腳、個人資料密度、階段色與表決排序 */
 .footer {
   margin-top: 56px;
-  border-top: 1px solid #cbd6c2;
-  background: #dfe7d5;
+  border-top: 1px solid #b3c2a5;
+  background: #c9d5bd;
   color: #3f4a3a;
 }
 .footer .footer-inner { padding: 28px 0; }

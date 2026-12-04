@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { CONSTITUENCIES, DISTRICTS } from "@emvs/shared";
 import type { ApiErrorBody } from "@emvs/shared";
+import { BackHome } from "../shell/BackHome";
 
 type Address = {
   districtCode: string | null;
@@ -117,6 +118,7 @@ export function ProfilePage() {
   if (!profile) return error ? <p className="form-error">{error}</p> : null;
   return (
     <article className="card contact-card">
+      <BackHome />
       <h1>{t("profile")}</h1>
       {error ? <p className="form-error">{error}</p> : null}
       <h2 className="section-title">{t("identity")}</h2>

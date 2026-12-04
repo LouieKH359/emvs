@@ -9,6 +9,7 @@ import type {
 } from "@emvs/shared";
 import { DISTRICTS, districtByCode } from "@emvs/shared";
 import { pick, formatWhen } from "../text";
+import { BackHome } from "../shell/BackHome";
 
 type Publisher = {
   group: string;
@@ -189,6 +190,7 @@ export function PublishPage() {
 
   return (
     <div className="publish-page">
+      <BackHome />
       <header className="page-head">
         <h1>{t("publishTitle")}</h1>
         <p>

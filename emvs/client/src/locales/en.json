@@ -233,7 +233,7 @@
   "submitRegistration": "Submit",
   "ballots": "Ballot list",
   "signedHello": "Hello, {{name}}",
-  "signedInLead": "You are signed in. Voting opens later.",
+  "signedInLead": "You are signed in. Open a poll for details, or vote in one that is open.",
   "signedInHomeLead": "Welcome back. Go to your particulars, ballots and public reading from here.",
   "myBallots": "My ballots",
   "publicReading": "Public reading",
@@ -619,5 +619,13 @@
   "adminElectionShown": "Showing {{shown}} / {{total}}",
   "adminElectionNoMatch": "No matching elections",
   "adminUsersShown": "Showing {{shown}} of {{total}} accounts",
-  "auditActionOther": "System action"
+  "auditActionOther": "System action",
+  "ballotTabVoting": "Voting now",
+  "ballotTabUpcoming": "Upcoming",
+  "ballotTabEnded": "Ended",
+  "ballotTabAll": "All",
+  "ballotSearchPlaceholder": "Search polls",
+  "ballotEmpty": "No polls match.",
+  "back": "Back",
+  "moduleHome": "Return to the public home page for notices and polls."
 }

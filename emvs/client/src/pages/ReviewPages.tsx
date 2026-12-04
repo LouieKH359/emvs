@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { constituenciesOfDistrict, REVIEW_LEVEL, REVIEW_REASONS } from "@emvs/shared";
 import { pick } from "../text";
+import { BackHome } from "../shell/BackHome";
 import type {
   ApiErrorBody,
   ReviewDetail,
@@ -73,6 +74,7 @@ export function ReviewQueuePage() {
 
   return (
     <>
+      <BackHome />
       <header className="page-head">
         <h1>{t("deskReviews")}</h1>
         <p>{t("reviewHubLead")}</p>

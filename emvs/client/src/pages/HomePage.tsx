@@ -4,7 +4,12 @@ import { Link } from "react-router-dom";
 import type { HomeFeed } from "@emvs/shared";
 import { formatWhen, pick } from "../text";
 
-type Account = { nameZh: string | null; nameEn: string; kind: string };
+type Account = {
+  nameZh: string | null;
+  nameEn: string;
+  kind: string;
+  group?: { key: string } | null;
+};
 
 function Module({
   to,
@@ -65,9 +70,6 @@ export function HomePage() {
             <Link className="btn-primary" to="/admin/elections">
               {t("pollsShort")}
             </Link>
-            <Link className="btn-secondary" to="/reviews">
-              {t("deskReviews")}
-            </Link>
           </div>
         </div>
         <div className="home-section">
@@ -84,13 +86,12 @@ export function HomePage() {
         <div className="home-section">
           <h2>其他</h2>
           <div className="link-grid">
+            <Module compact to="/" title={t("backHome")} text={t("moduleHome")} />
             <Module compact to="/polls" title={t("polls")} text={t("modulePolls")} />
             <Module compact to="/announcements" title={t("notices")} text={t("moduleNotices")} />
             <Module compact to="/admin/accounts" title={t("deskAccounts")} text={t("moduleAdminAccounts")} />
             <Module compact to="/admin/records" title={t("deskRecords")} text={t("moduleRecords")} />
             <Module compact to="/messages" title={t("messages")} text={t("moduleMessages")} />
-            <Module compact to="/admin/checks" title={t("deskChecks")} text={t("moduleChecksDesk")} />
-            <Module compact to="/admin/reviews" title={t("deskReviews")} text={t("moduleReviews")} />
             <Module compact to="/admin/registration-check" title={t("checkTitle")} text={t("publishCheckLead")} />
           </div>
         </div>
@@ -100,6 +101,9 @@ export function HomePage() {
 
   if (account) {
     const name = account.nameZh || account.nameEn;
+    const canPublish = ["district_councilor", "government_official", "legislative_council", "chief_executive"].includes(
+      account.group?.key ?? "",
+    );
     return (
       <div className="signed-home">
         <div className="home-hero">
@@ -135,6 +139,9 @@ export function HomePage() {
             <Module compact to="/updates" title={t("updates")} text={t("moduleUpdates")} />
             <Module compact to="/polls" title={t("polls")} text={t("modulePolls")} />
             <Module compact to="/messages" title={t("messages")} text={t("moduleMessages")} />
+            {canPublish ? (
+              <Module compact to="/publish" title={t("publishTitle")} text={t("publishLead")} />
+            ) : null}
           </div>
         </div>
       </div>

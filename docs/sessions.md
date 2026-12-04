@@ -1746,3 +1746,15 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 
 **仍開放**：英文介面與語言切換要恢復並逐頁檢查英文版；首頁公告卡仍缺日期；`/publish` 的長表單可再收成步驟；操作枱面板在 720px 高仍要捲動。
 
+## S-165 2026-12-04 依同學意見補返回首頁、發布入口與原始文案鍵
+
+**主人說**：給了騰訊文件連結，說同學覺得系統 UI 有弊端。文件四頁列出：個人資料缺返回首頁；表決頁顯示 `ballot.nav.ballots` 這類原始文案鍵且缺返回按鈕；審核頁缺「返回首頁」；首頁缺「發布」入口、「發布」頁缺返回首頁、管理員首頁缺返回首頁；管理員首頁有兩個「待審核」。
+
+**做了什麼**：比對畫面上用到的文案鍵與兩份語言檔，補上 `ballotTabVoting`、`ballotTabUpcoming`、`ballotTabEnded`、`ballotTabAll`、`ballotSearchPlaceholder`、`ballotEmpty`、`back`、`backHome`、`moduleHome`，表決頁不再出現原始鍵。新增 `BackHome.tsx`，在個人資料、表決列表、待審核佇列、發布頁的標題上方顯示「← 返回首頁」。會員首頁按功能組別加「發布」入口；管理員首頁移除 hero 重複的「待審核」按鈕，並刪掉指向已不存在路由的「校驗」與重複的「待審核」連結。表決列表的說明改為「可查看各場次詳情；投票中的場次可直接參與」。
+
+**定義了什麼**：沒有新需求編號。只補既有畫面的導覽與文案，不改規則。
+
+**驗證**：`npm.cmd run typecheck` 0 錯誤；`node tools/test/run.mjs --file 10` 6/6、`--file 20` 7/7、`--file 32` 5/5（R41 首次因熱更新短暫失敗，單獨重跑 4.5 秒通過）。截圖在 `.tmp/k-profile.png`、`k-ballots.png`、`k-reviews.png`、`k-publish.png`、`k-pubhome.png`、`k-adminhome.png`。
+
+**改了哪些檔案**：`emvs/client/src/shell/BackHome.tsx`（新）、`HomePage.tsx`、`ProfilePages.tsx`、`BallotsPage.tsx`、`ReviewPages.tsx`、`PublishPage.tsx`、兩份 locale、`docs/sessions.md`。
+

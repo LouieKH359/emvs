@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { HomeFeed, PublicPoll } from "@emvs/shared";
 import { formatWhen, pick } from "../text";
+import { BackHome } from "../shell/BackHome";
 
 type Tab = "all" | "voting" | "upcoming" | "ended";
 
@@ -62,6 +63,7 @@ export function BallotsPage() {
   return (
     <div>
       <header className="page-head">
+        <BackHome />
         <h1>{t("ballots")}</h1>
         <p>{t("signedInLead")}</p>
       </header>

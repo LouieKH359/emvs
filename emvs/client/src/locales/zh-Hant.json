@@ -233,7 +233,7 @@
   "submitRegistration": "提交",
   "ballots": "表決列表",
   "signedHello": "{{name}}，你好",
-  "signedInLead": "你已登入。投票將在稍後開放。",
+  "signedInLead": "你已登入。可查看各場次詳情；投票中的場次可直接參與。",
   "signedInHomeLead": "歡迎回來。從這裡前往你的資料、表決和公開閱讀。",
   "myBallots": "我的表決",
   "publicReading": "公開閱讀",
@@ -619,5 +619,13 @@
   "adminElectionShown": "顯示 {{shown}} / {{total}} 場",
   "adminElectionNoMatch": "沒有符合的場次",
   "adminUsersShown": "顯示 {{shown}} 位，共 {{total}} 位帳戶",
-  "auditActionOther": "系統操作"
+  "auditActionOther": "系統操作",
+  "ballotTabVoting": "投票中",
+  "ballotTabUpcoming": "即將開始",
+  "ballotTabEnded": "已結束",
+  "ballotTabAll": "全部",
+  "ballotSearchPlaceholder": "搜尋場次名稱",
+  "ballotEmpty": "沒有符合的場次。",
+  "back": "返回",
+  "moduleHome": "回到公開首頁，查看公告與場次。"
 }

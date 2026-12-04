@@ -358,7 +358,7 @@ p {
   gap: 0;
   justify-content: flex-start;
   overflow: hidden;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
 }
 
 .item-card-status > .badge {
@@ -368,7 +368,6 @@ p {
   padding: 12px 22px;
   justify-content: flex-start;
   border: 0;
-  border-bottom: 1px solid var(--line);
   border-radius: 0;
   background: #f3f6ef;
   color: #4e5c49;
@@ -389,7 +388,7 @@ p {
   flex-direction: column;
   justify-content: flex-start;
   gap: 10px;
-  padding: 20px 22px 8px;
+  padding: 20px 22px 0;
   color: inherit;
   text-decoration: none;
 }
@@ -410,17 +409,8 @@ p {
   display: flex;
   gap: 10px;
   margin-top: auto;
-  padding: 8px 22px 22px;
-}
-
-.item-card[data-status="voting"] {
-  border-top: 2px solid #b9cbb2;
-}
-
-.item-card[data-status="closed"],
-.item-card[data-status="ended"],
-.item-card[data-status="confirmed"] {
-  border-top: 2px solid #d3cec3;
+  padding: 8px 22px 14px;
+  border-top: 0;
 }
 
 .item-title {
@@ -1047,21 +1037,16 @@ label {
 /* 2026-12-04 第二輪：頁腳、個人資料密度、階段色與表決排序 */
 .footer {
   margin-top: 56px;
-  border-top: 1px solid #d8cfbd;
-  background-color: #eae3d3;
-  background-image:
-    radial-gradient(rgba(120, 104, 78, 0.07) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px);
-  background-size: 6px 6px, 11px 11px;
-  background-position: 0 0, 3px 4px;
-  color: #4a4437;
+  border-top: 1px solid #cbd6c2;
+  background: #dfe7d5;
+  color: #3f4a3a;
 }
-.footer .footer-inner { padding: 30px 0; }
-.footer .office-zh { color: #332e24; }
-.footer .office-en { color: #6d6555; }
-.footer a, .footer button { color: #4d623f; }
+.footer .footer-inner { padding: 28px 0; }
+.footer .office-zh { color: #2c3628; }
+.footer .office-en { color: #5d6857; }
+.footer a, .footer button { color: #3f5a38; }
 .footer a:hover, .footer button:hover { color: #23371d; }
-.footer .lang-rule { background: #c9bfab; }
+.footer .lang-rule { background: #bfcbb6; }
 .footer button[aria-pressed="true"] { color: #23371d; }
 
 .contact-card { max-width: 780px; padding: 32px 36px; }

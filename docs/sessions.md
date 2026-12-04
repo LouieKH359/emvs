@@ -1783,4 +1783,17 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`emvs/client/src/shell/refresh.css`、`pages/BallotsPage.tsx`、`pages/ReadingPages.tsx`、`docs/sessions.md`。
 
 **示範資料**：再跑 `node tools/demo/prepare.mjs`，四場為行政長官 2358、立法會 2359、區議會 2360、微投票 2361；行政長官替身帳戶 3122。
+## S-168 2026-12-04 統一表決卡、去掉按鈕分隔線與頁腳同色
+
+**主人說**：首頁「選舉與微投票」的卡也要變成公開列表那種卡內狀態列；不要用兩層框、內框低幾像素的做法；卡片邊框顏色要一致；按鈕中間的分隔線不好看；按鈕上下空白不一致；頁腳顏色跟頁頭一致就好。
+
+**做了什麼**：首頁場次卡改成與「我的表決」、公開列表相同的 `item-card-status`：卡頂一整條狀態帶、標題與投票時段在下、底部一顆「檢視說明與政綱」。刪掉所有 `item-card[data-status]` 的彩色頂線，全部卡片用同一條 1px 邊框。狀態帶不再加底線，只靠底色與卡片分開，避免看起來像內外兩層框。按鈕列移除 `border-top` 分隔線，上下內距改成 8px／14px，兩顆按鈕並排時只留 10px 間距。頁腳改成與頁頭相同的鼠尾草綠 `#dfe7d5`、同一條底線，文字用深綠灰。
+
+**定義了什麼**：沒有新需求編號。只改視覺。
+
+**驗證**：`npm.cmd run typecheck` 0 錯誤；`node tools/test/run.mjs --file 10` 6/6。截圖 `.tmp/u-home.png`、`u-polls.png`、`uu-ballots.png`、`u-footer.png`。
+
+**改了哪些檔案**：`emvs/client/src/pages/HomePage.tsx`、`emvs/client/src/shell/refresh.css`、`docs/sessions.md`。
+
+**示範資料**：沿用 S-167 的四場：行政長官 2358、立法會 2359、區議會 2360、微投票 2361；替身帳戶 3122。
 

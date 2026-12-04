@@ -205,22 +205,26 @@ export function HomePage() {
         </div>
         <div className="grid-list">
           {shownPolls.map((poll) => (
-            <Link className="item-card" key={`poll-${poll.id}`} to={`/polls/${poll.id}`} data-status={poll.status}>
-              <div>
-                <span className={poll.status === "voting" ? "badge badge-voting" : "badge"}>
-                  {t(`status.${poll.status}`)}
-                  {" · "}
-                  {t(`category.${poll.category}`)}
-                </span>
-                <span className="item-title">{pick(language, poll.titleZh, poll.titleEn)}</span>
-                <span className="item-desc">
-                  {t("votingPeriod")}
-                  {": "}
-                  {formatWhen(language, poll.votingOpensAt)} – {formatWhen(language, poll.votingClosesAt)}
-                </span>
+            <div className="item-card item-card-status" key={`poll-${poll.id}`} data-status={poll.status}>
+              <span className="badge" data-status={poll.status}>
+                {t(`status.${poll.status}`)}
+                {" · "}
+                {t(`category.${poll.category}`)}
+              </span>
+              <Link className="item-main" to={`/polls/${poll.id}`}>
+                <div>
+                  <span className="item-title">{pick(language, poll.titleZh, poll.titleEn)}</span>
+                  <span className="item-desc">
+                    {t("votingPeriod")}
+                    {": "}
+                    {formatWhen(language, poll.votingOpensAt)} – {formatWhen(language, poll.votingClosesAt)}
+                  </span>
+                </div>
+              </Link>
+              <div className="item-actions">
+                <Link className="btn-secondary" to={`/polls/${poll.id}`}>{t("viewPoll")}</Link>
               </div>
-              <span className="more">{t("viewPoll")}</span>
-            </Link>
+            </div>
           ))}
         </div>
       </section>

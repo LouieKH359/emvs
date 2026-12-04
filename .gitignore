@@ -4,9 +4,9 @@ dist/
 .env
 *.log
 .DS_Store
-# 本机安装的 cloudflared 可执行文件，不入库
+# 本機安裝的 cloudflared 可執行文件，不入庫
 tools/bin/*.exe
-# 本机专用的值（隧道 token、公网来源），不入库
+# 本機專用的值（隧道 token、公網來源），不入庫
 tools/launcher/local.env
 .tmp/
 # 課程原文與截圖不進版本庫；演示稿（ppt/ 與 pptx）自 2026-12-04 起入庫

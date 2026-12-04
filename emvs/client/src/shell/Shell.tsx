@@ -141,8 +141,14 @@ export function Shell() {
                       <NavLink className="nav-link" to="/" end>{t("navHome")}</NavLink>
                       <NavLink className="nav-link" to="/announcements">{t("notices")}</NavLink>
                       <NavLink className="nav-link" to="/updates">{t("updates")}</NavLink>
-                      <NavLink className="nav-link" to="/polls">{t("polls")}</NavLink>
-                      <NavLink className="nav-link" to="/messages">{t("navMessages")}</NavLink>
+                      {account ? (
+                        <NavLink className="nav-link" to="/ballots">{t("myBallots")}</NavLink>
+                      ) : (
+                        <NavLink className="nav-link" to="/polls">{t("polls")}</NavLink>
+                      )}
+                      {account ? (
+                        <NavLink className="nav-link" to="/messages">{t("navMessages")}</NavLink>
+                      ) : null}
                       {publisher ? (
                         <NavLink className="nav-link" to="/publish">{t("navPublish")}</NavLink>
                       ) : null}

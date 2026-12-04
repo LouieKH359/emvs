@@ -1757,4 +1757,17 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **驗證**：`npm.cmd run typecheck` 0 錯誤；`node tools/test/run.mjs --file 10` 6/6、`--file 20` 7/7、`--file 32` 5/5（R41 首次因熱更新短暫失敗，單獨重跑 4.5 秒通過）。截圖在 `.tmp/k-profile.png`、`k-ballots.png`、`k-reviews.png`、`k-publish.png`、`k-pubhome.png`、`k-adminhome.png`。
 
 **改了哪些檔案**：`emvs/client/src/shell/BackHome.tsx`（新）、`HomePage.tsx`、`ProfilePages.tsx`、`BallotsPage.tsx`、`ReviewPages.tsx`、`PublishPage.tsx`、兩份 locale、`docs/sessions.md`。
+## S-166 2026-12-04 依使用角度重排頁面、階段色與表決排序
+
+**主人說**：訊息頁不應在登入前出現；逐頁按使用角度檢查；頁腳應換色；個人資料的框太大、下方按鈕不明顯；選舉頁不同階段表達不清，可用顏色區分；返回按鈕應放在上方；投票階段不應顯示「結果尚未公佈」；表決列表與「選舉與微投票」重複，應對應登入前後；表決列表不要用篩選，改成按時間或分組排序。
+
+**做了什麼**：導覽只在登入後顯示「訊息」，登入後也不再重複「選舉與微投票」；未登入直接開訊息頁會被送回登入頁。頁腳改成深綠底白字，與內容分開。個人資料收窄卡片、欄位改成標籤與值兩欄、下方按鈕改成淺綠實心。狀態徽章按草稿、未開始、參選中、待確認、投票中、已截止、已結束、已確認、已取消分色，卡片頂線跟隨。場次詳情把「返回列表」移到標題上方；投票中只寫「投票結束後公布合計」，已截止才顯示「結果尚未公佈」，未開始不顯示合計。表決列表移除狀態分頁，改成「按狀態分組／按投票時間／按名稱」排序加搜尋，並在右上角連到「選舉與微投票」。公開首頁沒有社區近況時不再留下空標題。
+
+**定義了什麼**：沒有新需求編號。屬版面與導覽調整；訊息頁仍只給已登入帳戶。
+
+**驗證**：`npm.cmd run typecheck` 0 錯誤；全套 `node tools/test/run.mjs` **55/55 通過**（X01 2/2、10 6/6、20 7/7、21 6/6、22 11/11、30 5/5、31 5/5、32 6/6、40 8/8）。截圖 `.tmp/y-ballots.png`、`y-profile.png`、`z-footer.png`、`z-mobile.png`、`q-poll2.png`。
+
+**改了哪些檔案**：`emvs/client/src/shell/Shell.tsx`、`refresh.css`、`BackHome.tsx`、`pages/HomePage.tsx`、`MessagesPage.tsx`、`BallotsPage.tsx`、`ReadingPages.tsx`、`ProfilePages.tsx`、`PublishPage.tsx`、`ReviewPages.tsx`、`locales/zh-Hant.json`、`locales/en.json`、`tools/test/cases/32-admin.mjs`、`tools/test/cases/40-user.mjs`、`docs/sessions.md`。
+
+**示範資料**：跑 `node tools/demo/prepare.mjs` 重建四場：行政長官 2331、立法會 2332、區議會 2333、微投票 2334；行政長官替身帳戶 3089；公告「2026 年選舉安排」。錄影前不要再建其他場次。
 

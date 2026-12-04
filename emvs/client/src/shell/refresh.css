@@ -981,3 +981,65 @@ label {
 .toolbar-count{margin-left:auto;color:var(--muted);font-size:13px}
 .poll-detail h1 .badge{margin-left:14px;vertical-align:middle;font-size:12px}
 .result-count{margin:8px 0 0;color:var(--muted);font-size:13px}
+
+
+/* 2026-12-04 第二輪：頁腳、個人資料密度、階段色與表決排序 */
+.footer {
+  margin-top: 56px;
+  background: #1f3520;
+  color: #dfe9da;
+}
+.footer .footer-inner { padding: 28px 0; }
+.footer .office-zh { color: #ffffff; }
+.footer .office-en { color: #a9bda3; }
+.footer a, .footer button { color: #cfe0c8; }
+.footer a:hover, .footer button:hover { color: #ffffff; }
+.footer .lang-rule { background: #4a6344; }
+.footer button[aria-pressed="true"] { color: #ffffff; }
+
+.contact-card { max-width: 780px; padding: 32px 36px; }
+.contact-card .section-title { margin: 24px 0 10px; padding-bottom: 8px; font-size: 18px; }
+.profile-facts { gap: 10px; margin: 0 0 14px; }
+.profile-facts div { grid-template-columns: 160px 1fr; padding-bottom: 8px; border-bottom: 1px solid #f2f0ea; }
+.contact-card .btn-secondary { border-color: #cbd7c5; background: #ffffff; color: #2d5a27; font-weight: 600; }
+.contact-card .btn-secondary:hover { border-color: #2d5a27; background: #f2f7ef; }
+
+.badge[data-status="draft"], .badge-draft { background: #efece6; color: #57534e; }
+.badge[data-status="not_started"], .badge-not_started { background: #f6efdd; color: #8a6516; }
+.badge[data-status="candidacy"], .badge-candidacy { background: #e8f1fb; color: #1d4ed8; }
+.badge[data-status="awaiting_confirm"], .badge-awaiting_confirm { background: #fdf0d5; color: #946200; }
+.badge[data-status="voting"], .badge-voting { background: #e4efe0; color: #2d5a27; }
+.badge[data-status="closed"], .badge-closed { background: #f0e8de; color: #7c5a3a; }
+.badge[data-status="ended"], .badge-ended { background: #ece9f5; color: #5b4b8a; }
+.badge[data-status="confirmed"], .badge-confirmed { background: #dfeade; color: #1f4d1a; }
+.badge[data-status="cancelled"], .badge-cancelled { background: #fde8e4; color: #b42318; }
+
+.item-card[data-status="voting"] { border-top-color: #2d5a27; }
+.item-card[data-status="not_started"], .item-card[data-status="candidacy"] { border-top-color: #c9a227; }
+.item-card[data-status="ended"], .item-card[data-status="closed"], .item-card[data-status="confirmed"] { border-top-color: #8b7bb0; }
+
+.list-toolbar { align-items: flex-end; }
+.toolbar-controls { display: flex; align-items: center; gap: 10px; }
+.sort-control { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; }
+.sort-control select { height: 44px; min-width: 150px; padding: 0 12px; border: 1px solid #d8ddd4; border-radius: 10px; background: #fff; color: #1f2937; }
+.list-summary { margin: 0; color: #6b7280; font-size: 14px; }
+.browse-all { margin: -4px 0 14px; text-align: right; }
+@media (max-width: 720px) {
+  .toolbar-controls { width: 100%; flex-wrap: wrap; }
+  .sort-control { width: 100%; justify-content: space-between; }
+  .sort-control select { flex: 1; }
+  .contact-card { padding: 24px 20px; }
+  .profile-facts div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+.sort-control > span { white-space: nowrap; }
+.poll-detail h1 .badge { margin-left: 12px; vertical-align: middle; }
+
+.profile-facts { gap: 8px; }
+.profile-facts div { padding-bottom: 5px; }
+.contact-card .section-title { margin: 20px 0 8px; }
+.contact-card .btn-secondary { background: #edf4e9; border-color: #b9cbb2; padding: 9px 16px; }
+.status-line { display: inline-block; margin: 4px 0 10px; padding: 4px 12px; border-radius: 999px; background: #e9f0e5; color: #3f5a38; font-size: 13px; }
+
+.footer .languages button { color: #cfe0c8; }
+.footer .languages button[aria-pressed="true"] { color: #ffffff; }

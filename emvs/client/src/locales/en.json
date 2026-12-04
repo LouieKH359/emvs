@@ -627,5 +627,12 @@
   "ballotSearchPlaceholder": "Search polls",
   "ballotEmpty": "No polls match.",
   "back": "Back",
-  "moduleHome": "Return to the public home page for notices and polls."
+  "moduleHome": "Return to the public home page for notices and polls.",
+  "ballotSortLabel": "Sort",
+  "ballotSortStatus": "By status",
+  "ballotSortClosing": "By voting time",
+  "ballotSortName": "By name",
+  "ballotBrowseAll": "Browse all polls",
+  "totalsAfterVoting": "Totals will be published after voting closes.",
+  "voteNotStarted": "Voting has not started yet."
 }

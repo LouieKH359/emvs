@@ -627,5 +627,12 @@
   "ballotSearchPlaceholder": "搜尋場次名稱",
   "ballotEmpty": "沒有符合的場次。",
   "back": "返回",
-  "moduleHome": "回到公開首頁，查看公告與場次。"
+  "moduleHome": "回到公開首頁，查看公告與場次。",
+  "ballotSortLabel": "排序",
+  "ballotSortStatus": "按狀態分組",
+  "ballotSortClosing": "按投票時間",
+  "ballotSortName": "按名稱",
+  "ballotBrowseAll": "瀏覽全部選舉",
+  "totalsAfterVoting": "投票結束後公布合計。",
+  "voteNotStarted": "投票尚未開始。"
 }

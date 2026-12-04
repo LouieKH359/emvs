@@ -287,9 +287,9 @@ export const cases = [
 
       await s.page.getByRole("button", { name: "進入主頁", exact: true }).click();
       await s.page.waitForURL("**/ballots", { timeout: 10000 });
-      await waitText(s, "表決列表");
+      await waitText(s, "我的表決");
       const landing = await s.bodyText();
-      t.check("做完時人在表決列表", landing.includes("表決列表"), landing.slice(0, 300));
+      t.check("做完時人在表決列表", landing.includes("我的表決"), landing.slice(0, 300));
 
       const who = await s.api("GET", "/api/v1/session");
       t.check(
@@ -346,8 +346,8 @@ export const cases = [
 
       // 原本那一頁輪詢到已登入，會自己跳到表決列表。
       await s.page.waitForURL("**/ballots", { timeout: 20000 });
-      await waitText(s, "表決列表");
-      t.check("智方便確認後已經登入", (await s.bodyText()).includes("表決列表"));
+      await waitText(s, "我的表決");
+      t.check("智方便確認後已經登入", (await s.bodyText()).includes("我的表決"));
 
       // 從表決列表按「參與投票」。
       await s.page.locator(`a[href="/polls/${pollId}/verify"]`).first().click();

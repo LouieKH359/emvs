@@ -185,7 +185,6 @@ export function PollPage() {
   const { t, i18n } = useTranslation();
   const [poll, setPoll] = useState<PublicPollDetail | null>(null);
   const [totals, setTotals] = useState<PollTotals | null>(null);
-  const [totalsBlocked, setTotalsBlocked] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
@@ -199,7 +198,6 @@ export function PollPage() {
   useEffect(() => {
     // 換場次時先把上一場的合計清掉，免得短暫顯示別場的數字。
     setTotals(null);
-    setTotalsBlocked(false);
     void fetch(`/api/v1/polls/${id}`)
       .then((response) => (response.ok ? response.json() : null))
       .then((body: PublicPollDetail | null) => setPoll(body));
@@ -209,16 +207,18 @@ export function PollPage() {
         setTotals((await response.json()) as PollTotals);
         return;
       }
-      if (response.status === 403) setTotalsBlocked(true);
     });
   }, [id]);
 
   if (!poll) return <p>{t("emptyPolls")}</p>;
   return (
     <article className="card poll-detail">
+      <p className="page-back">
+        <Link to={signedIn ? "/ballots" : "/polls"}>← {t("backList")}</Link>
+      </p>
       <h1>
         {pick(i18n.language, poll.titleZh, poll.titleEn)}
-        <span className={poll.status === "voting" ? "badge badge-voting" : "badge"}>
+        <span className="badge" data-status={poll.status}>
           {t(`status.${poll.status}`)}
         </span>
       </h1>
@@ -293,42 +293,42 @@ export function PollPage() {
           </ul>
         </div>
       ) : null}
-      {totals ? (
+      {["closed", "ended", "confirmed"].includes(poll.status) ? (
         <div className="summary-box">
           <h2>{t("totals")}</h2>
-        {totals ? (
-          <>
-            <table className="audit-table">
-              <thead>
-                <tr>
-                  <th>{t("totalsOption")}</th>
-                  <th>{t(totals.display === "percent" ? "totalsPercent" : "totalsCount")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {totals.options.map((option) => (
-                  <tr key={option.optionId}>
-                    <td>{pick(i18n.language, option.nameZh ?? option.nameEn, option.nameEn)}</td>
-                    <td>
-                      {totals.display === "percent"
-                        ? sharePercent(option.count, totals.totalBallots)
-                        : option.count}
-                    </td>
+          {totals ? (
+            <>
+              <table className="audit-table">
+                <thead>
+                  <tr>
+                    <th>{t("totalsOption")}</th>
+                    <th>{t(totals.display === "percent" ? "totalsPercent" : "totalsCount")}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="meta">
-              {t("totalsBallots")}: {totals.totalBallots}
-            </p>
-            {totals.published ? null : <p className="meta">{t("totalsUnpublishedHint")}</p>}
-          </>
-        ) : totalsBlocked ? (
-          <p className="meta">{t("totalsNotPublished")}</p>
-        ) : null}
-      </div>
-      ) : poll.status !== "not_started" ? (
-        <p className="empty-note">{t("totalsNotPublished")}</p>
+                </thead>
+                <tbody>
+                  {totals.options.map((option) => (
+                    <tr key={option.optionId}>
+                      <td>{pick(i18n.language, option.nameZh ?? option.nameEn, option.nameEn)}</td>
+                      <td>
+                        {totals.display === "percent"
+                          ? sharePercent(option.count, totals.totalBallots)
+                          : option.count}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="meta">
+                {t("totalsBallots")}: {totals.totalBallots}
+              </p>
+              {totals.published ? null : <p className="meta">{t("totalsUnpublishedHint")}</p>}
+            </>
+          ) : (
+            <p className="meta">{t("totalsNotPublished")}</p>
+          )}
+        </div>
+      ) : poll.status === "voting" ? (
+        <p className="empty-note">{t("totalsAfterVoting")}</p>
       ) : null}
       {!signedIn && poll.status === "voting" ? <p className="meta">{t("signInRequired")}</p> : null}
       <div className="row-actions">
@@ -345,8 +345,11 @@ export function PollPage() {
         {poll.status === "voting" && poll.votedAt ? (
           <span className="meta">{t("youVotedHint")}</span>
         ) : null}
-        {!poll.votedAt && poll.status !== "voting" ? (
+        {!poll.votedAt && ["closed", "ended", "confirmed", "cancelled"].includes(poll.status) ? (
           <span className="meta">{t("voteClosedHint")}</span>
+        ) : null}
+        {!poll.votedAt && poll.status === "not_started" ? (
+          <span className="meta">{t("voteNotStarted")}</span>
         ) : null}
         {signedIn &&
         poll.category !== "micro_poll" &&
@@ -359,11 +362,6 @@ export function PollPage() {
           </Link>
         ) : null}
       </div>
-      <p className="meta">
-        <Link className="more" to="/polls">
-          {t("backList")}
-        </Link>
-      </p>
     </article>
   );
 }

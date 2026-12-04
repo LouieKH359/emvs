@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { BackHome } from "../shell/BackHome";
 
 type Item = {
   id: string;
@@ -32,15 +34,21 @@ export function MessagesPage() {
   const [inbox, setInbox] = useState<Inbox | null>(null);
   const [failed, setFailed] = useState(false);
   const language = i18n.language;
+  const navigate = useNavigate();
 
   useEffect(() => {
     let live = true;
     void fetch("/api/v1/messages", { credentials: "include" })
       .then((response) => {
+        if (response.status === 401) {
+          navigate("/sign-in", { replace: true });
+          return null;
+        }
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<Inbox>;
       })
       .then((body) => {
+        if (!body || !live) return;
         if (!live) return;
         setInbox(body);
         void fetch("/api/v1/messages/read", {
@@ -77,6 +85,7 @@ export function MessagesPage() {
 
   return (
     <article className="card inbox-card">
+      <BackHome />
       <h1>{t("messages")}</h1>
       <p className="page-lead">{t("messagesLead")}</p>
 

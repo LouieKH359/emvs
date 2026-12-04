@@ -225,24 +225,26 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-section">
-        <div className="home-section-head">
-          <h2>{t("updates")}</h2>
-          <Link to="/updates">{t("viewAll")}</Link>
-        </div>
-        <div className="grid-list">
-          {feed?.updates.slice(0, 6).map((update) => (
-            <Link className="item-card" key={`update-${update.id}`} to={`/updates/${update.id}`}>
-              <div>
-                <span className="badge">{pick(language, update.districtZh ?? "", update.districtEn ?? "")}</span>
-                <span className="item-title">{pick(language, update.titleZh, update.titleEn)}</span>
-                <span className="item-desc">{pick(language, update.bodyZh, update.bodyEn)}</span>
-              </div>
-              <span className="more">{t("readMore")}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {feed?.updates.length ? (
+        <section className="home-section">
+          <div className="home-section-head">
+            <h2>{t("updates")}</h2>
+            <Link to="/updates">{t("viewAll")}</Link>
+          </div>
+          <div className="grid-list">
+            {feed.updates.slice(0, 6).map((update) => (
+              <Link className="item-card" key={`update-${update.id}`} to={`/updates/${update.id}`}>
+                <div>
+                  <span className="badge">{pick(language, update.districtZh ?? "", update.districtEn ?? "")}</span>
+                  <span className="item-title">{pick(language, update.titleZh, update.titleEn)}</span>
+                  <span className="item-desc">{pick(language, update.bodyZh, update.bodyEn)}</span>
+                </div>
+                <span className="more">{t("readMore")}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

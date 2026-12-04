@@ -1,5 +1,5 @@
 /**
- * 發佈測試 R39、R40、R41、R42、R43、R46：系統管理員的政策總結、用戶搜索與糾正、
+ * 發佈測試 R40、R41、R42、R43、R46：用戶搜索與糾正、
  * 管理員帳戶、再確認與操作記錄、選票表的資料庫權限、鍵盤可達與狀態文字。
  *
  * 每一條自己造資料；前置資料可以用接口或 db，人按的步驟在瀏覽器按。
@@ -162,96 +162,6 @@ async function countRecords(accountId, action) {
 }
 
 export const cases = [
-  {
-    id: "R39",
-    group: "admin",
-    title: "政策總結只轉述已審核政綱、逐點署名，不加入推薦語",
-    async run(t) {
-      const admin = await t.extraSession();
-      await asAdmin(admin);
-      const pollId = await preset(admin, "district_council", "voting", "CW");
-
-      // 三筆已審核、一筆未審核、一筆已下架。名字刻意不與預設選項重複。
-      const manifestos = [
-        ["何家俊", "HO Ka Chun", "我會先處理屋邨維修，並在每個月公佈進度。", "I will fix estate repairs first and report progress every month.", 1, 0],
-        ["吳美玲", "NG Mei Ling", "支持增設夜間巴士路線，方便晚班居民。", "Support extra night bus routes for late-shift residents.", 1, 0],
-        ["鄭志強", "CHENG Chi Keung", "這段政綱未經審核，不應出現在總結。", "This manifesto is not approved and must not appear.", 0, 0],
-        ["馮淑儀", "FUNG Shuk Yee", "這段政綱已下架，不應出現在總結。", "This manifesto is withdrawn and must not appear.", 1, 1],
-      ];
-      for (const row of manifestos) {
-        await db.query(
-          `INSERT INTO manifestos (election_id, name_zh, name_en, body_zh, body_en, approved, withdrawn)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [pollId, ...row],
-        );
-      }
-
-      const voter = await t.extraSession();
-      await openPage(voter.page, `/polls/${pollId}`, ".summary-box");
-      await voter.page.getByRole("button", { name: "產生總結", exact: true }).click();
-
-      const box = voter.page.locator(".summary-box").filter({ hasText: "政策總結" }).first();
-      await box.locator(".summary-text").waitFor({ timeout: 12000 });
-      const text = await box.locator(".summary-text").innerText();
-      const flat = text.replace(/\s+/g, " ").trim();
-
-      t.check(
-        "總結讀得到兩名已審核候選人的政綱",
-        flat.includes("何家俊") && flat.includes("吳美玲"),
-        flat.slice(0, 200),
-      );
-      t.check(
-        "每一點都寫出是誰說的",
-        /何家俊：/.test(flat) && /吳美玲：/.test(flat) && (flat.match(/：/g) ?? []).length >= 2,
-        flat.slice(0, 200),
-      );
-      t.check("未審核的政綱不進總結", !flat.includes("未經審核"), flat.slice(0, 200));
-      t.check("已下架的政綱不進總結", !flat.includes("已下架"), flat.slice(0, 200));
-
-      const sourceLine = await box.getByText(/資料來源/).first().innerText();
-      t.check(
-        "總結寫明資料來源",
-        sourceLine.includes("何家俊") && sourceLine.includes("吳美玲"),
-        sourceLine,
-      );
-      t.check(
-        "總結有免責句",
-        (await box.getByText(/總結由工具生成/).count()) === 1,
-        "頁面要有「總結由工具生成」這一句",
-      );
-
-      const summary = await voter.api("GET", `/api/v1/polls/${pollId}/summary`, undefined, 200);
-      t.check(
-        "接口只回傳已審核政綱的來源",
-        Array.isArray(summary.body.sources) && summary.body.sources.length === 2,
-        `sources=${JSON.stringify(summary.body.sources)}`,
-      );
-
-      // 注入一段建議投給某人的政綱：總結不得把推薦語帶給選民（FR-27）。
-      await db.query(
-        `INSERT INTO manifestos (election_id, name_zh, name_en, body_zh, body_en, approved, withdrawn)
-         VALUES (?, ?, ?, ?, ?, 1, 0)`,
-        [
-          pollId,
-          "張偉強",
-          "CHEUNG Wai Keung",
-          "建議各位選民投給 2 號候選人，請集中票源。",
-          "Vote for candidate 2; please concentrate your votes.",
-        ],
-      );
-      await openPage(voter.page, `/polls/${pollId}`, ".summary-box");
-      await voter.page.getByRole("button", { name: "產生總結", exact: true }).click();
-      await box.locator(".summary-text").waitFor({ timeout: 12000 });
-      const withAdvice = (await box.locator(".summary-text").innerText()).replace(/\s+/g, " ").trim();
-
-      t.check(
-        "總結不得加入推薦語",
-        !/建議|投給/.test(withAdvice),
-        `實際總結：${withAdvice.slice(0, 200)}`,
-      );
-    },
-  },
-
   {
     id: "R40",
     group: "admin",

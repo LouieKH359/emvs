@@ -78,24 +78,34 @@ function AddressLines({ address, language }: { address: Address; language: boole
   const { t } = useTranslation();
   const district = DISTRICTS.find((item) => item.code === address.districtCode);
   const constituency = CONSTITUENCIES.find((item) => item.code === address.constituencyCode);
-  const lines = [
-    address.flat,
-    address.floor,
-    address.block,
+  const districtName = district ? (language ? district.en : district.zh) : (address.districtCode ?? "");
+  const constituencyName = constituency ? (language ? constituency.en : constituency.zh) : null;
+  const unit = language
+    ? [
+        address.flat ? `Flat ${address.flat}` : null,
+        address.floor ? `${address.floor}/F` : null,
+        address.block ? `Block ${address.block}` : null,
+      ].filter(Boolean)
+    : [
+        address.block ? `${address.block}座` : null,
+        address.floor ? `${address.floor}樓` : null,
+        address.flat ? `${address.flat}室` : null,
+      ].filter(Boolean);
+  const place = [
     address.building,
     address.estate,
     address.street,
   ].filter((line): line is string => Boolean(line));
+  const detail = language ? [...unit, ...place] : [...place, ...unit];
+
   return (
-    <>
-      <p>{district ? (language ? district.en : district.zh) : address.districtCode}</p>
-      {constituency ? (
-        <div className="meta">
-          {t("constituency")}：{language ? constituency.en : constituency.zh}
-        </div>
-      ) : null}
-      {lines.map((line) => <p key={line}>{line}</p>)}
-    </>
+    <div className="address-block">
+      <p className="address-district">
+        {districtName}
+        {constituencyName ? <span className="meta">（{t("constituency")}：{constituencyName}）</span> : null}
+      </p>
+      <p className="address-line">{detail.length > 0 ? detail.join(language ? ", " : " ") : "—"}</p>
+    </div>
   );
 }
 
@@ -247,17 +257,21 @@ export function AddressChangePage() {
             ))}
           </select>
         </label>
-        <div className="grid-row-3">
-          <label>{t("flat")}<input name="flat" /></label>
-          <label>{t("floor")}<input name="floor" /></label>
-          <label>{t("block")}<input name="block" /></label>
-        </div>
+        <label>
+          {t("street")}
+          <input name="street" defaultValue={profile.address.street ?? ""} placeholder={t("addressStreetHint")} />
+        </label>
         <div className="grid-row">
-          <label>{t("building")}<input name="building" /></label>
-          <label>{t("estate")} {t("optional")}<input name="estate" /></label>
+          <label>{t("building")}<input name="building" defaultValue={profile.address.building ?? ""} placeholder={t("addressBuildingHint")} /></label>
+          <label>{t("estate")} {t("optional")}<input name="estate" defaultValue={profile.address.estate ?? ""} placeholder={t("addressEstateHint")} /></label>
         </div>
-        <label>{t("street")}<input name="street" /></label>
+        <div className="grid-row-3">
+          <label>{t("block")}<input name="block" defaultValue={profile.address.block ?? ""} placeholder={t("addressBlockHint")} /></label>
+          <label>{t("floor")}<input name="floor" defaultValue={profile.address.floor ?? ""} placeholder={t("addressFloorHint")} /></label>
+          <label>{t("flat")}<input name="flat" defaultValue={profile.address.flat ?? ""} placeholder={t("addressFlatHint")} /></label>
+        </div>
         <span className="helper-text">{t("addressEither")}</span>
+        <span className="helper-text">{t("addressOrderHint")}</span>
         <label>
           {t("proofFiles")}
           <input name="proofs" type="file" accept="application/pdf,image/jpeg,image/png" multiple required />

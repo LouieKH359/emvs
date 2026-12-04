@@ -17,6 +17,7 @@ import { signInRouter } from "./routes/signIn.js";
 import { consoleRouter } from "./console/router.js";
 import { healthRouter } from "./routes/health.js";
 import { humanCheckRouter } from "./routes/humanCheck.js";
+import { messagesRouter } from "./routes/messages.js";
 import { pollTotalsRouter } from "./routes/pollTotals.js";
 import { publicRouter } from "./routes/public.js";
 
@@ -43,6 +44,7 @@ app.use("/api/v1", candidacyRouter);
   app.use("/api/v1", profileRouter);
   app.use("/api/v1", registrationCheckRouter);
   app.use("/api/v1", reviewRouter);
+  app.use("/api/v1", messagesRouter);
 app.use("/api/v1", publisherRouter);
 app.use("/api/v1", adminContentRouter);
 app.use("/api/v1", adminAccountsRouter);

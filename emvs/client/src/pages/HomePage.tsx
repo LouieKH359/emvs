@@ -53,6 +53,7 @@ export function HomePage() {
           <Module to="/admin/users" title={t("deskUsers")} text={t("moduleUsers")} />
           <Module to="/admin/accounts" title={t("deskAccounts")} text={t("moduleAdminAccounts")} />
           <Module to="/admin/records" title={t("deskRecords")} text={t("moduleRecords")} />
+          <Module to="/messages" title={t("messages")} text={t("moduleMessages")} />
           <Module to="/admin/checks" title={t("deskChecks")} text={t("moduleChecksDesk")} />
           <Module to="/admin/reviews" title={t("deskReviews")} text={t("moduleReviews")} />
           <Module to="/admin/registration-check" title={t("checkTitle")} text={t("publishCheckLead")} />
@@ -76,6 +77,7 @@ export function HomePage() {
           <Module to="/announcements" title={t("notices")} text={t("moduleNotices")} />
           <Module to="/updates" title={t("updates")} text={t("moduleUpdates")} />
           <Module to="/polls" title={t("polls")} text={t("modulePolls")} />
+          <Module to="/messages" title={t("messages")} text={t("moduleMessages")} />
         </div>
       </div>
     );

@@ -126,6 +126,7 @@ export function Shell() {
                       <NavLink className="nav-link" to="/admin/users">{t("deskUsers")}</NavLink>
                       <NavLink className="nav-link" to="/admin/accounts">{t("deskAccounts")}</NavLink>
                       <NavLink className="nav-link" to="/admin/records">{t("deskRecords")}</NavLink>
+                      <NavLink className="nav-link" to="/messages">{t("navMessages")}</NavLink>
                     </span>
                     <span className="nav-split" aria-hidden="true" />
                     <NavLink className="nav-link nav-review" to="/reviews">
@@ -140,6 +141,7 @@ export function Shell() {
                       <NavLink className="nav-link" to="/announcements">{t("notices")}</NavLink>
                       <NavLink className="nav-link" to="/updates">{t("updates")}</NavLink>
                       <NavLink className="nav-link" to="/polls">{t("polls")}</NavLink>
+                      <NavLink className="nav-link" to="/messages">{t("navMessages")}</NavLink>
                       {publisher ? (
                         <NavLink className="nav-link" to="/publish">{t("navPublish")}</NavLink>
                       ) : null}

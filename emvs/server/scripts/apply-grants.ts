@@ -18,6 +18,8 @@ const MUTABLE = [
   "community_updates",
   "election_assignments",
   "elections",
+  "account_messages",
+  "message_reads",
   "iam_smart_challenges",
   "manifestos",
   "name_changes",

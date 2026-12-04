@@ -17,6 +17,7 @@ import { BallotsPage } from "./pages/BallotsPage";import { BallotPage, MyChoiceP
 import { CheckPage, PublishCheckPage } from "./pages/CheckPages";
 import { HomePage } from "./pages/HomePage";
 import { HumanCheckPage } from "./pages/HumanCheckPage";
+import { MessagesPage } from "./pages/MessagesPage";
 import { NoticeListPage, NoticePage, PollListPage, PollPage, UpdateListPage, UpdatePage } from "./pages/ReadingPages";
 import { IamBindPage } from "./pages/IamBindPage";
 import { IamConfirmPage, IamProfilePage, IamSmartPage } from "./pages/IamSmartPages";
@@ -45,6 +46,7 @@ export function App() {
           <Route path="polls/:id/verify" element={<HumanCheckPage />} />
           <Route path="polls/:id/vote" element={<BallotPage />} />
           <Route path="polls/:id/my-choice" element={<MyChoicePage />} />
+          <Route path="messages" element={<MessagesPage />} />
           <Route path="register" element={<RegisterPage />} />
           <Route path="sign-in" element={<SignInPage />} />
           <Route path="iam-smart" element={<IamSmartPage />} />

@@ -14,6 +14,7 @@ import type {
 } from "@emvs/shared";
 import { constituencyByCode, constituenciesOfDistrict, districtByCode, REVIEW_LEVEL, reasonByCode } from "@emvs/shared";
 import { pool } from "../db/pool.js";
+import { notifyReviewDecision } from "./messages.js";
 
 /** 審核人員能處理到哪一級；系統管理員按 FR-28 直接審全部，當三級用。 */
 export async function reviewerLevel(session: {
@@ -601,6 +602,14 @@ export async function decideReview(
         `${parsedKind === "name" ? "Name" : "Address"} application #${id}: ${input.action}`,
       ],
     );
+    await notifyReviewDecision(
+      connection,
+      parsedKind,
+      accountId,
+      input.action,
+      input.reasons,
+      input.note,
+    );
     await connection.commit();
     return { ok: true };
   } catch (error) {
@@ -786,6 +795,14 @@ async function decideCandidacy(
         `Candidacy application #${id}: ${input.action}`,
       ],
     );
+    await notifyReviewDecision(
+      connection,
+      "candidacy",
+      Number(accountId),
+      input.action,
+      input.reasons,
+      input.note,
+    );
     await connection.commit();
     return { ok: true };
   } catch (error) {
@@ -891,6 +908,14 @@ async function decideUpdate(
         `Community update #${id}: ${input.action}`,
       ],
     );
+    await notifyReviewDecision(
+      connection,
+      "update",
+      Number(accountId),
+      input.action,
+      input.reasons,
+      input.note,
+    );
     await connection.commit();
     return { ok: true };
   } catch (error) {
@@ -977,6 +1002,14 @@ async function decidePollText(
         `微投票文字 #${id}：${input.action === "approved" ? "通過" : input.action === "returned" ? "退回" : "拒絕"}`,
         `Micro-poll text #${id}: ${input.action}`,
       ],
+    );
+    await notifyReviewDecision(
+      connection,
+      "poll_text",
+      Number(accountId),
+      input.action,
+      input.reasons,
+      input.note,
     );
     await connection.commit();
     return { ok: true };

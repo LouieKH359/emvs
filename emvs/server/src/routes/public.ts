@@ -1,7 +1,6 @@
 import { Router } from "express";
 import type { ApiErrorBody } from "@emvs/shared";
 import { readHome, readNotice, readPoll, readUpdate } from "../services/publicContent.js";
-import { buildPolicySummary } from "../services/policySummary.js";
 
 export const publicRouter = Router();
 
@@ -36,15 +35,6 @@ publicRouter.get("/updates/:id", async (request, response) => {
     return;
   }
   response.json(update);
-});
-
-publicRouter.get("/polls/:id/summary", async (request, response) => {
-  const summary = await buildPolicySummary(request.params.id);
-  if (!summary) {
-    response.status(404).json(notFound);
-    return;
-  }
-  response.json(summary);
 });
 
 publicRouter.get("/polls/:id", async (request, response) => {

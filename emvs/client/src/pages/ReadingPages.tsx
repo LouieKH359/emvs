@@ -186,22 +186,7 @@ export function PollPage() {
   const [poll, setPoll] = useState<PublicPollDetail | null>(null);
   const [totals, setTotals] = useState<PollTotals | null>(null);
   const [totalsBlocked, setTotalsBlocked] = useState(false);
-  const [summary, setSummary] = useState<{
-    engine: string;
-    summaryZh: string;
-    summaryEn: string;
-    sources: { nameZh: string | null; nameEn: string }[];
-  } | null>(null);
-  const [summaryBusy, setSummaryBusy] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
-
-  const loadSummary = async () => {
-    setSummaryBusy(true);
-    const response = await fetch(`/api/v1/polls/${id}/summary`);
-    setSummaryBusy(false);
-    if (!response.ok) return;
-    setSummary(await response.json());
-  };
 
   useEffect(() => {
     void fetch("/api/v1/session", { credentials: "include" })
@@ -336,32 +321,6 @@ export function PollPage() {
         ) : totalsBlocked ? (
           <p className="meta">{t("totalsNotPublished")}</p>
         ) : null}
-      </div>
-      <div className="summary-box">
-        <h2>{t("summaryTitle")}</h2>
-        <p className="meta">{t("summaryLead")}</p>
-        {summary ? (
-          summary.summaryZh ? (
-            <>
-              <p className="summary-text">
-                {pick(i18n.language, summary.summaryZh, summary.summaryEn)}
-              </p>
-              <p className="meta">
-                {t("summarySources")}:{" "}
-                {summary.sources
-                  .map((item) => pick(i18n.language, item.nameZh ?? item.nameEn, item.nameEn))
-                  .join("、")}
-              </p>
-              <p className="meta">{t("summaryDisclaimer")}</p>
-            </>
-          ) : (
-            <p className="meta">{t("summaryEmpty")}</p>
-          )
-        ) : (
-          <button type="button" className="btn-secondary" onClick={() => void loadSummary()} disabled={summaryBusy}>
-            {summaryBusy ? t("loading") : t("summaryGenerate")}
-          </button>
-        )}
       </div>
       {signedIn ? null : <p className="meta">{t("signInRequired")}</p>}
       <div className="row-actions">

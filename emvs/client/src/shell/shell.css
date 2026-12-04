@@ -1536,3 +1536,57 @@ a {
     font-size: 14px;
   }
 }
+
+
+.address-block {
+  margin: 0 0 14px;
+}
+.address-block .address-district {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+.address-block .address-line {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.inbox {
+  max-width: 760px;
+}
+
+.inbox-section {
+  margin-top: 28px;
+}
+
+.inbox-section h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.inbox-item {
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid #dde3d9;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inbox-date {
+  display: block;
+  margin-top: 4px;
+  color: #6b7269;
+  font-size: 13px;
+}
+
+.inbox-body {
+  margin: 8px 0 0;
+  white-space: pre-line;
+  line-height: 1.6;
+}

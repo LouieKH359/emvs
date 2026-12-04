@@ -29,9 +29,6 @@ const envSchema = z.object({
   ADMIN_ACCOUNT: z.string().min(1).default("admin"),
   ADMIN_PASSWORD: z.string().min(8).default("Admin123!"),
   MYSQL_ROOT_PASSWORD: z.string().optional(),
-  POLICY_MODEL_URL: z.string().optional(),
-  POLICY_MODEL_KEY: z.string().optional(),
-  POLICY_MODEL_NAME: z.string().default("gpt-4o-mini"),
   PUBLIC_ORIGINS: z.string().optional(),
 });
 
@@ -63,8 +60,5 @@ export const env = {
   adminAccount: parsed.data.ADMIN_ACCOUNT,
   adminPassword: parsed.data.ADMIN_PASSWORD,
   rootPassword: parsed.data.MYSQL_ROOT_PASSWORD,
-  policyModelUrl: parsed.data.POLICY_MODEL_URL,
-  policyModelKey: parsed.data.POLICY_MODEL_KEY,
-  policyModelName: parsed.data.POLICY_MODEL_NAME,
   publicOrigins: parseOrigins(parsed.data.PUBLIC_ORIGINS),
 };

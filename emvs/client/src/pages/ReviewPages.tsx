@@ -82,9 +82,6 @@ export function ReviewQueuePage() {
       {error ? <p className="form-error">{error}</p> : null}
       {summary ? (
         <>
-          <p className="meta">
-            {t("reviewLevelBanner", { level: summary.level })}
-          </p>
           <div className="grid-list">
             {KINDS.map((item) => {
               const count = summary.counts[item.kind] ?? 0;

@@ -149,18 +149,16 @@ export function Shell() {
                       {account ? (
                         <NavLink className="nav-link" to="/messages">{t("navMessages")}</NavLink>
                       ) : null}
-                      {publisher ? (
-                        <NavLink className="nav-link" to="/publish">{t("navPublish")}</NavLink>
-                      ) : null}
                     </span>
-                    {account && (account.group.level ?? 0) >= 1 ? (
-                      <>
-                        <span className="nav-split" aria-hidden="true" />
-                        <NavLink className="nav-link nav-review" to="/reviews">
-                          {t("deskReviews")}
-                          {pending > 0 ? <span className="nav-count">{pending}</span> : null}
-                        </NavLink>
-                      </>
+                    {publisher || canReview ? <span className="nav-split" aria-hidden="true" /> : null}
+                    {publisher ? (
+                      <NavLink className="nav-link nav-publish" to="/publish">{t("navPublish")}</NavLink>
+                    ) : null}
+                    {account && canReview ? (
+                      <NavLink className="nav-link nav-review" to="/reviews">
+                        {t("deskReviews")}
+                        {pending > 0 ? <span className="nav-count">{pending}</span> : null}
+                      </NavLink>
                     ) : null}
                   </>
                 )}

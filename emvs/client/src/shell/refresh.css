@@ -106,6 +106,20 @@ p {
   box-shadow: inset 0 -2px 0 var(--green);
 }
 
+.nav-link.nav-publish {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.nav-link.nav-publish:hover {
+  color: var(--green-deep);
+}
+
+.nav-link.nav-publish[aria-current="page"] {
+  color: var(--green-deep);
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+
 .account-name {
   font-weight: 600;
 }

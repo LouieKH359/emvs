@@ -7,7 +7,7 @@ import type {
   PublisherPollView,
   UpdateView,
 } from "@emvs/shared";
-import { DISTRICTS, districtByCode } from "@emvs/shared";
+import { DISTRICTS } from "@emvs/shared";
 import { pick, formatWhen } from "../text";
 import { BackHome } from "../shell/BackHome";
 
@@ -15,13 +15,6 @@ type Publisher = {
   group: string;
   districtCode: string | null;
   paused: boolean;
-};
-
-const GROUP_LABEL: Record<string, string> = {
-  chief_executive: "groupChiefExecutive",
-  legislative_council: "groupLegislativeCouncil",
-  government_official: "groupGovernmentOfficial",
-  district_councilor: "groupDistrictCouncilor",
 };
 
 const UPDATE_STATUS: Record<string, string> = {
@@ -186,17 +179,13 @@ export function PublishPage() {
   }
 
   const districtLocked = publisher.group === "district_councilor";
-  const ownDistrict = publisher.districtCode ? districtByCode(publisher.districtCode) : null;
 
   return (
     <div className="publish-page">
       <BackHome />
       <header className="page-head">
         <h1>{t("publishTitle")}</h1>
-        <p>
-          {t("publishLead")} · {t(GROUP_LABEL[publisher.group] ?? "groupGeneral")}
-          {ownDistrict ? ` · ${pick(language, ownDistrict.zh, ownDistrict.en)}` : ""}
-        </p>
+        <p>{t("publishLead")}</p>
       </header>
 
       {publisher.paused ? <p className="form-error">{t("publishPaused")}</p> : null}

@@ -14,7 +14,7 @@ OLE 頁面明確寫了 **Multiple submission is NOT allowed**，所以每人只�
 ## 二、報告 PDF 已核對
 
 - 第一行：`GitHub: https://github.com/LouieKH359/emvs`
-- 正文 994 詞（連標題與章節標題；課程上限 1000 詞，源代碼不計）
+- 正文 998 詞（連標題與章節標題；課程上限 1000 詞，源代碼不計）
 - A4，3 頁，頁腳有頁碼
 - 內容覆蓋：需求、設計、實現、測試、演化、安裝與運行
 - 執行方式：`docker compose up --build`，開 <http://localhost:8080>；或雙擊 `start.cmd`

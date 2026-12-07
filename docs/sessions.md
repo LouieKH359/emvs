@@ -1851,3 +1851,15 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **驗證**：`report/project-report.md` 994 詞（連標題，課程上限 1000）；PDF 三頁，第一行與頁碼正常；最後一次全套測試 55/55。
 
 **改了哪些檔案**：`report/project-report.md`、`submission/COMP3500SEF_Group48_Project_Report.pdf`、`submission/SUBMISSION.md`、`README.md`、`README.zh-Hant.md`、`docs/sessions.md`。
+
+## S-173 2026-12-08 報告與個人 logbook 補強
+
+**主人講**：做了這麼多東西，看看報告和 logbook 有沒有值得補寫的地方。
+
+**做了什麼**：報告正文由 994 詞補到 998 詞，把「25 個向前遷移」與「資格名單」寫成可核對的事實；不改結構、不加形容詞。個人 logbook 在 repo 外補強：加入 71 條需求、25 個遷移、55 條驗收、三個容器等規模，補上投票資格、確認參選人、頁面時限與兩次逾時鎖，12 月 8 日條目加入 170 多條會話記錄，反思加入「草稿變便宜後，選擇與核對才是難點」，最後加一張「Evidence from the final build」表。報告與 logbook 的 PDF 都已重新輸出並逐頁檢查。
+
+**定義了什麼**：沒有新需求；只把已完成的事實寫得更具體，避免為了字數加入未經驗證的內容。個人 logbook 仍留在 `D:\Study\EMVS-logbook`，不進倉庫。
+
+**驗證**：`report/project-report.md` 998 詞；PDF 三頁，第一行 GitHub、頁碼正常；logbook 四頁（封面加三頁），表格與分頁正常；封面仍保留姓名與學號佔位，交前由主人填寫。
+
+**改了哪些檔案**：`report/project-report.md`、`submission/COMP3500SEF_Group48_Project_Report.pdf`、`submission/SUBMISSION.md`、`docs/sessions.md`。

@@ -6,7 +6,7 @@ GitHub: https://github.com/LouieKH359/emvs
 
 ## 1. Introduction
 
-EMVS is a web system for Hong Kong public elections: the Chief Executive, Legislative Council and District Council elections, plus community micro-polls opened by District Councillors. Voters sign in with iAM Smart or an HKID and password, pass registration checks, cast a ballot, and review their own choice after confirming the last four HKID characters. Reviewers handle name, address, candidacy and publishing applications. Administrators configure polls, confirm candidates, publish results and read an append-only log. The interface is bilingual in Chinese and English.
+EMVS is a web system for Hong Kong public elections: the Chief Executive, Legislative Council and District Council elections, plus community micro-polls opened by District Councillors. Voters sign in with iAM Smart or an HKID and password, pass registration checks, cast a ballot, and review their own choice after confirming the last four HKID characters. Reviewers handle name, address, candidacy and publishing applications. Administrators configure polls, confirm candidates, publish results and read an append-only log. The interface is bilingual in Traditional Chinese and English.
 
 It ships with reproducible setup: `docker compose up --build` starts MySQL, the API and an nginx-served web app at `http://localhost:8080`; `start.cmd` runs the development stack. The README covers both.
 
@@ -36,13 +36,13 @@ The domain model centres on `accounts`, `elections`, `poll_options`, `ballots`, 
 
 ## 5. Implementation
 
-The API is organised by feature: routes validate input, services own transactions and rules, and a small data layer issues hand-written SQL. Migrations are numbered and forward-only, and the balloting tables are append-only, so an auditor can reconstruct what was stored and when. The client uses React Router, react-i18next and hand-written CSS; no component library is used, keeping the bundle small.
+The API is organised by feature: routes validate input, services own transactions and rules, and a small data layer issues hand-written SQL. Twenty-five migrations are numbered and forward-only, and the balloting tables are append-only, so an auditor can reconstruct what was stored and when. The client uses React Router, react-i18next and hand-written CSS; no component library is used, keeping the bundle small.
 
 Security is layered: scrypt password hashes, httpOnly same-site session cookies, a 15-minute idle cut-off, and a database account with no `UPDATE` or `DELETE` on ballots, choices, review actions and the operation log. Ballot submission locks the election row, computes a checksum from poll, options, a per-ballot nonce and the previous checksum, then inserts; a human-check ticket is consumed only after a valid ballot is stored. These choices favour auditability over convenience.
 
 ## 6. Testing and validation
 
-Validation combines automated acceptance checks with manual walkthroughs. The suite holds 55 checks: 45 release tests derived from the requirement catalogue, so a failing check names the requirement it protects; eight end-to-end journeys; and two self-checks. A runner drives a real Chromium browser and asserts what a person sees and what the API returns. It covers weak passwords, duplicate HKIDs, address review, ballot counts, ticket reuse, timeouts and result publication.
+Validation combines automated acceptance checks with manual walkthroughs. The suite holds 55 checks: 45 release tests derived from the requirement catalogue, so a failing check names the requirement it protects; eight end-to-end journeys; and two self-checks. A runner drives a real Chromium browser and asserts what a person sees and what the API returns. It covers weak passwords, duplicate HKIDs, address review, ballot counts, ticket reuse, timeouts, eligibility and result publication.
 
 It found defects unit tests would miss: an age calculation comparing a `Date` as a string, a ticket consumed before ballot validation, and totals exposed to the wrong audience. Each fix added a regression assertion. Every page is keyboard-operable and its states carry text as well as colour (NFR-05). The final run passed 55 of 55.
 

@@ -1839,3 +1839,15 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **定義了什麼**：沒有新需求編號。示範資料維持用腳本重建，不把資料庫快照放入倉庫；理由是快照會帶密碼雜湊、測試帳戶和凍結的資料表結構。
 
 **改了哪些檔案**：`README.md`、`README.zh-Hant.md`、`docs/sessions.md`。
+
+## S-172 2026-12-07 英文項目報告、PDF 與 OLE 提交清單
+
+**主人說**：「好的，帮我完成一下，然后整理一下我要提交的东西。」並轉來 OLE 的 Assignment 7 指示：每名學生各自上載小組報告、各自用 MS Form 交個人 logbook。
+
+**做了什麼**：把 `report/project-report.md` 由三行佔位改寫成 994 詞英文報告，第一行是 GitHub 地址，正文覆蓋需求、設計、實現、測試、演化與安裝運行；用 Chrome 的 `page.pdf()` 排成 A4 三頁、加頁碼，輸出到 `submission/COMP3500SEF_Group48_Project_Report.pdf`。另寫 `submission/SUBMISSION.md`，列出 OLE 與 MS Form 的分工、每人只可提交一次、交前核對清單、logbook 與錄像演示的注意事項。README 兩版的測試數由 56／46 修正為 55／45（早前移除政策總結 R39 後未同步）。
+
+**定義了什麼**：沒有新需求編號。報告只從 `docs/` 壓縮，不新增未記錄的事實；提交檔不含 `.env`、`local.env`、`server/data`、`node_modules`、`course/` 與大素材。
+
+**驗證**：`report/project-report.md` 994 詞（連標題，課程上限 1000）；PDF 三頁，第一行與頁碼正常；最後一次全套測試 55/55。
+
+**改了哪些檔案**：`report/project-report.md`、`submission/COMP3500SEF_Group48_Project_Report.pdf`、`submission/SUBMISSION.md`、`README.md`、`README.zh-Hant.md`、`docs/sessions.md`。

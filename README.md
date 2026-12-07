@@ -90,7 +90,7 @@ It clears all polls and ballots, recreates the four demo polls (Chief Executive 
 
 ## Tests
 
-The repository contains 56 automated acceptance checks: 46 release tests, 8 user tests and 2 self-checks. They drive a real browser through the interface and use the console to prepare accounts and polls.
+The repository contains 55 automated acceptance checks: 45 release tests, 8 user tests and 2 self-checks. They drive a real browser through the interface and use the console to prepare accounts and polls.
 
 ```bash
 # Start the web app (5173) and the API (4000), and a Chrome with

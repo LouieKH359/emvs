@@ -1829,3 +1829,13 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **改了哪些檔案**：`emvs/client/src/locales/zh-Hant.json`、`en.json`、`emvs/client/src/pages/ReviewPages.tsx`、`PublishPage.tsx`、`emvs/client/src/shell/Shell.tsx`、`refresh.css`、`docs/implementation.md`、`docs/sessions.md`。
 
 **示範資料**：重建四場為行政長官 2402、立法會 2403、區議會 2404、微投票 2405；替身帳戶 3181。
+
+## S-171 2026-12-07 README 補示範資料與操作指南入口
+
+**主人問**：示範資料可否上傳 GitHub；按學校 PDF 是否另有幾份文件要單獨做；README 是否要放操作手冊連結。
+
+**做了什麼**：README 英文版與繁中版都在開頭加了測試者指南與示範路線的連結；「本機開發」之後新增「示範資料」一節，說明倉庫放的是 `tools/demo/prepare.mjs` 重建腳本，不是資料庫快照，並列出執行方法、四場示範、登入帳戶與註冊測試號。繁中版補回示範路線一列（英文版已有）。
+
+**定義了什麼**：沒有新需求編號。示範資料維持用腳本重建，不把資料庫快照放入倉庫；理由是快照會帶密碼雜湊、測試帳戶和凍結的資料表結構。
+
+**改了哪些檔案**：`README.md`、`README.zh-Hant.md`、`docs/sessions.md`。

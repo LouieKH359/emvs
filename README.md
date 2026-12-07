@@ -6,6 +6,8 @@
 
 A web system for Hong Kong public elections. Voters sign in with iAM Smart or an HKID and password, complete registration checks, cast a ballot, and can review their own choice after confirming their identity. Reviewers handle name, address, candidacy, community update and micro-poll text applications. Administrators configure elections, confirm candidates, publish results, and read an append-only operation log. The scope covers the Chief Executive Election, the Legislative Council Election, the District Council Election, and community micro-polls opened by District Councillors on livelihood issues.
 
+First time here? Read the [tester guide](docs/tester-guide.md) for a step-by-step walkthrough, or the [demo runbook](docs/demo-runbook.md) for the 20-minute recorded route.
+
 ## Features
 
 - **Accounts and identity**: registration and sign-in, iAM Smart QR sign-in, first-browser verification, password reset, lockout after repeated failures, and a separate administrator entrance.
@@ -73,6 +75,18 @@ npm run dev:client
 ```
 
 Then open <http://localhost:5173>. The console is a separate tool layer: the system still runs after deleting `start.cmd`, `tools/launcher/` and `tools/bin/`.
+
+### Demo data
+
+The repository ships a script instead of a database dump. A dump would carry password hashes, test accounts and a schema frozen at one commit; the script recreates the same four polls against the current schema.
+
+With the API and web app running:
+
+```bash
+node tools/demo/prepare.mjs
+```
+
+It clears all polls and ballots, recreates the four demo polls (Chief Executive voting, Legislative Council awaiting candidate confirmation, District Council voting, community micro-poll ended with published totals), publishes one announcement, and prints the account IDs used later in the demo. The sign-in account is `R100001(1)` with password `Console1!pass`; the HKID `A123456(7)` is reserved for the registration walkthrough.
 
 ## Tests
 

@@ -1863,3 +1863,15 @@ pm run typecheck 通過；無頭瀏覽器看了場次列表、場次設定與公
 **驗證**：`report/project-report.md` 998 詞；PDF 三頁，第一行 GitHub、頁碼正常；logbook 四頁（封面加三頁），表格與分頁正常；封面仍保留姓名與學號佔位，交前由主人填寫。
 
 **改了哪些檔案**：`report/project-report.md`、`submission/COMP3500SEF_Group48_Project_Report.pdf`、`submission/SUBMISSION.md`、`docs/sessions.md`。
+
+## S-174 2026-12-08 以 Google Drive 潤色版為最終報告
+
+**主人講**：報告最後用的是 Google Drive 資料夾 `https://drive.google.com/drive/folders/1qVZlf_8ROL9iZu1u_akdzoLIdGi-LcGa?usp=sharing` 裡面的版本，同學幫他潤色了。
+
+**做了什麼**：下載 Drive 的 `COMP3500SEF_Group48_Project_Report.pdf`（file id `1Z6Gv9wxLEmJeSQz3n-kSX_JSuYDNUnZB`），核對為 3 頁、993 詞、1,354,955 bytes、SHA-256 `886c3cc4d0da…`；以此為最終交付版，原樣覆蓋 `submission/COMP3500SEF_Group48_Project_Report.pdf` 與提交包的 `01_Group48_Project_Report.pdf`。把 `report/project-report.md` 的三處措辭同步回 Drive 版（`Chinese and English`、`Migrations are numbered`、測試清單不含 `eligibility`），避免倉庫來源與交付 PDF 各說各話；先前 S-173 的 998 詞版本不再作為交付版。
+
+**定義了什麼**：沒有新需求。最終報告的版面與文字以同學的 Drive 版為準，倉庫的 Markdown 只保留同文內容，不再自行重排 PDF。Drive 資料夾另有 `prpject video.mp4`（file id `1rZkuM091rK0dvMUH3fZiULyeBMR4HdW5`），錄像提交安排未變。
+
+**驗證**：Drive 版與提交包 PDF 的 SHA-256 完全相同；第一行是 `GitHub: https://github.com/LouieKH359/emvs`；頁腳 `1 / 3`、`2 / 3`、`3 / 3`；含 Figure 1 與 Figure 2；993 詞在 1000 詞上限內。提交包內的 logbook 仍是 4 頁、180,591 bytes，未受影響。
+
+**改了哪些檔案**：`report/project-report.md`、`submission/COMP3500SEF_Group48_Project_Report.pdf`、`submission/SUBMISSION.md`、`docs/sessions.md`；提交包 `00_READ_ME_FIRST.md` 與 `01_Group48_Project_Report.pdf` 同步更新。
